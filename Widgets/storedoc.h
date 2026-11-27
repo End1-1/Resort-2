@@ -37,6 +37,7 @@ private:
     QWidget *fGoodsTab;
     QWidget *fAccTab;
     void prepareDoc();
+    void updateViewedButton();
     void countTotal();
     void saveDoc(int docState);
 
@@ -53,6 +54,7 @@ private slots:
     int newGoods(CI_Dish *c);
     void on_btnAddMaterial_clicked();
     void on_btnDraftDoc_clicked();
+    void on_btnViewed_clicked();
     void on_btnRemoveDoc_clicked();
     void on_btnAddMaterialByScan_clicked();
     void on_btnRemoveMaterial_clicked();

@@ -161,11 +161,10 @@ void FMenuReview::applyPrices(WReportGrid *rg)
                             "select d.f_id as f_dish_id, p.f_%1 as f_group, d.f_%1 as f_dish, "
                             "s.f_name as f_store, m.f_print2, m.f_print1, m.f_menu, m.f_price "
                             "from r_menu m "
-                            "inner join r_menu_names mn on mn.f_id=m.f_menu and mn.f_enabled=1 "
-                            "inner join r_dish d on d.f_id=m.f_dish "
-                            "inner join r_dish_type t on t.f_id=d.f_type "
-                            "inner join r_dish_part p on p.f_id=t.f_part "
-                            "inner join r_store s on s.f_id=m.f_store "
+                            "left join r_dish d on d.f_id=m.f_dish "
+                            "left join r_dish_type t on t.f_id=d.f_type "
+                            "left join r_dish_part p on p.f_id=t.f_part "
+                            "left join r_store s on s.f_id=m.f_store "
                             "where m.f_state=1 and m.f_menu in (%2) "
                             "order by p.f_%1, d.f_%1, m.f_menu")
                             .arg(def_lang, menuIds);

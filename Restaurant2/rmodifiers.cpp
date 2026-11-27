@@ -6,6 +6,11 @@ RModifiers::RModifiers(QWidget *parent) :
     ui(new Ui::RModifiers)
 {
     ui->setupUi(this);
+    ui->tblMod->setStyleSheet(
+        "QTableWidget::item:selected {"
+        "  background-color: white;"
+        "  color: black;"
+        "}");
     show();
     qApp->processEvents();
 }
@@ -36,9 +41,6 @@ void RModifiers::on_btnOk_clicked()
 {
     fMod.clear();
     QModelIndexList l = ui->tblMod->selectionModel()->selectedIndexes();
-    if (l.count() == 0) {
-        return;
-    }
     bool first = true;
     for (QModelIndexList::const_iterator it = l.begin(); it != l.end(); it++) {
         if (!it->isValid()) {
@@ -50,9 +52,6 @@ void RModifiers::on_btnOk_clicked()
             fMod += ",";
         }
         fMod += it->data(Qt::DisplayRole).toString();
-    }
-    if (fMod.length() == 0) {
-        return;
     }
     accept();
 }

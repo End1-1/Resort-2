@@ -912,7 +912,7 @@ void RDesk::visitStat()
         }
 
         if(debt > 1 || debt < -1) {
-            msg += "<br> Փոխանցում՝ " + float_str(debt, 2);
+            msg += "<br> Պարտք՝ " + float_str(debt, 2);
         }
     }
 
@@ -1985,6 +1985,7 @@ double RDesk::countTotal()
     fDb.update("o_header", fDbBind, where_id(ap(fTable->fOrder)));
     fDbBind[":f_cash"] = grandTotal;
     fDbBind[":f_card"] = 0;
+    fDbBind[":f_bank"] = 0;
     fDbBind[":f_debt"] = 0;
     fDbBind[":f_coupon"] = 0;
     fDb.update("o_header_payment", fDbBind, where_id(ap(fTable->fOrder)));
@@ -2281,6 +2282,8 @@ void RDesk::refreshCustomerDisplay()
         order.serviceAmount = float_str(serviceAmount, 2);
     }
 
+    order.plate = fCarGovNum.trimmed();
+
     const QTableWidgetItem *totalItem = ui->tblTotal->item(1, 1);
     order.grandTotal = totalItem ? totalItem->data(Qt::EditRole).toString().trimmed() : QStringLiteral("0");
     if(order.grandTotal.isEmpty()) {
@@ -2383,6 +2386,7 @@ void RDesk::loadOrder(bool showwarning)
     }
 
     ui->lbCar->setText(fCarModel + " " + fCarGovNum);
+    refreshCustomerDisplay();
 }
 void RDesk::setOrderRowHidden(int row, OrderDishStruct * od)
 {
@@ -2699,9 +2703,10 @@ void RDesk::printReceipt(bool printModePayment)
             addPayment(tr("Cash"), "f_cash");
             addPayment(tr("Card"), "f_card");
             addPayment("Idram", "f_idram");
+            addPayment(QStringLiteral("Փոխանցում"), "f_bank");
 
             if (dr.value("f_debt").toDouble() > 0.1) {
-                p.lrtext(tr("Debt"), float_str(dr.value("f_debt").toDouble(), 2));
+                p.lrtext(QStringLiteral("Պարտք"), float_str(dr.value("f_debt").toDouble(), 2));
                 p.br();
                 p.ctext(tr("Signature: _________________"));
                 p.br();
@@ -3092,6 +3097,68 @@ void RDesk::on_btnPrint_clicked()
     changeBtnState();
     repaintTables();
 }
+void RDesk::on_btnDishComment_clicked()
+{
+    QModelIndexList sel = ui->tblOrder->selectionModel()->selectedRows();
+
+    if (sel.count() == 0) {
+        return;
+    }
+
+    OrderDishStruct *od = sel.at(0).data(Qt::UserRole).value<OrderDishStruct *>();
+
+    if (!od || !fTable) {
+        return;
+    }
+
+    if (od->fState != DISH_STATE_READY) {
+        return;
+    }
+
+    QString name;
+    QVariant result;
+    const QString sql = "select f_id, f_" + def_lang + " from r_dish_comment "
+                        "where length(trim(f_" + def_lang + "))>0 order by f_" + def_lang;
+
+    if (!DlgList::getValue(tr("Dish comment"), name, result, sql)) {
+        return;
+    }
+
+    const QString text = name.trimmed();
+
+    if (text.isEmpty()) {
+        return;
+    }
+
+    QString comment = od->fComment.trimmed();
+
+    if (!comment.isEmpty()) {
+        const QStringList parts = comment.split(",", Qt::SkipEmptyParts);
+
+        for (const QString &part : parts) {
+            if (part.trimmed().compare(text, Qt::CaseInsensitive) == 0) {
+                return;
+            }
+        }
+
+        comment += ", " + text;
+    } else {
+        comment = text;
+    }
+
+    if (comment.length() > 256) {
+        message_error(tr("Comment is too long"));
+        return;
+    }
+
+    od->fComment = comment;
+    updateDish(od);
+    ui->tblOrder->viewport()->update();
+    refreshCustomerDisplay();
+    fTrackControl->insert("Set dish comment", comment, "");
+    OrderLog::write(fTable->fOrder, "dish_comment",
+                    QString("recId=%1;comment=%2").arg(od->fRecId).arg(comment));
+}
 void RDesk::on_btnComment_clicked()
 {
     QModelIndexList sel = ui->tblOrder->selectionModel()->selectedRows();
@@ -3288,6 +3355,8 @@ void RDesk::on_btnSetCar_clicked()
         fCarModel = dr.value("car").toString();
         ui->lbCar->setText(fCarModel + " " + fCarGovNum);
     }
+
+    refreshCustomerDisplay();
 
     fDbBind[":f_govNumber"] = govNum;
     dr.select(fDb, "select * from o_debt_holder_car where upper(f_govNumber)=upper(:f_govNumber)", fDbBind);

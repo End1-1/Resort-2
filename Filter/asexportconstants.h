@@ -1,7 +1,36 @@
 #ifndef ASEXPORTCONSTANTS_H
 #define ASEXPORTCONSTANTS_H
 
+#include <QMap>
 #include <QString>
+
+struct AsExportDishAccount
+{
+    QString buyerAccount;
+    QString prepayAccount;
+    QString cashlessAccount;
+    QString vatAccount;
+    QString ecoTax;
+    QString expenseAccount;
+
+    bool isEmpty() const
+    {
+        return buyerAccount.isEmpty()
+               && prepayAccount.isEmpty()
+               && cashlessAccount.isEmpty()
+               && vatAccount.isEmpty()
+               && ecoTax.isEmpty()
+               && expenseAccount.isEmpty();
+    }
+};
+
+struct AsExportDishAccounts
+{
+    QMap<int, AsExportDishAccount> items;
+
+    void load();
+    void save() const;
+};
 
 struct AsExportConstants
 {

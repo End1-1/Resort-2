@@ -556,6 +556,15 @@ system</string>
     <string>Modifiers</string>
    </property>
   </action>
+  <action name="actionDish_comments">
+   <property name="icon">
+    <iconset resource="res.qrc">
+     <normaloff>:/images/cutlery.png</normaloff>:/images/cutlery.png</iconset>
+   </property>
+   <property name="text">
+    <string>Dish comments</string>
+   </property>
+  </action>
   <action name="actionStorages">
    <property name="icon">
     <iconset resource="res.qrc">
@@ -997,6 +1006,15 @@ system</string>
     <string>Balance of the cards</string>
    </property>
   </action>
+  <action name="actionGift_card_fiscal">
+   <property name="icon">
+    <iconset resource="res.qrc">
+     <normaloff>:/images/discount.png</normaloff>:/images/discount.png</iconset>
+   </property>
+   <property name="text">
+    <string>Նվեր քարտի ֆիսկալ</string>
+   </property>
+  </action>
   <action name="actionCash_operation">
    <property name="icon">
     <iconset resource="res.qrc">
@@ -1103,6 +1121,15 @@ system</string>
    </property>
    <property name="text">
     <string>HDM return</string>
+   </property>
+  </action>
+  <action name="actionTax_log">
+   <property name="icon">
+    <iconset resource="res.qrc">
+     <normaloff>:/images/tax.png</normaloff>:/images/tax.png</iconset>
+   </property>
+   <property name="text">
+    <string>HDM log</string>
    </property>
   </action>
   <action name="actionArmSoftExport">

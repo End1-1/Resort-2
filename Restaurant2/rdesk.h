@@ -77,6 +77,7 @@ private slots:
     void on_btnPayment_clicked();
     void on_btnPrint_clicked();
     void on_btnComment_clicked();
+    void on_btnDishComment_clicked();
     void on_btnTools_clicked();
     void on_btnCheckout_clicked();
     void on_btnTypeUp_clicked();

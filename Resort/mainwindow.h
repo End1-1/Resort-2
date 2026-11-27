@@ -43,6 +43,7 @@ public slots:
     void on_actionType_of_dishes_triggered();
     void on_actionDishes_triggered();
     void on_actionModifiers_triggered();
+    void on_actionDish_comments_triggered();
     void on_actionStorages_triggered();
     void on_actionMenu_review_triggered();
     void on_actionPrinters_triggered();
@@ -106,6 +107,7 @@ private slots:
     void on_actionCoupons_one_off_triggered();
     void on_actionCoupons_present_triggered();
     void on_actionBalance_of_the_cards_triggered();
+    void on_actionGift_card_fiscal_triggered();
     void on_tbExit_clicked();
     void on_actionEarnings_carwash_triggered();
     void on_actionEarnings_waitroom_triggered();
@@ -127,6 +129,8 @@ private slots:
     void on_actionOrder_debts_triggered();
 
     void on_actionTax_return_triggered();
+
+    void on_actionTax_log_triggered();
 
     void on_actionArmSoftExport_triggered();
 

@@ -94,6 +94,7 @@ static bool closeSingleOrderAsDebt(Database &db, const SessionDebtOrder &item, i
     bind[":f_coupon"] = 0;
     bind[":f_couponservice"] = 0;
     bind[":f_discount"] = 0;
+    bind[":f_bank"] = 0;
     bind[":f_couponSeria"] = "";
     bind[":f_couponNumber"] = "";
     bind[":f_discountCard"] = "";

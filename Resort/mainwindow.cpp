@@ -20,8 +20,10 @@
 #include "fearningswash.h"
 #include "fheaderdebt.h"
 #include "ftaxreturn.h"
+#include "ftaxlog.h"
 #include "fsalesbycar.h"
 #include "fbalanceoncard.h"
+#include "fgiftcartfiscal.h"
 #include "fcouponsservice.h"
 #include "goodsmovement.h"
 #include "fstoreentry.h"
@@ -63,6 +65,7 @@
 #include "rerestdishtype.h"
 #include "rerestdish.h"
 #include "rerestdishmod.h"
+#include "rerestdishcomment.h"
 #include "rereststore.h"
 #include "rerestprinter.h"
 #include "recreditcard.h"
@@ -334,6 +337,7 @@ void MainWindow::buildMenuOfRole()
         a1.append(ui->actionReport_by_payment);
         a1.append(ui->actionOrder_debts);
         a1.append(ui->actionTax_return);
+        a1.append(ui->actionTax_log);
         a1.append(ui->actionSales_report_by_cars);
     }
 
@@ -396,6 +400,10 @@ void MainWindow::buildMenuOfRole()
         a4.append(ui->actionCoupon_of_service_actions);
     }
 
+    if(check_permission(pr_gift_cart_fiscal)) {
+        a4.append(ui->actionGift_card_fiscal);
+    }
+
     fMenu.insert(3, a4);
     QList<QAction*> a5;
 
@@ -403,6 +411,7 @@ void MainWindow::buildMenuOfRole()
         a5.append(ui->actionHakk);
         a5.append(ui->actionTables);
         a5.append(ui->actionNames_of_menu);
+        a5.append(ui->actionDish_comments);
         a5.append(ui->actionStorages);
         a5.append(ui->actionAccounts_2);
         a5.append(ui->actionCash_operation);
@@ -482,7 +491,7 @@ void MainWindow::dish(int t)
     }
 
     QList<int> widths;
-    widths << 100 << 120 << 0 << 120 << 0 << 120 << 150 << 150 << 0 << 0 << 0 << 80 << 80 << 80 << 80 << 0 << 80 << 0 << 80 << 80 << 0 << 0;
+    widths << 100 << 120 << 0 << 120 << 0 << 120 << 150 << 150 << 0 << 0 << 0 << 80 << 80 << 80 << 80 << 0 << 80 << 0 << 80 << 80 << 0 << 0 << 80;
     QStringList fields;
     fields << "f_id"
            << "f_partname"
@@ -505,18 +514,19 @@ void MainWindow::dish(int t)
            << "f_taxdebt"
            << "f_scancode"
            << "f_needemarks"
-           << "f_enabled";
+           << "f_enabled"
+           << "f_fixedasset";
     QStringList titles;
     titles << tr("Code") << tr("Տեսակ") << tr("Part") << tr("Store") << tr("Type code") << tr("Type") << tr("Name") << "ՀԾ անվանում"
            << tr("Description") << tr("Background color") << tr("Text color") << tr("Queue") << tr("ADGT") << tr("ArmSoft")
            << tr("Input price") << tr("Unit code") << tr("Unit name") << tr("Min. reminder") << tr("Tax debt") << tr("Barcode")
-           << tr("Need emarks") << tr("Enabled");
+           << tr("Need emarks") << tr("Enabled") << tr("Հիմնական միջոց");
     QString title = tr("Dishes");
     QString icon = ":/images/cutlery.png";
     QString query = "select d.f_id, p.f_en as f_partname, d.f_defstore, st.f_name as f_defstorename, d.f_type, t.f_en, "
                     "d.f_en, d.f_armsoftname, d.f_text_en,  "
                     "d.f_bgColor, d.f_textColor, d.f_queue, d.f_adgt, d.f_as, f_lastPrice, d.f_unit, u.f_name as f_unitName, "
-                    "d.f_minreminder, d.f_taxdebt, d.f_scancode, d.f_needemarks, d.f_enabled "
+                    "d.f_minreminder, d.f_taxdebt, d.f_scancode, d.f_needemarks, d.f_enabled, d.f_fixedasset "
                     "from r_dish d "
                     "inner join r_dish_type t on t.f_id=d.f_type "
                     "inner join r_dish_part p on p.f_id=t.f_part "
@@ -763,6 +773,30 @@ void MainWindow::on_actionType_of_dishes_triggered()
 void MainWindow::on_actionDishes_triggered()
 {
     dish(2);
+}
+
+void MainWindow::on_actionDish_comments_triggered()
+{
+    QList<int> widths;
+    widths << 80
+           << 250
+           << 250
+           << 250;
+    QStringList fields;
+    fields << "f_id"
+           << "f_am"
+           << "f_en"
+           << "f_ru";
+    QStringList titles;
+    titles << tr("Code")
+           << tr("Name, am")
+           << tr("Name, en")
+           << tr("Name, ru");
+    QString title = tr("Dish comments");
+    QString icon = ":/images/cutlery.png";
+    QString query = "select f_id, f_am, f_en, f_ru from r_dish_comment order by f_" + def_lang;
+    WReportGrid *r = addTab<WReportGrid>();
+    r->fullSetup<RERestDishComment>(widths, fields, titles, title, icon, query);
 }
 
 void MainWindow::on_actionModifiers_triggered()
@@ -1193,6 +1227,11 @@ void MainWindow::on_actionBalance_of_the_cards_triggered()
     FBalanceOnCard::openFilterReport<FBalanceOnCard, WReportGrid>();
 }
 
+void MainWindow::on_actionGift_card_fiscal_triggered()
+{
+    FGiftCartFiscal::openFilterReport<FGiftCartFiscal, WReportGrid>();
+}
+
 void MainWindow::on_tbExit_clicked()
 {
     close();
@@ -1269,6 +1308,11 @@ void MainWindow::on_actionOrder_debts_triggered()
 void MainWindow::on_actionTax_return_triggered()
 {
     FTaxReturn::openFilterReport<FTaxReturn, WReportGrid>();
+}
+
+void MainWindow::on_actionTax_log_triggered()
+{
+    FTaxLog::openFilterReport<FTaxLog, WReportGrid>();
 }
 
 void MainWindow::on_actionArmSoftExport_triggered()

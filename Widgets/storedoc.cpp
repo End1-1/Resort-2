@@ -6,6 +6,7 @@
 #include <QJsonObject>
 #include <QXmlStreamReader>
 #include "cachecashdoc.h"
+#include "cacherights.h"
 #include "database2.h"
 #include "defstore.h"
 #include "dlggetidname.h"
@@ -54,6 +55,13 @@ StoreDoc::StoreDoc(QWidget *parent) :
     ui->btnSaveDoc->setEnabled(check_permission(pr_edit_store_doc));
     ui->btnRemoveDoc->setEnabled(check_permission(pr_edit_store_doc));
     ui->btnDraftDoc->setEnabled(check_permission(pr_edit_store_doc));
+    ui->btnViewed->setToolTip(tr("Viewed"));
+    ui->btnViewed->setStyleSheet(
+        "QToolButton:checked {"
+        "background-color: rgb(80, 200, 80);"
+        "border: 1px solid rgb(40, 140, 40);"
+        "}");
+    updateViewedButton();
 }
 
 StoreDoc::~StoreDoc()
@@ -116,6 +124,7 @@ void StoreDoc::loadDoc(int id)
     }
 
     int state = dh.value("f_state").toInt();
+    const bool viewed = dh.value("f_viewed").toInt() != 0;
     CI_StoreDocType *ds = CacheStoreDocType::instance()->get(dh.value("f_type").toString());
     selector(SEL_DOC_TYPE, QVariant::fromValue(ds));
     CI_StorePartners *sp = CacheStorePartners::instance()->get(dh.value("f_partner").toString());
@@ -172,6 +181,10 @@ void StoreDoc::loadDoc(int id)
     }
 
     countTotal();
+    ui->btnViewed->blockSignals(true);
+    ui->btnViewed->setChecked(viewed && ui->leAction->fHiddenText.toInt() == STORE_DOC_IN);
+    ui->btnViewed->blockSignals(false);
+    updateViewedButton();
     bool v = state == 0;
     ui->wCommon->setEnabled(v);
 
@@ -188,6 +201,9 @@ void StoreDoc::copyDoc(int id)
 {
     loadDoc(id);
     ui->leDocNumber->clear();
+    ui->btnViewed->blockSignals(true);
+    ui->btnViewed->setChecked(false);
+    ui->btnViewed->blockSignals(false);
 
     for(int i = 0; i < ui->tblGoods->rowCount(); i++) {
         ui->tblGoods->setItemWithValue(i, 0, 0);
@@ -238,6 +254,24 @@ void StoreDoc::prepareDoc()
     default:
         break;
     }
+
+    updateViewedButton();
+}
+
+void StoreDoc::updateViewedButton()
+{
+    const bool isIn = ui->leAction->fHiddenText.toInt() == STORE_DOC_IN;
+    ui->btnViewed->setVisible(isIn);
+
+    if(!isIn) {
+        ui->btnViewed->blockSignals(true);
+        ui->btnViewed->setChecked(false);
+        ui->btnViewed->blockSignals(false);
+        ui->btnViewed->setEnabled(false);
+        return;
+    }
+
+    ui->btnViewed->setEnabled(check_permission(pr_store_doc_mark_viewed));
 }
 
 void StoreDoc::countTotal()
@@ -340,8 +374,10 @@ void StoreDoc::saveDoc(int docState)
     fDbBind[":f_amount"] = ui->leTotal->asDouble();
     fDbBind[":f_remarks"] = ui->leComments->text();
     fDbBind[":f_op"] = WORKING_USERID;
-    fDbBind[":f_fullDate"] = QDateTime::currentDateTime();
+    // Qt 6 MySQL driver writes QDateTime as UTC. Bind the clock as text so local time is stored.
+    fDbBind[":f_fullDate"] = QDateTime::currentDateTime().toString("yyyy-MM-dd HH:mm:ss");
     fDbBind[":f_payment"] = ui->cbPayment->currentData();
+    fDbBind[":f_viewed"] = 0;
     jdoc["f_date"] = ui->deDate->date().toString("yyyy-MM-dd");
     jdoc["f_type"] = ui->leAction->fHiddenText.toInt();
     jdoc["f_state"] = docState;
@@ -353,6 +389,7 @@ void StoreDoc::saveDoc(int docState)
     jdoc["f_op"] = WORKING_USERID;
     jdoc["f_fulldate"] = QDateTime::currentDateTime().toString("yyyy-MM-dd HH:mm:ss");
     jdoc["f_payment"] = ui->cbPayment->currentData().toInt();
+    jdoc["f_viewed"] = 0;
 
     if(ui->leDocNumber->asInt() == 0) {
         ui->leDocNumber->setInt(fDb.insert("r_docs", fDbBind));
@@ -537,6 +574,10 @@ void StoreDoc::saveDoc(int docState)
 
     /* END WRITE STORE RECORD */
     fDb.fDb.commit();
+
+    ui->btnViewed->blockSignals(true);
+    ui->btnViewed->setChecked(false);
+    ui->btnViewed->blockSignals(false);
 
 #ifdef RESORT_AUDIT_LOG
     const QString storeDocSnapshotAfter = QString::fromUtf8(QJsonDocument(jdoc).toJson(QJsonDocument::Compact));
@@ -729,6 +770,34 @@ void StoreDoc::on_btnAddMaterial_clicked()
 void StoreDoc::on_btnDraftDoc_clicked()
 {
     saveDoc(0);
+}
+
+void StoreDoc::on_btnViewed_clicked()
+{
+    if(ui->leAction->fHiddenText.toInt() != STORE_DOC_IN) {
+        ui->btnViewed->blockSignals(true);
+        ui->btnViewed->setChecked(false);
+        ui->btnViewed->blockSignals(false);
+        return;
+    }
+
+    if(ui->leDocNumber->asInt() == 0) {
+        ui->btnViewed->blockSignals(true);
+        ui->btnViewed->setChecked(false);
+        ui->btnViewed->blockSignals(false);
+        message_error(tr("Document is not saved"));
+        return;
+    }
+
+    fDbBind.clear();
+    fDbBind[":f_viewed"] = ui->btnViewed->isChecked() ? 1 : 0;
+
+    if(!fDb.update("r_docs", fDbBind, where_id(ui->leDocNumber->asInt()))) {
+        ui->btnViewed->blockSignals(true);
+        ui->btnViewed->setChecked(!ui->btnViewed->isChecked());
+        ui->btnViewed->blockSignals(false);
+        message_error(fDb.fLastError);
+    }
 }
 
 void StoreDoc::on_btnRemoveDoc_clicked()

@@ -24,6 +24,11 @@
 #define pr_partners 17
 #define pr_resort_audit_log 18
 #define pr_gift_cart_change_status 19
+#define pr_rest_store_input 20
+#define pr_rest_inventory 21
+#define pr_rest_breakage 22
+#define pr_gift_cart_fiscal 23
+#define pr_store_doc_mark_viewed 24
 
 class UserPermssions: public QObject
 {

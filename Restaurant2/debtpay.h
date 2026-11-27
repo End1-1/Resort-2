@@ -22,6 +22,8 @@ public:
     static const int PAYMENT_PREPAID = 4;
 
     static QString normalizeGovNumber(const QString &govNumber);
+    // Qt 6 MySQL driver stores and returns DATETIME as UTC.
+    static QDateTime utcToLocal(const QDateTime &value);
     static bool loadOpenDebts(const QString &govNumber, QList<OpenDebtRow> &rows);
     static bool loadAllOpenDebts(int branch, QList<OpenDebtRow> &rows);
     static bool payDebt(int orderId,

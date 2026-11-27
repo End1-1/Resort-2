@@ -171,12 +171,52 @@
         </widget>
        </item>
        <item>
+        <widget class="QCheckBox" name="checkBox_store_doc_mark_viewed">
+         <property name="text">
+          <string>Նշել որպես դիտված</string>
+         </property>
+         <property name="tag" stdset="0">
+          <number>24</number>
+         </property>
+        </widget>
+       </item>
+       <item>
         <widget class="QCheckBox" name="checkBox_12">
          <property name="text">
           <string>Հաշվարկել ապրանքների ելք վաճառքի հիման վրա</string>
          </property>
          <property name="tag" stdset="0">
           <number>7</number>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QCheckBox" name="checkBox_rest_store_input">
+         <property name="text">
+          <string>POS․ Պահեստի մուտքեր</string>
+         </property>
+         <property name="tag" stdset="0">
+          <number>20</number>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QCheckBox" name="checkBox_rest_inventory">
+         <property name="text">
+          <string>POS․ Մնացորդներ</string>
+         </property>
+         <property name="tag" stdset="0">
+          <number>21</number>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QCheckBox" name="checkBox_rest_breakage">
+         <property name="text">
+          <string>POS․ Ջարդ</string>
+         </property>
+         <property name="tag" stdset="0">
+          <number>22</number>
          </property>
         </widget>
        </item>
@@ -273,6 +313,16 @@
          </property>
          <property name="tag" stdset="0">
           <number>19</number>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QCheckBox" name="checkBox_gift_cart_fiscal">
+         <property name="text">
+          <string>Ֆիսկալ և մնացորդ</string>
+         </property>
+         <property name="tag" stdset="0">
+          <number>23</number>
          </property>
         </widget>
        </item>

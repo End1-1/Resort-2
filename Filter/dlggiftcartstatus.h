@@ -22,10 +22,12 @@ private slots:
 private:
     bool loadCard();
     void populateStatuses();
+    bool saveInfo(const QString &info, QString &error);
 
     Ui::DlgGiftCartStatus *ui;
     int fCardId;
     QString fCardCode;
+    QString fOriginalInfo;
     int fCurrentStatus;
     bool fSold;
 };

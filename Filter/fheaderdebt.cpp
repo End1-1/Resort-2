@@ -3,6 +3,7 @@
 #include "wreportgrid.h"
 #include "dlggposorderinfo.h"
 #include "defines.h"
+#include <QDateTime>
 
 namespace {
 enum DebtStateFilter {
@@ -56,6 +57,11 @@ void FHeaderDebt::apply(WReportGrid *rg)
     const QString dateTo = ui->wd->ds2();
     const QString debtKind = sqlLiteral(tr("Debt"));
     const QString payKind = sqlLiteral(tr("Payment"));
+    // o_header_debt.f_datetime is stored in UTC by the Qt 6 MySQL driver.
+    const QString utcOffsetSec = QString::number(QDateTime::currentDateTime().offsetFromUtc());
+    const auto localDt = [&utcOffsetSec](const QString &column) {
+        return QStringLiteral("(%1 + interval %2 second)").arg(column, utcOffsetSec);
+    };
     QString query;
 
     rg->fModel->clearColumns();
@@ -69,13 +75,13 @@ void FHeaderDebt::apply(WReportGrid *rg)
                 .setColumn(120, "", tr("Payment mode"));
 
         query = "select d.f_order, d.f_govnumber, "
-                "date_format(d.f_datetime, '%Y-%m-%d %H:%i:%s') as f_dt, "
+                "date_format(" + localDt(QStringLiteral("d.f_datetime")) + ", '%Y-%m-%d %H:%i:%s') as f_dt, "
                 "case when d.f_debt > 0 then " + debtKind + " else " + payKind + " end as f_kind, "
                 "abs(d.f_debt) as f_amount, "
                 "coalesce(pt.f_" + def_lang + ", '') as f_pm "
                 "from o_header_debt d "
                 "left join f_payment_type pt on pt.f_id=d.f_payment_mode "
-                "where date(d.f_datetime) between " + dateFrom + " and " + dateTo + " ";
+                "where date(" + localDt(QStringLiteral("d.f_datetime")) + ") between " + dateFrom + " and " + dateTo + " ";
 
         switch(ui->cbDebtState->currentIndex()) {
         case DEBT_STATE_UNPAID:
@@ -107,8 +113,8 @@ void FHeaderDebt::apply(WReportGrid *rg)
                 "from ( "
                 "select d.f_order, "
                 "max(d.f_govnumber) as f_govnumber, "
-                "date_format(min(case when d.f_debt > 0 then d.f_datetime end), '%Y-%m-%d %H:%i:%s') as f_debt_dt, "
-                "date_format(max(case when d.f_debt < 0 then d.f_datetime end), '%Y-%m-%d %H:%i:%s') as f_pay_dt, "
+                "date_format(min(case when d.f_debt > 0 then " + localDt(QStringLiteral("d.f_datetime")) + " end), '%Y-%m-%d %H:%i:%s') as f_debt_dt, "
+                "date_format(max(case when d.f_debt < 0 then " + localDt(QStringLiteral("d.f_datetime")) + " end), '%Y-%m-%d %H:%i:%s') as f_pay_dt, "
                 "sum(case when d.f_debt > 0 then d.f_debt else 0 end) as f_debt_in, "
                 "sum(case when d.f_debt < 0 then -d.f_debt else 0 end) as f_debt_pay, "
                 "max(bal.f_balance) as f_balance "
@@ -120,7 +126,7 @@ void FHeaderDebt::apply(WReportGrid *rg)
                 ") bal on bal.f_order = d.f_order "
                 "where d.f_order in ( "
                 "select f_order from o_header_debt "
-                "where date(f_datetime) between " + dateFrom + " and " + dateTo + " "
+                "where date(" + localDt(QStringLiteral("f_datetime")) + ") between " + dateFrom + " and " + dateTo + " "
                 ") "
                 "group by d.f_order ";
 

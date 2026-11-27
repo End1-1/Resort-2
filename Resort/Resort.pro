@@ -23,12 +23,14 @@ SOURCES += main.cpp\
     ../Base/baseorder.cpp \
     ../Filter/fasexportsale.cpp \
     ../Filter/dlgasexportconstants.cpp \
+    ../Filter/dlgasexportdishaccounts.cpp \
     ../Filter/fattendance.cpp \
     ../Filter/fcoupondocuments.cpp \
     ../Filter/fcouponsservice.cpp \
     ../Filter/fearningswash.cpp \
     ../Filter/fheaderdebt.cpp \
     ../Filter/ftaxreturn.cpp \
+    ../Filter/ftaxlog.cpp \
     ../Filter/fmenureview.cpp \
     ../Filter/freportfromstoredproc.cpp \
     ../Filter/fsalarybyemployes.cpp \
@@ -131,6 +133,7 @@ SOURCES += main.cpp\
     ../Cache/cacherestdishmod.cpp \
     ../Selector/dwselectordishmod.cpp \
     ../RowEditor/rerestdishmod.cpp \
+    ../RowEditor/rerestdishcomment.cpp \
     ../RowEditor/rereststore.cpp \
     ../RowEditor/rerestprinter.cpp \
     ../RowEditor/rerestbranch.cpp \
@@ -294,6 +297,7 @@ SOURCES += main.cpp\
     ../Filter/fbalanceoncard.cpp \
     ../Filter/fgiftcart.cpp \
     ../Filter/fgiftcartusage.cpp \
+    ../Filter/fgiftcartfiscal.cpp \
     ../Filter/giftcartstore.cpp \
     ../Filter/dlggiftcartstatus.cpp
 
@@ -304,12 +308,14 @@ HEADERS  += mainwindow.h \
     ../Filter/fasexportsale.h \
     ../Filter/asexportconstants.h \
     ../Filter/dlgasexportconstants.h \
+    ../Filter/dlgasexportdishaccounts.h \
     ../Filter/fattendance.h \
     ../Filter/fcoupondocuments.h \
     ../Filter/fcouponsservice.h \
     ../Filter/fearningswash.h \
     ../Filter/fheaderdebt.h \
     ../Filter/ftaxreturn.h \
+    ../Filter/ftaxlog.h \
     ../Filter/fmenureview.h \
     ../Filter/freportfromstoredproc.h \
     ../Filter/fsalarybyemployes.h \
@@ -416,6 +422,7 @@ HEADERS  += mainwindow.h \
     ../Cache/cacherestdishmod.h \
     ../Selector/dwselectordishmod.h \
     ../RowEditor/rerestdishmod.h \
+    ../RowEditor/rerestdishcomment.h \
     ../RowEditor/rereststore.h \
     ../RowEditor/rerestprinter.h \
     ../RowEditor/rerestbranch.h \
@@ -581,18 +588,21 @@ HEADERS  += mainwindow.h \
     ../Filter/fbalanceoncard.h \
     ../Filter/fgiftcart.h \
     ../Filter/fgiftcartusage.h \
+    ../Filter/fgiftcartfiscal.h \
     ../Filter/giftcartstore.h \
     ../Filter/dlggiftcartstatus.h
 
 FORMS    += mainwindow.ui \
     ../Filter/fasexportsale.ui \
     ../Filter/dlgasexportconstants.ui \
+    ../Filter/dlgasexportdishaccounts.ui \
     ../Filter/fattendance.ui \
     ../Filter/fcoupondocuments.ui \
     ../Filter/fcouponsservice.ui \
     ../Filter/fearningswash.ui \
     ../Filter/fheaderdebt.ui \
     ../Filter/ftaxreturn.ui \
+    ../Filter/ftaxlog.ui \
     ../Filter/fmenureview.ui \
     ../Filter/freportfromstoredproc.ui \
     ../Filter/fsalarybyemployes.ui \
@@ -634,6 +644,7 @@ FORMS    += mainwindow.ui \
     ../RowEditor/rerestdishtype.ui \
     ../RowEditor/rerestdish.ui \
     ../RowEditor/rerestdishmod.ui \
+    ../RowEditor/rerestdishcomment.ui \
     ../RowEditor/rereststore.ui \
     ../RowEditor/rerestprinter.ui \
     ../RowEditor/rerestbranch.ui \
@@ -706,6 +717,7 @@ FORMS    += mainwindow.ui \
     ../Filter/fbalanceoncard.ui \
     ../Filter/fgiftcart.ui \
     ../Filter/fgiftcartusage.ui \
+    ../Filter/fgiftcartfiscal.ui \
     ../Filter/dlggiftcartstatus.ui
 
 TRANSLATIONS += \

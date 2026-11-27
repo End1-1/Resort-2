@@ -4,6 +4,7 @@
 #include "storedoc.h"
 #include "cachecashdoc.h"
 #include "database2.h"
+#include "defstore.h"
 #include <QMenu>
 #include <QDir>
 #include <QProcess>
@@ -70,13 +71,15 @@ void FStoreDocs::apply(WReportGrid *rg)
     .setColumn(120, "", tr("Date"))
     .setColumn(220, "", tr("Type"))
     .setColumn(120, "", tr("State"))
+    .setColumn(100, "", tr("Viewed"))
     .setColumn(120, "", tr("Store"))
     .setColumn(100, "", tr("Amount"))
     .setColumn(100, "", tr("Partner"))
     .setColumn(150, "", tr("Operator"))
     .setColumn(150, "", tr("Registered"))
     .setColumn(400, "", tr("Comment"));
-    QString query = "select distinct(d.f_id) as f_id, d.f_date, dt.f_name, ds.f_name, "
+    QString query = QString("select distinct(d.f_id) as f_id, d.f_date, dt.f_name, ds.f_name, "
+                    "case when d.f_type=%1 then (case when d.f_viewed=1 then '%2' else '%3' end) else '' end, "
                     "st.f_name, d.f_amount, p.f_name, u.f_username, d.f_fullDate, d.f_remarks "
                     "from r_docs d "
                     "left join r_doc_type dt on dt.f_id=d.f_type "
@@ -84,7 +87,10 @@ void FStoreDocs::apply(WReportGrid *rg)
                     "left join r_partners p on p.f_id=d.f_partner "
                     "left join r_body b on b.f_doc=d.f_id "
                     "left join r_store st on st.f_id=b.f_store "
-                    "left join users u on u.f_id=d.f_op ";
+                    "left join users u on u.f_id=d.f_op ")
+                    .arg(STORE_DOC_IN)
+                    .arg(tr("Yes"))
+                    .arg(tr("No"));
     QString where = "where d.f_date between " + ui->deStart->dateMySql() + " and " + ui->deEnd->dateMySql();
 
     if(!ui->leDocType->isEmpty()) {
@@ -110,7 +116,7 @@ void FStoreDocs::apply(WReportGrid *rg)
     rg->fModel->setSqlQuery(query + where);
     rg->fModel->apply(rg);
     QList<int> col;
-    col << 5;
+    col << 6;
     QList<double> val;
     rg->fModel->sumOfColumns(col, val);
     rg->setTblTotalData(col, val);

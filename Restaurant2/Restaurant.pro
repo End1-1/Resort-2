@@ -58,6 +58,13 @@ SOURCES += main.cpp\
     orderlog.cpp \
     talonservice.cpp \
     dlgpaydebt.cpp \
+    dlgstoreinput.cpp \
+    dlgstoreinputdoc.cpp \
+    dlginventoryinput.cpp \
+    dlginventoryinputdoc.cpp \
+    dlgbreakageinput.cpp \
+    dlgbreakageinputdoc.cpp \
+    dlgshowstorage.cpp \
     dlgsessionopen.cpp \
     ../Base/utils.cpp \
     ../Base/base.cpp \
@@ -165,6 +172,13 @@ HEADERS  += rface.h \
     sessiondebtclose.h \
     debtpay.h \
     dlgpaydebt.h \
+    dlgstoreinput.h \
+    dlgstoreinputdoc.h \
+    dlginventoryinput.h \
+    dlginventoryinputdoc.h \
+    dlgbreakageinput.h \
+    dlgbreakageinputdoc.h \
+    dlgshowstorage.h \
     dlgsessionopen.h \
     ../Base/base.h \
     ../Base/basedialog.h \
@@ -262,6 +276,13 @@ FORMS    += rface.ui \
     rmessage.ui \
     dlgsessionopen.ui \
     dlgpaydebt.ui \
+    dlgstoreinput.ui \
+    dlgstoreinputdoc.ui \
+    dlginventoryinput.ui \
+    dlginventoryinputdoc.ui \
+    dlgbreakageinput.ui \
+    dlgbreakageinputdoc.ui \
+    dlgshowstorage.ui \
     rdesk.ui \
     splash.ui \
     rchangelanguage.ui \

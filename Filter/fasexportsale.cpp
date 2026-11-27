@@ -4,6 +4,7 @@
 #include "wreportgrid.h"
 #include "dlggetidname.h"
 #include "dlgasexportconstants.h"
+#include "dlgasexportdishaccounts.h"
 #include "database2.h"
 #include "doubledatabase.h"
 #include "message.h"
@@ -14,6 +15,7 @@
 #include <QProcess>
 #include <QSettings>
 #include <QSignalBlocker>
+#include <QStringList>
 #include <QTemporaryFile>
 #include <QTextStream>
 #include <QToolButton>
@@ -109,6 +111,68 @@ bool AsExportConstants::isValid(QString *errorMessage) const
     return true;
 }
 
+void AsExportDishAccounts::load()
+{
+    items.clear();
+    QSettings s(_ORGANIZATION_, _APPLICATION_);
+    s.beginGroup(AS_EXPORT_SETTINGS_GROUP);
+    s.beginGroup(QStringLiteral("dishes"));
+    const QStringList ids = s.childGroups();
+
+    for(const QString &idText : ids) {
+        bool ok = false;
+        const int dishId = idText.toInt(&ok);
+        if(!ok) {
+            continue;
+        }
+
+        s.beginGroup(idText);
+        AsExportDishAccount account;
+        account.buyerAccount = s.value(QStringLiteral("buyerAccount")).toString().trimmed();
+        account.prepayAccount = s.value(QStringLiteral("prepayAccount")).toString().trimmed();
+        account.cashlessAccount = s.value(QStringLiteral("cashlessAccount")).toString().trimmed();
+        account.vatAccount = s.value(QStringLiteral("vatAccount")).toString().trimmed();
+        account.ecoTax = s.value(QStringLiteral("ecoTax")).toString().trimmed();
+        account.expenseAccount = s.value(QStringLiteral("expenseAccount")).toString().trimmed();
+        s.endGroup();
+
+        if(account.isEmpty()) {
+            continue;
+        }
+
+        items.insert(dishId, account);
+    }
+
+    s.endGroup();
+    s.endGroup();
+}
+
+void AsExportDishAccounts::save() const
+{
+    QSettings s(_ORGANIZATION_, _APPLICATION_);
+    s.beginGroup(AS_EXPORT_SETTINGS_GROUP);
+    s.remove(QStringLiteral("dishes"));
+    s.beginGroup(QStringLiteral("dishes"));
+
+    for(QMap<int, AsExportDishAccount>::const_iterator it = items.constBegin(); it != items.constEnd(); ++it) {
+        if(it.value().isEmpty()) {
+            continue;
+        }
+
+        s.beginGroup(QString::number(it.key()));
+        s.setValue(QStringLiteral("buyerAccount"), it.value().buyerAccount);
+        s.setValue(QStringLiteral("prepayAccount"), it.value().prepayAccount);
+        s.setValue(QStringLiteral("cashlessAccount"), it.value().cashlessAccount);
+        s.setValue(QStringLiteral("vatAccount"), it.value().vatAccount);
+        s.setValue(QStringLiteral("ecoTax"), it.value().ecoTax);
+        s.setValue(QStringLiteral("expenseAccount"), it.value().expenseAccount);
+        s.endGroup();
+    }
+
+    s.endGroup();
+    s.endGroup();
+}
+
 namespace {
 enum ReportType {
     REPORT_COMMON1 = 0,
@@ -192,8 +256,8 @@ void openMissingItemCodesFile(const QMap<int, QString> &dishes)
 
     QTextStream out(&tempFile);
     out.setEncoding(QStringConverter::Utf8);
-    out << "Dishes without ArmSoft code (r_dish.f_as):\r\n";
-    out << "ID\tName\r\n";
+    out << QObject::tr("Dishes without ArmSoft code (r_dish.f_as):") << "\r\n";
+    out << QObject::tr("ID") << '\t' << QObject::tr("Name") << "\r\n";
 
     for(QMap<int, QString>::const_iterator it = dishes.constBegin(); it != dishes.constEnd(); ++it) {
         out << it.key() << '\t' << it.value() << "\r\n";
@@ -214,7 +278,8 @@ FAsExportSale::FAsExportSale(QWidget *parent) :
     fReportQuery(nullptr),
     fTotalQuery(nullptr),
     fHasSubType(false),
-    fConfigButton(nullptr)
+    fConfigButton(nullptr),
+    fDishButton(nullptr)
 {
     ui->setupUi(this);
     fConstants.load();
@@ -223,6 +288,9 @@ FAsExportSale::FAsExportSale(QWidget *parent) :
         ->setFocusPolicy(Qt::NoFocus);
     fConfigButton = fReportGrid->addToolBarButton(":/images/update.png", tr("Config"), SLOT(configConstants()), this);
     fConfigButton->setFocusPolicy(Qt::NoFocus);
+    fDishButton = fReportGrid->addToolBarButton(":/images/list.png", tr("Products"), SLOT(configDishAccounts()), this);
+    fDishButton->setFocusPolicy(Qt::NoFocus);
+    fDishButton->setToolTip(tr("Buyer, prepayment, cashless and VAT accounts, eco tax and expense account per product"));
     fReportQuery = new ReportQuery("as_export");
     fTotalQuery = new ReportQuery("as_export2");
     initReportTypes();
@@ -289,6 +357,10 @@ void FAsExportSale::updateFilterVisibility()
 
     if(fConfigButton) {
         fConfigButton->setVisible(common1);
+    }
+
+    if(fDishButton) {
+        fDishButton->setVisible(common1);
     }
 }
 
@@ -365,6 +437,8 @@ void FAsExportSale::applyCommon1Detail(WReportGrid *rg)
     int missingStore = 0;
     int missingItemCode = 0;
     QMap<int, QString> missingDishes;
+    AsExportDishAccounts dishAccounts;
+    dishAccounts.load();
 
     while(db.next()) {
         const QDate date = db.date("f_datecash");
@@ -388,19 +462,27 @@ void FAsExportSale::applyCommon1Detail(WReportGrid *rg)
             missingStore++;
         }
 
+        const AsExportDishAccount dishAccount = dishAccounts.items.value(dishId);
+        const QString buyerAccount = dishAccount.buyerAccount.isEmpty() ? fConstants.buyerAccount : dishAccount.buyerAccount;
+        const QString prepayAccount = dishAccount.prepayAccount.isEmpty() ? fConstants.prepayAccount : dishAccount.prepayAccount;
+        const QString cashlessAccount = dishAccount.cashlessAccount.isEmpty() ? fConstants.cashlessAccount : dishAccount.cashlessAccount;
+        const QString vatAccount = dishAccount.vatAccount.isEmpty() ? fConstants.vatAccount : dishAccount.vatAccount;
+        const QString ecoTax = dishAccount.ecoTax.isEmpty() ? fConstants.ecoTax : dishAccount.ecoTax;
+        const QString expenseAccount = dishAccount.expenseAccount.isEmpty() ? fConstants.expenseAccount : dishAccount.expenseAccount;
+
         QList<QVariant> row;
         row << date.toString("dd.MM.yyyy")
             << QString::number(docNumber++)
             << fConstants.buyer
             << storeAs
-            << fConstants.buyerAccount
-            << fConstants.prepayAccount
-            << fConstants.cashlessAccount
+            << buyerAccount
+            << prepayAccount
+            << cashlessAccount
             << fConstants.cashlessAmount
             << fConstants.prepayUsage
             << fConstants.comment
             << fConstants.vatCalcMethod
-            << fConstants.vatAccount
+            << vatAccount
             << fConstants.issueMethod
             << fConstants.docStatus
             << storeAs
@@ -411,8 +493,8 @@ void FAsExportSale::applyCommon1Detail(WReportGrid *rg)
             << formatAmount(amount)
             << fConstants.vatLine
             << fConstants.transType
-            << fConstants.ecoTax
-            << fConstants.expenseAccount
+            << ecoTax
+            << expenseAccount
             << fConstants.revenueAccount
             << QString();
 
@@ -535,6 +617,18 @@ void FAsExportSale::configConstants()
 
     dlg.fillValues(fConstants);
     fConstants.save();
+
+    if(ui->cbReportType->currentIndex() == REPORT_COMMON1 && ui->r1->isChecked()) {
+        apply(fReportGrid);
+    }
+}
+
+void FAsExportSale::configDishAccounts()
+{
+    DlgAsExportDishAccounts dlg(fConstants, this);
+    if(dlg.exec() != QDialog::Accepted) {
+        return;
+    }
 
     if(ui->cbReportType->currentIndex() == REPORT_COMMON1 && ui->r1->isChecked()) {
         apply(fReportGrid);

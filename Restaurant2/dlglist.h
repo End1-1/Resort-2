@@ -25,6 +25,7 @@ private:
     QString fName;
     QVariant fResult;
     void build(const QString &sql);
+    void applyFilter(const QString &text);
 };
 
 #endif // DLGLIST_H

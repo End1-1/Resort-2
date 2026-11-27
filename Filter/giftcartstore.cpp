@@ -75,7 +75,8 @@ int GiftCartStore::insertDocHeader(Database &db, int docType, double amount, con
     bind[":f_amount"] = amount;
     bind[":f_remarks"] = remarks;
     bind[":f_op"] = Base::fPreferences.getLocal(def_working_user_id).toInt();
-    bind[":f_fullDate"] = QDateTime::currentDateTime();
+    // Qt 6 MySQL driver writes QDateTime as UTC. Bind the clock as text so local time is stored.
+    bind[":f_fullDate"] = QDateTime::currentDateTime().toString("yyyy-MM-dd HH:mm:ss");
     bind[":f_payment"] = 1;
 
     const int docId = db.insert("r_docs", bind);
@@ -277,7 +278,8 @@ bool GiftCartStore::moveStatus(Database &db, int cardId, int newStatus, QString 
         return false;
     }
 
-    if(fiscal != 0 && !isSoldStatus(newStatus)) {
+    // Real fiscal receipt only (placeholders like -1/-88 are not sold).
+    if(fiscal > 0 && !isSoldStatus(newStatus)) {
         error = QObject::tr("Sold gift card can be moved only to warehouse/status %1.").arg(SOLD_CARD_STATUS);
         return false;
     }
@@ -315,18 +317,8 @@ bool GiftCartStore::moveStatus(Database &db, int cardId, int newStatus, QString 
     const double price = rows.at(0).at(0).toDouble();
     const QString remarks = QObject::tr("Gift card %1").arg(code);
 
-    const int fromStore = (isSoldStatus(newStatus) || oldStatus > 0) ? oldStatus : 0;
-    if(fromStore > 0) {
-        const double onHand = storeBalance(db, fromStore, dishId);
-        if(onHand + 0.0001 < 1.0) {
-            error = QObject::tr("Not enough stock in warehouse %1 for material %2 (on hand: %3). "
-                                "Card status is the warehouse id; stock must be on that warehouse.")
-                    .arg(fromStore)
-                    .arg(dishId)
-                    .arg(QString::number(onHand, 'f', 3));
-            return false;
-        }
-    }
+    // Stock is not gated here: card list (d_gift_cart.f_status) is the source of truth for
+    // whether a card can be sold/moved. Warehouse qty can diverge after historical double write-offs.
 
 #ifdef RESORT_AUDIT_LOG
     const QString snapshotBefore = ResortLog::giftCardSnapshotJson(db, cardId);

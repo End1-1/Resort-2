@@ -2,7 +2,7 @@
 #define RERESTDISH_H
 
 #include "roweditordialog.h"
-#include "dwselectordishmod.h"
+#include "cacherestdishmod.h"
 #include "dwselectordishtype.h"
 #include "dwselectorreststore.h"
 #include "dwselectordish.h"
@@ -42,6 +42,8 @@ private slots:
     void on_btnCancel_clicked();
     void on_btnOk_clicked();
     void on_btnAddModifier_clicked();
+    void on_btnCopyModifiers_clicked();
+    void on_btnPasteModifiers_clicked();
     void on_btnLoadImage_clicked();
     void on_btnAppendRecipe_clicked();
     void on_btnRemoveRecipeRow_clicked();
@@ -56,7 +58,6 @@ private:
     bool fImageChanged;
     bool fImageLoaded;
     DWSelectorDishType *fDockType;
-    DWSelectorDishMod *fDockMod;
     DWSelectorDish *fDockDish;
     QStringList fRemovedModifiers;
     DWSelectorRestStore *fRestStore;
@@ -68,6 +69,7 @@ private:
     inline void setCellValue(int row, int column, const QString &value);
     void addDishRow(const QString &code, const QString &name, double qty);
     QStringList fPrinterNames;
+    static QList<QPair<QString, QString> > fModifiersClipboard;
 };
 
 #endif // RERESTDISH_H

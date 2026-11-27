@@ -295,3 +295,28 @@ create table if not exists o_header_debt (
   key idx_o_header_debt_dt (f_datetime)
 );
 alter table o_header_debt add column f_payment_mode integer default null;
+
+/* Restaurant2 POS inventory drafts (st_header) */
+alter table st_header add column f_state smallint default 0;
+alter table st_header add column f_inv nvarchar(32);
+alter table st_header add column f_remarks tinytext;
+alter table st_header add column f_op integer;
+
+/* Restaurant2 POS breakage (Ջարդ) of fixed assets */
+alter table r_dish add column f_fixedasset smallint default 0;
+create table if not exists r_breakage_header (
+  f_id integer primary key auto_increment,
+  f_date date,
+  f_store integer,
+  f_state smallint default 0,
+  f_remarks tinytext,
+  f_op integer,
+  f_amount decimal(12,2) default 0
+);
+create table if not exists r_breakage_body (
+  f_id integer primary key auto_increment,
+  f_doc integer,
+  f_goods integer,
+  f_qty decimal(12,2),
+  f_amount decimal(12,2) default 0
+);

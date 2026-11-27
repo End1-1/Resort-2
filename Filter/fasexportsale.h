@@ -28,6 +28,7 @@ private:
     bool fHasSubType;
     AsExportConstants fConstants;
     QToolButton *fConfigButton;
+    QToolButton *fDishButton;
     void initReportTypes();
     void loadReportType();
     void updateFilterVisibility();
@@ -42,6 +43,7 @@ private slots:
     void storeEditDoubleClick(bool v);
     void reportTypeChanged(int index);
     void configConstants();
+    void configDishAccounts();
 };
 
 #endif // FASEXPORTSALE_H

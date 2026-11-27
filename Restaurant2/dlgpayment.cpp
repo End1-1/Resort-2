@@ -380,13 +380,6 @@ void DlgPayment::on_btnOk_clicked()
     DatabaseResult drDisc;
     drDisc.select(fDb, "select * from o_temp_disc where f_id=:f_id", fDbBind);
 
-    if(ui->leDept->asDouble() > 0.1) {
-        if(ui->leDeptHolder->fHiddenText.toInt() == 0) {
-            message_error(tr("Costumer is not defined"));
-            return;
-        }
-    }
-
     if(!fPendingTalonCode.isEmpty()) {
         TalonRedeemInfo info;
         QString error;
@@ -411,7 +404,8 @@ void DlgPayment::on_btnOk_clicked()
     fDbBind[":f_discountCard"] = ui->leCouponNumber->property("card");
     fDbBind[":f_costumer"] = ui->leCardHolder->fHiddenText.toInt();
     fDbBind[":f_finalAmount"] = ui->leFinalAmount->asDouble();
-    fDbBind[":f_debt"] = ui->leDept->asDouble();
+    fDbBind[":f_bank"] = ui->leDept->asDouble();
+    fDbBind[":f_debt"] = 0;
     fDbBind[":f_debtHolder"] = ui->leDeptHolder->fHiddenText.toInt();
 
     if(drDisc.rowCount() > 0) {
@@ -427,13 +421,6 @@ void DlgPayment::on_btnOk_clicked()
         if(!fDb.insertWithoutId("o_header_payment", fDbBind)) {
             message_error(fDb.fLastError);
         }
-    }
-
-    if(ui->leDept->asDouble() > 0) {
-        fDbBind[":f_id"] = fOrder;
-        fDbBind[":f_holder"] = ui->leDeptHolder->fHiddenText.toInt();
-        fDbBind[":f_debt"] = ui->leDept->asDouble();
-        fDb.insertWithoutId("o_debts", fDbBind);
     }
 
     if(ui->leCouponNumber->asInt() > 0) {
@@ -1267,14 +1254,8 @@ void DlgPayment::on_btnPrepaid_clicked()
     DatabaseResult drDisc;
     drDisc.select(fDb, "select * from o_temp_disc where f_id=:f_id", fDbBind);
 
-    if(ui->leDept->asDouble() > 0.1) {
-        if(ui->leDeptHolder->fHiddenText.toInt() == 0) {
-            message_error(tr("Dept holder is not defined"));
-            return;
-        }
-    }
-
     fDbBind[":f_cash"] = ui->btnCouponService->isChecked() ? 0 : ui->leCash->asDouble();
+    fDbBind[":f_idram"] = ui->leIdram->asDouble();
     fDbBind[":f_card"] = ui->leCard->asDouble();
     fDbBind[":f_couponservice"] = ui->btnCouponService->isChecked() ? ui->leCash->asDouble() : 0;
     fDbBind[":f_coupon"] = ui->leCouponAmount->asDouble();
@@ -1284,7 +1265,8 @@ void DlgPayment::on_btnPrepaid_clicked()
     fDbBind[":f_discountCard"] = ui->leCouponNumber->property("card");
     fDbBind[":f_costumer"] = ui->leCardHolder->fHiddenText.toInt();
     fDbBind[":f_finalAmount"] = ui->leFinalAmount->asDouble();
-    fDbBind[":f_debt"] = ui->leDept->asDouble();
+    fDbBind[":f_bank"] = ui->leDept->asDouble();
+    fDbBind[":f_debt"] = 0;
     fDbBind[":f_debtHolder"] = ui->leDeptHolder->fHiddenText.toInt();
 
     if(drDisc.rowCount() > 0) {
@@ -1300,13 +1282,6 @@ void DlgPayment::on_btnPrepaid_clicked()
         if(!fDb.insertWithoutId("o_header_payment", fDbBind)) {
             message_error(fDb.fLastError);
         }
-    }
-
-    if(ui->leDept->asDouble() > 0) {
-        fDbBind[":f_id"] = fOrder;
-        fDbBind[":f_holder"] = ui->leDeptHolder->fHiddenText.toInt();
-        fDbBind[":f_debt"] = ui->leDept->asDouble();
-        fDb.insertWithoutId("o_debts", fDbBind);
     }
 
     if(ui->leCouponNumber->asInt() > 0) {

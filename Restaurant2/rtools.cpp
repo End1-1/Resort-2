@@ -4,6 +4,10 @@
 #include "rmessage.h"
 #include "session.h"
 #include "dlgpaydebt.h"
+#include "dlgstoreinput.h"
+#include "dlginventoryinput.h"
+#include "dlgbreakageinput.h"
+#include "dlgshowstorage.h"
 
 RTools::RTools(QWidget *parent) :
     BaseExtendedDialog(parent),
@@ -152,4 +156,28 @@ void RTools::on_btnPayDebt_clicked()
 {
     accept();
     DlgPayDebt::showDialog(fDesk);
+}
+
+void RTools::on_btnInventoryInput_clicked()
+{
+    accept();
+    DlgInventoryInput::showDialog(fDesk);
+}
+
+void RTools::on_btnStoreInput_clicked()
+{
+    accept();
+    DlgStoreInput::showDialog(fDesk);
+}
+
+void RTools::on_btnBreakageInput_clicked()
+{
+    accept();
+    DlgBreakageInput::showDialog(fDesk);
+}
+
+void RTools::on_btnShowStorage_clicked()
+{
+    accept();
+    DlgShowStorage::showDialog(fDesk);
 }

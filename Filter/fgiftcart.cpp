@@ -207,17 +207,29 @@ void FGiftCart::onRowDoubleClick(const QList<QVariant> &row)
         return;
     }
 
-    if(row.size() < 2) {
+    if(row.isEmpty()) {
         message_error(tr("Select a gift card row."));
         return;
     }
 
-    int cardId = row.at(0).toInt();
-    if(cardId <= 0) {
-        cardId = static_cast<int>(row.at(0).toLongLong());
+    // Detailed columns: 0=f_id, 1=f_code, 2=f_num, ...
+    // Do not cast oversized values (card codes) to int — that invents a bogus f_id.
+    int cardId = 0;
+    bool idOk = false;
+    const int parsedId = row.at(0).toInt(&idOk);
+    if(idOk && parsedId > 0) {
+        cardId = parsedId;
     }
 
-    const QString code = row.at(1).toString().trimmed();
+    QString code = row.size() > 1 ? row.at(1).toString().trimmed() : QString();
+    if(cardId <= 0) {
+        // Column layout may have shifted (e.g. f_id missing): col0 holds the full code.
+        const QString maybeCode = row.at(0).toString().trimmed();
+        if(maybeCode.length() > 4) {
+            code = maybeCode;
+        }
+    }
+
     if(cardId <= 0 && code.isEmpty()) {
         message_error(tr("Select a gift card row."));
         return;
@@ -242,12 +254,27 @@ void FGiftCart::showCardUsage()
     }
 
     QList<QVariant> row;
-    if(fReportGrid->fillRowValuesOut(row) < 0 || row.size() < 3) {
+    if(fReportGrid->fillRowValuesOut(row) < 0 || row.size() < 2) {
         message_error(tr("Select a gift card row."));
         return;
     }
 
-    const QString code = row.at(1).toString();
-    const QString label = row.at(2).toString().isEmpty() ? code : row.at(2).toString();
+    // Detailed columns: 0=f_id, 1=f_code, 2=f_num
+    QString code = row.at(1).toString().trimmed();
+    QString label = row.size() > 2 ? row.at(2).toString().trimmed() : QString();
+    if(code.isEmpty() || code.length() <= 4) {
+        const QString maybeCode = row.at(0).toString().trimmed();
+        if(maybeCode.length() > 4) {
+            code = maybeCode;
+            label = row.size() > 1 ? row.at(1).toString().trimmed() : label;
+        }
+    }
+    if(code.isEmpty()) {
+        message_error(tr("Select a gift card row."));
+        return;
+    }
+    if(label.isEmpty()) {
+        label = code;
+    }
     FGiftCartUsage::openReport(code, label);
 }

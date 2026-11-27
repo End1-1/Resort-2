@@ -27,8 +27,8 @@ private slots:
     void on_tblData_currentItemChanged(QTableWidgetItem *current, QTableWidgetItem *previous);
     void on_btnPrint_clicked();
     void on_btnTracking_clicked();
-
     void on_btnSetFiscalNumber_clicked();
+    void on_tblFiscal_cellDoubleClicked(int row, int column);
 
 private:
     Ui::DlgGPOSOrderInfo* ui;
@@ -38,6 +38,13 @@ private:
     void updateOrderTotal();
     void recalculateStoreForOrder();
     int storeForDish(int dishId, int orderId);
+    void loadFiscalLog(const QString &orderId);
+    void loadCardInfo(const QString &orderId);
+    void loadTalonInfo(const QString &orderId);
+    void clearCardInfo();
+    void clearTalonInfo();
+    void setExtraTabVisible(QWidget *tab, bool visible);
+    static QString decodeFiscalIn(const QString &raw);
 };
 
 #endif // DLGGPOSORDERINFO_H

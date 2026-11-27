@@ -45,6 +45,14 @@ private slots:
 
     void on_btnPayDebt_clicked();
 
+    void on_btnInventoryInput_clicked();
+
+    void on_btnStoreInput_clicked();
+
+    void on_btnBreakageInput_clicked();
+
+    void on_btnShowStorage_clicked();
+
 private:
     Ui::RTools* ui;
     RDesk* fDesk;

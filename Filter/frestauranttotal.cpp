@@ -414,9 +414,9 @@ FRestaurantTotal::FRestaurantTotal(QWidget *parent) :
     fReportGrid->fIncludes["sum(op.f_idram)"] = false;
     fReportGrid->fIncludes["sum(op.f_prepaid)"] = false;
     fReportGrid->fIncludes["sum(op.f_discount)"] = false;
+    fReportGrid->fIncludes["sum(op.f_bank)"] = false;
     fReportGrid->fIncludes["sum(op.f_debt)"] = false;
     fReportGrid->fIncludes["sum(op.f_coupon)"] = false;
-    fReportGrid->fIncludes["sum(op.f_couponbank)"] = false;
     fReportGrid->fIncludes["sum(op.f_couponservice)"] = false;
     fReportGrid->fIncludes["tl.f_special"] = false;
     fReportGrid->fIncludes["tl.f_partner"] = false;
@@ -457,16 +457,16 @@ QString FRestaurantTotal::resolveAggregateIncludeField(const QString &field)
         return QStringLiteral("sum(op.f_discount)");
     }
 
+    if(field == QLatin1String("op.f_bank")) {
+        return QStringLiteral("sum(op.f_bank)");
+    }
+
     if(field == QLatin1String("op.f_debt")) {
         return QStringLiteral("sum(op.f_debt)");
     }
 
     if(field == QLatin1String("op.f_coupon")) {
         return QStringLiteral("sum(op.f_coupon)");
-    }
-
-    if(field == QLatin1String("op.f_couponbank")) {
-        return QStringLiteral("sum(op.f_couponbank)");
     }
 
     if(field == QLatin1String("op.f_couponservice")) {
@@ -488,9 +488,9 @@ void FRestaurantTotal::syncColumnIncludesFromCheckboxes(bool countAmount)
         QStringLiteral("sum(op.f_idram)"),
         QStringLiteral("sum(op.f_prepaid)"),
         QStringLiteral("sum(op.f_discount)"),
+        QStringLiteral("sum(op.f_bank)"),
         QStringLiteral("sum(op.f_debt)"),
         QStringLiteral("sum(op.f_coupon)"),
-        QStringLiteral("sum(op.f_couponbank)"),
         QStringLiteral("sum(op.f_couponservice)")
     };
 
@@ -589,9 +589,9 @@ void FRestaurantTotal::apply(WReportGrid *rg)
         fReportGrid->fIncludes["sum(op.f_idram)"] = true;
         fReportGrid->fIncludes["sum(op.f_prepaid)"] = true;
         fReportGrid->fIncludes["sum(op.f_discount)"] = true;
+        fReportGrid->fIncludes["sum(op.f_bank)"] = true;
         fReportGrid->fIncludes["sum(op.f_debt)"] = true;
         fReportGrid->fIncludes["sum(op.f_coupon)"] = true;
-        fReportGrid->fIncludes["sum(op.f_couponbank)"] = true;
         fReportGrid->fIncludes["sum(op.f_couponservice)"] = true;
     }
 
@@ -634,9 +634,9 @@ void FRestaurantTotal::apply(WReportGrid *rg)
     rg->fFieldsWidths[tr("Card")] = 80;
     rg->fFieldsWidths["Idram"] = 80;
     rg->fFieldsWidths["Փոխանցում"] = 80;
+    rg->fFieldsWidths["Պարտք"] = 80;
     rg->fFieldsWidths[tr("Discount")] = 80;
     rg->fFieldsWidths["Նվեր քարտ"] = 80;
-    rg->fFieldsWidths["Նվեր փոխանցում"] = 80;
     rg->fFieldsWidths["Ավտոկտրոն"] = 80;
     rg->fFieldsWidths["Հատուկ"] = 80;
     rg->fFieldsWidths[tr("Talon partner code")] = 0;
@@ -686,10 +686,10 @@ void FRestaurantTotal::apply(WReportGrid *rg)
                         << "sum(op.f_card)"
                         << "sum(op.f_idram)"
                         << "sum(op.f_prepaid)"
+                        << "sum(op.f_bank)"
                         << "sum(op.f_debt)"
                         << "sum(op.f_discount)"
                         << "sum(op.f_coupon)"
-                        << "sum(op.f_couponbank)"
                         << "sum(op.f_couponservice)";
         }
     } else {
@@ -740,10 +740,10 @@ void FRestaurantTotal::apply(WReportGrid *rg)
     rg->fFieldTitles["sum(op.f_card)"] = tr("Card");
     rg->fFieldTitles["sum(op.f_idram)"] = "Idram";
     rg->fFieldTitles["sum(op.f_prepaid)"] = "Կանխավճար";
-    rg->fFieldTitles["sum(op.f_debt)"] = "Փոխանցում";
+    rg->fFieldTitles["sum(op.f_bank)"] = "Փոխանցում";
+    rg->fFieldTitles["sum(op.f_debt)"] = "Պարտք";
     rg->fFieldTitles["sum(op.f_discount)"] = tr("Discount");
     rg->fFieldTitles["sum(op.f_coupon)"] = "Նվեր քարտ";
-    rg->fFieldTitles["sum(op.f_couponbank)"] = "Նվեր փոխանցում";
     rg->fFieldTitles["sum(op.f_couponservice)"] = "Ավտոկտրոն";
     rg->fFieldTitles["tl.f_special"] = "Հատուկ";
     rg->fFieldTitles["tl.f_partner"] = tr("Talon partner code");
@@ -923,7 +923,7 @@ void FRestaurantTotal::apply(WReportGrid *rg)
         }
     }
 
-    group = group.replace("op.f_cash,op.f_card,op.f_discount,op.f_debt,op.f_coupon,op.f_couponbank,op.f_couponservice,,",
+    group = group.replace("op.f_cash,op.f_card,op.f_discount,op.f_bank,op.f_debt,op.f_coupon,op.f_couponservice,,",
                           "");
 
     if(group.length() > 0) {
@@ -958,9 +958,9 @@ void FRestaurantTotal::apply(WReportGrid *rg)
                   << rg->fModel->columnIndex("Idram")
                   << rg->fModel->columnIndex("Կանխավճար")
                   << rg->fModel->columnIndex("Փոխանցում")
+                  << rg->fModel->columnIndex("Պարտք")
                   << rg->fModel->columnIndex(tr("Discount"))
                   << rg->fModel->columnIndex("Նվեր քարտ")
-                  << rg->fModel->columnIndex("Նվեր փոխանցում")
                   << rg->fModel->columnIndex("Ավտոկտրոն");
     }
 

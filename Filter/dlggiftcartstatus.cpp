@@ -41,26 +41,32 @@ bool DlgGiftCartStatus::loadCard()
 
     const QString selectBody = QStringLiteral(
         "select c.f_id, c.f_code, c.f_initialamount, coalesce(c.f_status, 0) as f_status, "
-        "coalesce(s.f_name, '') as f_status_name, coalesce(c.f_fiscal, 0) as f_fiscal "
+        "coalesce(s.f_name, '') as f_status_name, coalesce(c.f_fiscal, 0) as f_fiscal, "
+        "coalesce(c.f_info, '') as f_info "
         "from d_gift_cart c "
         "left join d_gift_cart_statuses s on s.f_id=c.f_status ");
 
-    auto runSelect = [&](const QString &whereSql, QMap<QString, QVariant> b) -> bool {
+    auto runSelect = [&](const QString &whereSql, QMap<QString, QVariant> b) -> int {
         rows.clear();
-        return db.select(selectBody + whereSql, b, rows) >= 0 && !rows.isEmpty();
+        return db.select(selectBody + whereSql, b, rows);
     };
 
-    bind.clear();
-    if(fCardId > 0) {
-        bind[":f_id"] = fCardId;
-        if(!runSelect(QStringLiteral("where c.f_id=:f_id"), bind) && !fCardCode.isEmpty()) {
-            bind.clear();
-            bind[":f_code"] = fCardCode;
-            runSelect(QStringLiteral("where c.f_code=:f_code"), bind);
-        }
-    } else if(!fCardCode.isEmpty()) {
+    // Prefer unique f_code: row id can be wrong if grid columns shifted.
+    int selectResult = -2;
+    if(!fCardCode.isEmpty()) {
+        bind.clear();
         bind[":f_code"] = fCardCode;
-        runSelect(QStringLiteral("where c.f_code=:f_code"), bind);
+        selectResult = runSelect(QStringLiteral("where c.f_code=:f_code"), bind);
+    }
+    if(rows.isEmpty() && fCardId > 0) {
+        bind.clear();
+        bind[":f_id"] = fCardId;
+        selectResult = runSelect(QStringLiteral("where c.f_id=:f_id"), bind);
+    }
+
+    if(selectResult == -1) {
+        message_error(db.fLastError.isEmpty() ? tr("Gift card not found.") : db.fLastError);
+        return false;
     }
 
     if(rows.isEmpty()) {
@@ -69,10 +75,14 @@ bool DlgGiftCartStatus::loadCard()
     }
 
     fCardId = rows.at(0).at(0).toInt();
-    ui->leCode->setText(rows.at(0).at(1).toString());
+    fCardCode = rows.at(0).at(1).toString().trimmed();
+    ui->leCode->setText(fCardCode);
     ui->leAmount->setText(QString::number(rows.at(0).at(2).toDouble(), 'f', 0));
     fCurrentStatus = rows.at(0).at(3).toInt();
-    fSold = rows.at(0).at(5).toInt() != 0;
+    // Sold = real fiscal receipt number (>0). Negative placeholders (-1/-88) are not sold.
+    fSold = rows.at(0).at(5).toInt() > 0;
+    fOriginalInfo = rows.at(0).at(6).toString();
+    ui->leInfo->setText(fOriginalInfo);
 
     QString currentName = rows.at(0).at(4).toString();
     if(currentName.isEmpty() && GiftCartStore::isSoldStatus(fCurrentStatus)) {
@@ -104,7 +114,7 @@ void DlgGiftCartStatus::populateStatuses()
         return;
     }
 
-    int firstSelectable = -1;
+    int currentIndex = -1;
     auto addStatusItem = [&](int statusId, const QString &name) {
         QString label = name;
         if(label.isEmpty()) {
@@ -114,10 +124,9 @@ void DlgGiftCartStatus::populateStatuses()
             label += tr(" (current)");
         }
         const int idx = ui->cbNewStatus->count();
-        ui->cbNewStatus->addItem(label);
-        ui->cbNewStatus->setItemData(idx, statusId, Qt::UserRole);
-        if(statusId != fCurrentStatus && firstSelectable < 0) {
-            firstSelectable = idx;
+        ui->cbNewStatus->addItem(label, statusId);
+        if(statusId == fCurrentStatus) {
+            currentIndex = idx;
         }
     };
 
@@ -129,6 +138,13 @@ void DlgGiftCartStatus::populateStatuses()
                     break;
                 }
             }
+        } else {
+            for(const QList<QVariant> &row : rows) {
+                if(row.at(0).toInt() == fCurrentStatus) {
+                    addStatusItem(row.at(0).toInt(), row.at(1).toString());
+                    break;
+                }
+            }
         }
     } else {
         for(const QList<QVariant> &row : rows) {
@@ -136,15 +152,26 @@ void DlgGiftCartStatus::populateStatuses()
         }
     }
 
-    if(firstSelectable >= 0) {
-        ui->cbNewStatus->setCurrentIndex(firstSelectable);
+    if(currentIndex >= 0) {
+        ui->cbNewStatus->setCurrentIndex(currentIndex);
+    } else if(ui->cbNewStatus->count() > 0) {
+        ui->cbNewStatus->setCurrentIndex(0);
     }
 
-    ui->btnOk->setEnabled(firstSelectable >= 0);
+    // Comment can always be saved after a successful load.
+    ui->btnOk->setEnabled(true);
+}
 
-    if(firstSelectable < 0) {
-        message_error(tr("No available status to select."));
+bool DlgGiftCartStatus::saveInfo(const QString &info, QString &error)
+{
+    Database &db = fMainWindow->fDb;
+    QMap<QString, QVariant> bind;
+    bind[":f_info"] = info;
+    if(!db.update("d_gift_cart", bind, where_id(fCardId))) {
+        error = db.fLastError;
+        return false;
     }
+    return true;
 }
 
 void DlgGiftCartStatus::on_btnOk_clicked()
@@ -154,35 +181,53 @@ void DlgGiftCartStatus::on_btnOk_clicked()
         return;
     }
 
-    if(ui->cbNewStatus->currentIndex() < 0) {
-        message_error(tr("Select a new status."));
+    const QString newInfo = ui->leInfo->text().trimmed();
+    const bool infoChanged = newInfo != fOriginalInfo.trimmed();
+
+    bool statusChanged = false;
+    int newStatus = fCurrentStatus;
+    if(ui->cbNewStatus->currentIndex() >= 0) {
+        newStatus = ui->cbNewStatus->currentData().toInt();
+        statusChanged = newStatus != fCurrentStatus;
+    }
+
+    if(!infoChanged && !statusChanged) {
+        message_error(tr("Nothing was changed."));
         return;
     }
 
-    const int newStatus = ui->cbNewStatus->itemData(ui->cbNewStatus->currentIndex(), Qt::UserRole).toInt();
-    if(newStatus <= 0) {
-        message_error(tr("Select a new status."));
-        return;
+    if(statusChanged) {
+        if(newStatus <= 0) {
+            message_error(tr("Select a new status."));
+            return;
+        }
+        if(fSold && !GiftCartStore::isSoldStatus(newStatus)) {
+            message_error(tr("Sold gift card can be moved only to status %1.").arg(GiftCartStore::SOLD_CARD_STATUS));
+            return;
+        }
+
+        QString error;
+        if(!GiftCartStore::moveStatus(fMainWindow->fDb, fCardId, newStatus, error)) {
+            message_error(error);
+            return;
+        }
     }
 
-    if(newStatus == fCurrentStatus) {
-        message_error(tr("Status was not changed."));
-        return;
+    if(infoChanged) {
+        QString error;
+        if(!saveInfo(newInfo, error)) {
+            message_error(error);
+            return;
+        }
     }
 
-    if(fSold && !GiftCartStore::isSoldStatus(newStatus)) {
-        message_error(tr("Sold gift card can be moved only to status %1.").arg(GiftCartStore::SOLD_CARD_STATUS));
-        return;
+    if(statusChanged && infoChanged) {
+        message_info(tr("Saved."));
+    } else if(statusChanged) {
+        message_info(tr("Status changed."));
+    } else {
+        message_info(tr("Comment saved."));
     }
-
-    QString error;
-
-    if(!GiftCartStore::moveStatus(fMainWindow->fDb, fCardId, newStatus, error)) {
-        message_error(error);
-        return;
-    }
-
-    message_info(tr("Status changed."));
     accept();
 }
 

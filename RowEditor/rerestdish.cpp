@@ -14,6 +14,7 @@
 #include <QColorDialog>
 #include <QFileDialog>
 #include <QBuffer>
+#include <QInputDialog>
 
 #define SEL_DISH 1
 #define SEL_UNIT 2
@@ -26,6 +27,8 @@ enum MenuTableColumn {
     MENU_COL_PRICE = 4,
     MENU_COL_PRINT1 = 5
 };
+
+QList<QPair<QString, QString> > RERestDish::fModifiersClipboard;
 
 RERestDish::RERestDish(QList<QVariant>& values, QWidget *parent) :
     RowEditorDialog(values, TRACK_DISH, parent),
@@ -55,6 +58,7 @@ RERestDish::RERestDish(QList<QVariant>& values, QWidget *parent) :
     addWidget(ui->leBarcode, "Barcode");
     addWidget(ui->chNeedEmark, "Emarks needed");
     addWidget(ui->chIsEnabled, "Enabled");
+    addWidget(ui->chFixedAsset, "Հիմնական միջոց");
     /*
     addWidget(ui->leDefStore, "Def store name");
     addWidget(ui->leDefStoreName, "Def store name");*/
@@ -102,9 +106,6 @@ RERestDish::RERestDish(QList<QVariant>& values, QWidget *parent) :
         row++;
     }
     Utils::tableSetColumnWidths(ui->tblModifier, ui->tblModifier->columnCount(), 0, 0, 300, 30);
-    fDockMod = new DWSelectorDishMod(this);
-    fDockMod->configure();
-    connect(fDockMod, SIGNAL(dishMod(CI_RestDishMod*)), this, SLOT(dishMod(CI_RestDishMod*)));
     fDockType = new DWSelectorDishType(this);
     fDockType->configure();
     fDockType->setSelector(ui->leTypeCode);
@@ -150,7 +151,7 @@ bool RERestDish::openEditor(int dishId, QWidget *parent)
                             "select d.f_id, p.f_%1 as f_partname, d.f_defstore, st.f_name as f_defstorename, "
                             "d.f_type, t.f_%1 as f_type_name, d.f_%1 as f_dish_name, d.f_armsoftname, d.f_text_%1 as f_description, "
                             "d.f_bgColor, d.f_textColor, d.f_queue, d.f_adgt, d.f_as, d.f_lastPrice, d.f_unit, u.f_name as f_unitName, "
-                            "d.f_minreminder, d.f_taxdebt, d.f_scancode, d.f_needemarks, d.f_enabled "
+                            "d.f_minreminder, d.f_taxdebt, d.f_scancode, d.f_needemarks, d.f_enabled, d.f_fixedasset "
                             "from r_dish d "
                             "inner join r_dish_type t on t.f_id=d.f_type "
                             "inner join r_dish_part p on p.f_id=t.f_part "
@@ -162,7 +163,7 @@ bool RERestDish::openEditor(int dishId, QWidget *parent)
         message_error(tr("Dish not found"));
         return false;
     }
-    static const int kDishEditorFieldCount = 22;
+    static const int kDishEditorFieldCount = 23;
     if (dr.columnCount() != kDishEditorFieldCount) {
         message_error(tr("Dish not found"));
         return false;
@@ -497,6 +498,12 @@ void RERestDish::btnRemoveModifier(int row)
 {
     fRemovedModifiers.append(ui->tblModifier->item(row, 0)->text());
     ui->tblModifier->removeRow(row);
+    for(int i = 0; i < ui->tblModifier->rowCount(); i++) {
+        EPushButton *b = qobject_cast<EPushButton *>(ui->tblModifier->cellWidget(i, 3));
+        if(b) {
+            b->setTag(i);
+        }
+    }
 }
 
 void RERestDish::on_btnTextColor_clicked()
@@ -600,7 +607,79 @@ void RERestDish::addDishRow(const QString &code, const QString &name, double qty
 
 void RERestDish::on_btnAddModifier_clicked()
 {
-    fDockMod->thisShow(true);
+    bool ok = false;
+    const QString name = QInputDialog::getText(this, tr("Optional modifiers"), tr("Name"),
+                                               QLineEdit::Normal, QString(), &ok).trimmed();
+    if(!ok || name.isEmpty()) {
+        return;
+    }
+
+    for(int i = 0; i < ui->tblModifier->rowCount(); i++) {
+        if(ui->tblModifier->item(i, 2)
+                && ui->tblModifier->item(i, 2)->text().compare(name, Qt::CaseInsensitive) == 0) {
+            return;
+        }
+    }
+
+    QString modId;
+    fDbBind[":f_am"] = name;
+    fDbBind[":f_en"] = name;
+    fDbBind[":f_ru"] = name;
+    fDb.select("select f_id from r_dish_mod where f_am=:f_am or f_en=:f_en or f_ru=:f_ru",
+               fDbBind, fDbRows);
+    if(fDbRows.count() > 0) {
+        modId = fDbRows.at(0).at(0).toString();
+    } else {
+        fDbBind[":f_am"] = name;
+        fDbBind[":f_en"] = name;
+        fDbBind[":f_ru"] = name;
+        modId = QString::number(fDb.insert("r_dish_mod", fDbBind));
+        CacheRestDishMod::instance()->clear();
+        CacheRestDishMod::instance()->load();
+    }
+
+    CI_RestDishMod mod;
+    mod.fCode = modId;
+    mod.fName = name;
+    dishMod(&mod);
+}
+
+void RERestDish::on_btnCopyModifiers_clicked()
+{
+    fModifiersClipboard.clear();
+    for(int i = 0; i < ui->tblModifier->rowCount(); i++) {
+        QTableWidgetItem *codeItem = ui->tblModifier->item(i, 1);
+        QTableWidgetItem *nameItem = ui->tblModifier->item(i, 2);
+        if(!codeItem || !nameItem || codeItem->text().isEmpty()) {
+            continue;
+        }
+        fModifiersClipboard.append(qMakePair(codeItem->text(), nameItem->text()));
+    }
+}
+
+void RERestDish::on_btnPasteModifiers_clicked()
+{
+    if(fModifiersClipboard.isEmpty()) {
+        return;
+    }
+
+    for(const QPair<QString, QString> &entry : fModifiersClipboard) {
+        bool exists = false;
+        for(int i = 0; i < ui->tblModifier->rowCount(); i++) {
+            QTableWidgetItem *codeItem = ui->tblModifier->item(i, 1);
+            if(codeItem && codeItem->text() == entry.first) {
+                exists = true;
+                break;
+            }
+        }
+        if(exists) {
+            continue;
+        }
+        CI_RestDishMod mod;
+        mod.fCode = entry.first;
+        mod.fName = entry.second;
+        dishMod(&mod);
+    }
 }
 
 void RERestDish::on_btnLoadImage_clicked()

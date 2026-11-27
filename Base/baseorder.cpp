@@ -5,6 +5,25 @@
 #include "message.h"
 #include "storeoutput.h"
 
+namespace {
+// Gift-card dishes are moved by GiftCartStore::moveStatus (warehouse = d_gift_cart.f_status).
+// Skipping them here avoids a second write-off on order close.
+bool isGiftCardMaterial(int dishId)
+{
+    switch(dishId) {
+    case 450:
+    case 451:
+    case 452:
+    case 453:
+    case 468:
+    case 472:
+        return true;
+    default:
+        return false;
+    }
+}
+}
+
 BaseOrder::BaseOrder(int id)
 {
     fId = id;
@@ -57,7 +76,15 @@ void BaseOrder::calculateOutput(Database &db, int id)
         fDbBind[":f_qty"] = dr.value(i, "f_qty");
         fDbBind[":f_store"] = dr.value(i, "f_store");
         db.insert("o_recipe", fDbBind);
-        stores.insert(dr.value(i, "f_store").toInt());
+        const int dishId = dr.value(i, "f_dish").toInt();
+        const int partId = dr.value(i, "f_part").toInt();
+        if(!isGiftCardMaterial(dishId) && !isGiftCardMaterial(partId)) {
+            stores.insert(store);
+        }
+    }
+
+    if(stores.isEmpty()) {
+        return;
     }
 
     /* STORE OUTPUT */
@@ -71,7 +98,8 @@ void BaseOrder::calculateOutput(Database &db, int id)
         fDbBind[":f_amount"] = 0;
         fDbBind[":f_remarks"] = QString("%1 %2").arg(QObject::tr("Sale")).arg(id);
         fDbBind[":f_op"] = Base::fPreferences.getLocal(def_working_user_id);
-        fDbBind[":f_fullDate"] = QDateTime::currentDateTime();
+        // Qt 6 MySQL driver writes QDateTime as UTC. Bind the clock as text so local time is stored.
+        fDbBind[":f_fullDate"] = QDateTime::currentDateTime().toString("yyyy-MM-dd HH:mm:ss");
         fDbBind[":f_payment"] = 1;
         fDbBind[":f_rest"] = id;
         int docid = db.insert("r_docs", fDbBind);
@@ -86,6 +114,9 @@ void BaseOrder::calculateOutput(Database &db, int id)
 
         for(int i = 0; i < sr.count(); i++) {
             if(sr.at(i).at(2).toInt() != store) {
+                continue;
+            }
+            if(isGiftCardMaterial(sr.at(i).at(1).toInt()) || isGiftCardMaterial(sr.at(i).at(3).toInt())) {
                 continue;
             }
 

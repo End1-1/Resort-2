@@ -172,7 +172,8 @@ void Inventorization::on_btnWriteOutput_clicked()
     db2[":f_amount"] = 0;
     db2[":f_remarks"] = QString("%1 %2 - %3, %4").arg("Ծախս վաճառքի հիման վրա", ui->date1->text(), ui->date2->text(), ui->leStore->text());
     db2[":f_op"] = Base::fPreferences.getLocal(def_working_user_id);
-    db2[":f_fullDate"] = QDateTime::currentDateTime();
+    // Qt 6 MySQL driver writes QDateTime as UTC. Bind the clock as text so local time is stored.
+    db2[":f_fullDate"] = QDateTime::currentDateTime().toString("yyyy-MM-dd HH:mm:ss");
     db2[":f_payment"] = 1;
     db2[":f_rest"] = 0;
     int docid = 0;

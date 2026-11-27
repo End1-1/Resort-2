@@ -34,14 +34,15 @@ void FReportByPayment::apply(WReportGrid *rg)
             .setColumn(150, "", tr("Cash"))
             .setColumn(150, "", tr("Card"))
             .setColumn(150, "", tr("Coupon"))
-            .setColumn(150, "", "Փոխանցում")
+            .setColumn(150, "", QStringLiteral("Փոխանցում"))
+            .setColumn(150, "", QStringLiteral("Պարտք"))
             .setColumn(150, "", tr("Discount"))
             .setColumn(150, "", "Ավտոկտրոն");
     QString where;
     where += ui->leBranch->fHiddenText.isEmpty() ? "" : QString(" and h.f_branch in (%1) ").arg(ui->leBranch->fHiddenText);
     where += ui->leHall->fHiddenText.isEmpty() ? "" : QString(" and h.f_hall in (%1) ").arg(ui->leHall->fHiddenText);
     QString query = QString("select h.f_dateCash, sum(h.f_total), sum(p.f_cash), sum(p.f_card), "
-            "sum(f_coupon), sum(f_debt), sum(f_discount), sum(p.f_couponservice) "
+            "sum(f_coupon), sum(p.f_bank), sum(f_debt), sum(f_discount), sum(p.f_couponservice) "
             "from o_header_payment p "
             "left join o_header h on h.f_id=p.f_id "
             "where h.f_state=2 and h.f_dateCash between " + ui->leDateFrom->dateMySql()
@@ -53,7 +54,7 @@ void FReportByPayment::apply(WReportGrid *rg)
     rg->fModel->apply(rg);
     QList<int> cols;
     QList<double> vals;
-    cols << 1 << 2 << 3 << 4 << 5 << 6 << 7;
+    cols << 1 << 2 << 3 << 4 << 5 << 6 << 7 << 8;
     rg->fModel->sumOfColumns(cols, vals);
     rg->setTblTotalData(cols, vals);
 }

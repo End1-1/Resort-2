@@ -32,118 +32,15 @@
       </item>
       <item>
        <layout class="QGridLayout" name="gridLayout">
-        <item row="4" column="1">
-         <widget class="QToolButton" name="btnPrintDailySales">
+        <item row="4" column="0">
+         <widget class="QToolButton" name="btnCheckCardReg">
           <property name="text">
-           <string>Saled item</string>
-          </property>
-          <property name="icon">
-           <iconset resource="res.qrc">
-            <normaloff>:/images/list.png</normaloff>:/images/list.png</iconset>
-          </property>
-          <property name="toolButtonStyle">
-           <enum>Qt::ToolButtonStyle::ToolButtonTextUnderIcon</enum>
-          </property>
-         </widget>
-        </item>
-        <item row="4" column="2">
-         <widget class="QToolButton" name="btnCheckCard">
-          <property name="text">
-           <string>Card
-amount</string>
+           <string>Check cards
+registration</string>
           </property>
           <property name="icon">
            <iconset resource="res.qrc">
             <normaloff>:/images/money_calculator.png</normaloff>:/images/money_calculator.png</iconset>
-          </property>
-          <property name="toolButtonStyle">
-           <enum>Qt::ToolButtonStyle::ToolButtonTextUnderIcon</enum>
-          </property>
-         </widget>
-        </item>
-        <item row="3" column="1">
-         <widget class="QToolButton" name="btnFiscalCancel">
-          <property name="text">
-           <string>ՀԴՄ հետ
-վերադարձ</string>
-          </property>
-          <property name="icon">
-           <iconset resource="res.qrc">
-            <normaloff>:/images/garbage.png</normaloff>:/images/garbage.png</iconset>
-          </property>
-          <property name="toolButtonStyle">
-           <enum>Qt::ToolButtonStyle::ToolButtonTextUnderIcon</enum>
-          </property>
-         </widget>
-        </item>
-        <item row="0" column="1">
-         <widget class="QToolButton" name="btnOrderComment">
-          <property name="text">
-           <string>Order
-comment</string>
-          </property>
-          <property name="icon">
-           <iconset resource="res.qrc">
-            <normaloff>:/images/mark.png</normaloff>:/images/mark.png</iconset>
-          </property>
-          <property name="toolButtonStyle">
-           <enum>Qt::ToolButtonStyle::ToolButtonTextUnderIcon</enum>
-          </property>
-         </widget>
-        </item>
-        <item row="2" column="1">
-         <widget class="QToolButton" name="btnCardStat">
-          <property name="text">
-           <string>Cards
-statistics</string>
-          </property>
-          <property name="icon">
-           <iconset resource="res.qrc">
-            <normaloff>:/images/guests.png</normaloff>:/images/guests.png</iconset>
-          </property>
-          <property name="toolButtonStyle">
-           <enum>Qt::ToolButtonStyle::ToolButtonTextUnderIcon</enum>
-          </property>
-         </widget>
-        </item>
-        <item row="1" column="2">
-         <widget class="QToolButton" name="btnPrintVoid">
-          <property name="text">
-           <string>Print void
-report</string>
-          </property>
-          <property name="icon">
-           <iconset resource="res.qrc">
-            <normaloff>:/images/recycle.png</normaloff>:/images/recycle.png</iconset>
-          </property>
-          <property name="toolButtonStyle">
-           <enum>Qt::ToolButtonStyle::ToolButtonTextUnderIcon</enum>
-          </property>
-         </widget>
-        </item>
-        <item row="2" column="2">
-         <widget class="QToolButton" name="btnVisitStat">
-          <property name="text">
-           <string>Visits
-statistics</string>
-          </property>
-          <property name="icon">
-           <iconset resource="res.qrc">
-            <normaloff>:/images/guests.png</normaloff>:/images/guests.png</iconset>
-          </property>
-          <property name="toolButtonStyle">
-           <enum>Qt::ToolButtonStyle::ToolButtonTextUnderIcon</enum>
-          </property>
-         </widget>
-        </item>
-        <item row="3" column="0">
-         <widget class="QToolButton" name="btnSalary_2">
-          <property name="text">
-           <string>Employes of day</string>
-          </property>
-          <property name="icon">
-           <iconset resource="res.qrc">
-            <normaloff>:/images/invoice.png</normaloff>:/images/invoice.png</iconset>
           </property>
           <property name="toolButtonStyle">
            <enum>Qt::ToolButtonStyle::ToolButtonTextUnderIcon</enum>
@@ -165,20 +62,6 @@ by number</string>
           </property>
          </widget>
         </item>
-        <item row="1" column="1">
-         <widget class="QToolButton" name="btnCloseDay">
-          <property name="text">
-           <string>End of day</string>
-          </property>
-          <property name="icon">
-           <iconset resource="res.qrc">
-            <normaloff>:/images/money_calculator.png</normaloff>:/images/money_calculator.png</iconset>
-          </property>
-          <property name="toolButtonStyle">
-           <enum>Qt::ToolButtonStyle::ToolButtonTextUnderIcon</enum>
-          </property>
-         </widget>
-        </item>
         <item row="2" column="0">
          <widget class="QToolButton" name="btnSalary">
           <property name="text">
@@ -193,15 +76,101 @@ by number</string>
           </property>
          </widget>
         </item>
-        <item row="4" column="0">
-         <widget class="QToolButton" name="btnCheckCardReg">
+        <item row="3" column="0">
+         <widget class="QToolButton" name="btnSalary_2">
           <property name="text">
-           <string>Check cards
-registration</string>
+           <string>Employes of day</string>
+          </property>
+          <property name="icon">
+           <iconset resource="res.qrc">
+            <normaloff>:/images/invoice.png</normaloff>:/images/invoice.png</iconset>
+          </property>
+          <property name="toolButtonStyle">
+           <enum>Qt::ToolButtonStyle::ToolButtonTextUnderIcon</enum>
+          </property>
+         </widget>
+        </item>
+        <item row="3" column="2">
+         <widget class="QToolButton" name="btnPayDebt">
+          <property name="text">
+           <string>Pay debt</string>
+          </property>
+          <property name="icon">
+           <iconset resource="res.qrc">
+            <normaloff>:/images/cash.png</normaloff>:/images/cash.png</iconset>
+          </property>
+          <property name="toolButtonStyle">
+           <enum>Qt::ToolButtonStyle::ToolButtonTextUnderIcon</enum>
+          </property>
+         </widget>
+        </item>
+        <item row="4" column="2">
+         <widget class="QToolButton" name="btnCheckCard">
+          <property name="text">
+           <string>Card
+amount</string>
           </property>
           <property name="icon">
            <iconset resource="res.qrc">
             <normaloff>:/images/money_calculator.png</normaloff>:/images/money_calculator.png</iconset>
+          </property>
+          <property name="toolButtonStyle">
+           <enum>Qt::ToolButtonStyle::ToolButtonTextUnderIcon</enum>
+          </property>
+         </widget>
+        </item>
+        <item row="1" column="1">
+         <widget class="QToolButton" name="btnCloseDay">
+          <property name="text">
+           <string>End of day</string>
+          </property>
+          <property name="icon">
+           <iconset resource="res.qrc">
+            <normaloff>:/images/money_calculator.png</normaloff>:/images/money_calculator.png</iconset>
+          </property>
+          <property name="toolButtonStyle">
+           <enum>Qt::ToolButtonStyle::ToolButtonTextUnderIcon</enum>
+          </property>
+         </widget>
+        </item>
+        <item row="0" column="1">
+         <widget class="QToolButton" name="btnOrderComment">
+          <property name="text">
+           <string>Order
+comment</string>
+          </property>
+          <property name="icon">
+           <iconset resource="res.qrc">
+            <normaloff>:/images/mark.png</normaloff>:/images/mark.png</iconset>
+          </property>
+          <property name="toolButtonStyle">
+           <enum>Qt::ToolButtonStyle::ToolButtonTextUnderIcon</enum>
+          </property>
+         </widget>
+        </item>
+        <item row="3" column="1">
+         <widget class="QToolButton" name="btnFiscalCancel">
+          <property name="text">
+           <string>ՀԴՄ հետ
+վերադարձ</string>
+          </property>
+          <property name="icon">
+           <iconset resource="res.qrc">
+            <normaloff>:/images/garbage.png</normaloff>:/images/garbage.png</iconset>
+          </property>
+          <property name="toolButtonStyle">
+           <enum>Qt::ToolButtonStyle::ToolButtonTextUnderIcon</enum>
+          </property>
+         </widget>
+        </item>
+        <item row="4" column="1">
+         <widget class="QToolButton" name="btnPrintDailySales">
+          <property name="text">
+           <string>Saled item</string>
+          </property>
+          <property name="icon">
+           <iconset resource="res.qrc">
+            <normaloff>:/images/list.png</normaloff>:/images/list.png</iconset>
           </property>
           <property name="toolButtonStyle">
            <enum>Qt::ToolButtonStyle::ToolButtonTextUnderIcon</enum>
@@ -223,6 +192,51 @@ removed items</string>
           </property>
          </widget>
         </item>
+        <item row="1" column="2">
+         <widget class="QToolButton" name="btnPrintVoid">
+          <property name="text">
+           <string>Print void
+report</string>
+          </property>
+          <property name="icon">
+           <iconset resource="res.qrc">
+            <normaloff>:/images/recycle.png</normaloff>:/images/recycle.png</iconset>
+          </property>
+          <property name="toolButtonStyle">
+           <enum>Qt::ToolButtonStyle::ToolButtonTextUnderIcon</enum>
+          </property>
+         </widget>
+        </item>
+        <item row="2" column="1">
+         <widget class="QToolButton" name="btnCardStat">
+          <property name="text">
+           <string>Cards
+statistics</string>
+          </property>
+          <property name="icon">
+           <iconset resource="res.qrc">
+            <normaloff>:/images/guests.png</normaloff>:/images/guests.png</iconset>
+          </property>
+          <property name="toolButtonStyle">
+           <enum>Qt::ToolButtonStyle::ToolButtonTextUnderIcon</enum>
+          </property>
+         </widget>
+        </item>
+        <item row="2" column="2">
+         <widget class="QToolButton" name="btnVisitStat">
+          <property name="text">
+           <string>Visits
+statistics</string>
+          </property>
+          <property name="icon">
+           <iconset resource="res.qrc">
+            <normaloff>:/images/guests.png</normaloff>:/images/guests.png</iconset>
+          </property>
+          <property name="toolButtonStyle">
+           <enum>Qt::ToolButtonStyle::ToolButtonTextUnderIcon</enum>
+          </property>
+         </widget>
+        </item>
         <item row="0" column="2">
          <widget class="QToolButton" name="btnCloseSession">
           <property name="text">
@@ -237,14 +251,57 @@ removed items</string>
           </property>
          </widget>
         </item>
-        <item row="3" column="2">
-         <widget class="QToolButton" name="btnPayDebt">
+        <item row="5" column="0">
+         <widget class="QToolButton" name="btnStoreInput">
           <property name="text">
-           <string>Pay debt</string>
+           <string>Պահեստի
+ մուտքեր</string>
           </property>
           <property name="icon">
            <iconset resource="res.qrc">
-            <normaloff>:/images/cash.png</normaloff>:/images/cash.png</iconset>
+            <normaloff>:/images/money_calculator.png</normaloff>:/images/money_calculator.png</iconset>
+          </property>
+          <property name="toolButtonStyle">
+           <enum>Qt::ToolButtonStyle::ToolButtonTextUnderIcon</enum>
+          </property>
+         </widget>
+        </item>
+        <item row="5" column="1">
+         <widget class="QToolButton" name="btnInventoryInput">
+          <property name="text">
+           <string>Մնացորդներ</string>
+          </property>
+          <property name="icon">
+           <iconset resource="res.qrc">
+            <normaloff>:/images/money_calculator.png</normaloff>:/images/money_calculator.png</iconset>
+          </property>
+          <property name="toolButtonStyle">
+           <enum>Qt::ToolButtonStyle::ToolButtonTextUnderIcon</enum>
+          </property>
+         </widget>
+        </item>
+        <item row="5" column="2">
+         <widget class="QToolButton" name="btnBreakageInput">
+          <property name="text">
+           <string>Ջարդ</string>
+          </property>
+          <property name="icon">
+           <iconset resource="res.qrc">
+            <normaloff>:/images/money_calculator.png</normaloff>:/images/money_calculator.png</iconset>
+          </property>
+          <property name="toolButtonStyle">
+           <enum>Qt::ToolButtonStyle::ToolButtonTextUnderIcon</enum>
+          </property>
+         </widget>
+        </item>
+        <item row="6" column="0">
+         <widget class="QToolButton" name="btnShowStorage">
+          <property name="text">
+           <string>Պահեստ</string>
+          </property>
+          <property name="icon">
+           <iconset resource="res.qrc">
+            <normaloff>:/images/box.png</normaloff>:/images/box.png</iconset>
           </property>
           <property name="toolButtonStyle">
            <enum>Qt::ToolButtonStyle::ToolButtonTextUnderIcon</enum>

@@ -99,6 +99,12 @@ CustomerDisplay::CustomerDisplay(QWidget *parent)
     outer->addWidget(fOrderHeader);
     fOrderHeader->hide();
 
+    fPlateLabel = new QLabel(this);
+    fPlateLabel->setObjectName(QStringLiteral("cdPlate"));
+    fPlateLabel->setAlignment(Qt::AlignCenter);
+    fPlateLabel->hide();
+    outer->addWidget(fPlateLabel);
+
     auto *bodyRow = new QHBoxLayout();
     bodyRow->setContentsMargins(32, 36, 32, 24);
     bodyRow->setSpacing(0);
@@ -229,6 +235,7 @@ void CustomerDisplay::rebuildStyles()
     const int totalNum = qMax(42, w / 28);
     const int totalLabel = qMax(16, w / 70);
     const int empty = qMax(20, w / 52);
+    const int plate = qMax(72, w / 10);
 
     const QString fontStack = QStringLiteral("\"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif");
 
@@ -262,6 +269,17 @@ void CustomerDisplay::rebuildStyles()
         "  font-weight: 600;"
         "  letter-spacing: 0.5px;"
         "  background: transparent;"
+        "}"
+        "QLabel#cdPlate {"
+        "  color: #f6d98a;"
+        "  font-size: %11px;"
+        "  font-weight: 800;"
+        "  letter-spacing: 6px;"
+        "  background: #1a1408;"
+        "  border: 2px solid #c6a15b;"
+        "  border-radius: 18px;"
+        "  padding: 8px 28px;"
+        "  margin: 18px 48px 0 48px;"
         "}"
         "QLabel#cdContext {"
         "  color: #9dabb9;"
@@ -362,7 +380,7 @@ void CustomerDisplay::rebuildStyles()
         "  background: transparent;"
         "}"
     ).arg(brand).arg(context).arg(rowQty).arg(rowName).arg(rowPrice)
-     .arg(qMax(14, rowName - 4)).arg(totalNum).arg(totalLabel).arg(empty).arg(fontStack));
+     .arg(qMax(14, rowName - 4)).arg(totalNum).arg(totalLabel).arg(empty).arg(fontStack).arg(plate));
 
     fScroll->verticalScrollBar()->setStyleSheet(
         "QScrollBar:vertical { width: 6px; background: transparent; margin: 8px 2px; }"
@@ -474,6 +492,10 @@ void CustomerDisplay::setBranchName(const QString &name)
 void CustomerDisplay::showWelcome()
 {
     clearItems();
+    if(fPlateLabel) {
+        fPlateLabel->clear();
+        fPlateLabel->hide();
+    }
     fOrderHeader->hide();
     fCenterColumn->hide();
     fFooter->hide();
@@ -499,6 +521,10 @@ void CustomerDisplay::showOrder(const CustomerDisplayOrder &order)
     fCenterColumn->show();
     fHeaderPanel->hide();
     fContextLabel->hide();
+
+    const QString plate = order.plate.trimmed();
+    fPlateLabel->setText(plate);
+    fPlateLabel->setVisible(!plate.isEmpty());
 
     clearItems();
     for(const CustomerDisplayLine &line : order.lines) {

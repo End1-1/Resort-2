@@ -27,7 +27,7 @@ static void readOpenDebtRows(Database2 &db2, QList<OpenDebtRow> &rows)
         OpenDebtRow row;
         row.orderId = db2.integer("f_order");
         row.govNumber = db2.string("f_govnumber");
-        row.dateTime = db2.dateTimeValue("f_datetime");
+        row.dateTime = DebtPay::utcToLocal(db2.dateTimeValue("f_datetime"));
         row.balance = db2.doubleValue("f_balance");
         rows.append(row);
     }
@@ -36,6 +36,15 @@ static void readOpenDebtRows(Database2 &db2, QList<OpenDebtRow> &rows)
 QString DebtPay::normalizeGovNumber(const QString &govNumber)
 {
     return govNumber.trimmed().remove(' ').toUpper();
+}
+
+QDateTime DebtPay::utcToLocal(const QDateTime &value)
+{
+    if(!value.isValid()) {
+        return value;
+    }
+
+    return QDateTime(value.date(), value.time(), Qt::UTC).toLocalTime();
 }
 
 bool DebtPay::loadOpenDebts(const QString &govNumber, QList<OpenDebtRow> &rows)

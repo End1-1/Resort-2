@@ -62,6 +62,13 @@ set(SOURCES
     orderlog.cpp
     talonservice.cpp
     dlgpaydebt.cpp
+    dlgstoreinput.cpp
+    dlgstoreinputdoc.cpp
+    dlginventoryinput.cpp
+    dlginventoryinputdoc.cpp
+    dlgbreakageinput.cpp
+    dlgbreakageinputdoc.cpp
+    dlgshowstorage.cpp
     dlgsessionopen.cpp
     ../Base/utils.cpp
     ../Base/base.cpp
@@ -169,6 +176,13 @@ set(FORMS
     rlogin.ui
     dlgsessionopen.ui
     dlgpaydebt.ui
+    dlgstoreinput.ui
+    dlgstoreinputdoc.ui
+    dlginventoryinput.ui
+    dlginventoryinputdoc.ui
+    dlgbreakageinput.ui
+    dlgbreakageinputdoc.ui
+    dlgshowstorage.ui
     splash.ui
 )
 

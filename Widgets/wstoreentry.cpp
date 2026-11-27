@@ -399,7 +399,8 @@ void WStoreEntry::on_btnCalculate_clicked()
         fDbBind[":f_amount"] = 0;
         fDbBind[":f_remarks"] = QString("%1").arg(tr("Autocorrection, output"));
         fDbBind[":f_op"] = WORKING_USERID;
-        fDbBind[":f_fullDate"] = QDateTime::currentDateTime();
+        // Qt 6 MySQL driver writes QDateTime as UTC. Bind the clock as text so local time is stored.
+        fDbBind[":f_fullDate"] = QDateTime::currentDateTime().toString("yyyy-MM-dd HH:mm:ss");
         fDbBind[":f_payment"] = 1;
         fDbBind[":f_rest"] = 0;
         int docid = fDb.insert("r_docs", fDbBind);
@@ -429,7 +430,8 @@ void WStoreEntry::on_btnCalculate_clicked()
         fDbBind[":f_amount"] = 0;
         fDbBind[":f_remarks"] = QString("%1").arg(tr("Autocorrection, input"));
         fDbBind[":f_op"] = 1;
-        fDbBind[":f_fullDate"] = QDateTime::currentDateTime();
+        // Qt 6 MySQL driver writes QDateTime as UTC. Bind the clock as text so local time is stored.
+        fDbBind[":f_fullDate"] = QDateTime::currentDateTime().toString("yyyy-MM-dd HH:mm:ss");
         fDbBind[":f_payment"] = 1;
         fDbBind[":f_rest"] = 0;
         int docid = fDb.insert("r_docs", fDbBind);

@@ -96,6 +96,7 @@ QString ResortLog::entityTypeFromTrack(int trackType)
     case TRACK_DISH: return QStringLiteral("dish");
     case TRACK_DISH_COMPLEX: return QStringLiteral("dish_complex");
     case TRACK_DISH_MOD: return QStringLiteral("dish_mod");
+    case TRACK_DISH_COMMENT: return QStringLiteral("dish_comment");
     case TRACK_DISH_TYPE: return QStringLiteral("dish_type");
     case TRACK_MENU_NAME: return QStringLiteral("menu_name");
     case TRACK_MENU_PART: return QStringLiteral("menu_part");

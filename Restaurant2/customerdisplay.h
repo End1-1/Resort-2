@@ -15,6 +15,7 @@ struct CustomerDisplayOrder {
     QList<CustomerDisplayLine> lines;
     QString serviceAmount;
     QString grandTotal;
+    QString plate;
 };
 
 class QFrame;
@@ -55,6 +56,7 @@ private:
     QWidget *fCenterColumn = nullptr;
     QFrame *fHeaderPanel = nullptr;
     QLabel *fBrandLabel = nullptr;
+    QLabel *fPlateLabel = nullptr;
     QLabel *fContextLabel = nullptr;
     QLabel *fEmptyHint = nullptr;
     QScrollArea *fScroll = nullptr;

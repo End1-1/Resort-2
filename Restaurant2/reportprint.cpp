@@ -157,19 +157,20 @@ void ReportPrint::printTotal(const QDate &date, const QString &printedBy, const 
     db2[":f_state"] = ORDER_STATE_CLOSED;
     db2[":f_branch"] = defrest(dr_branch).toInt();
     db2.exec("select sum(p.f_cash) as f_cash, sum(p.f_card) as f_card, "
-             "sum(p.f_coupon) as f_coupon, sum(p.f_debt) as f_debt, sum(p.f_discount) as f_discount, "
+             "sum(p.f_coupon) as f_coupon, sum(p.f_bank) as f_bank, sum(p.f_debt) as f_debt, sum(p.f_discount) as f_discount, "
              "sum(p.f_couponservice) as f_couponservice, sum(p.f_idram) as f_idram "
              "from o_header_payment p "
              "left join o_header h on h.f_id=p.f_id "
              "where h.f_state=:f_state and h.f_dateCash=:f_dateCash and h.f_branch=:f_branch ");
 
-    double commCash = 0, commCard = 0, commIdram = 0, commCoupon = 0, commService = 0, commDebt = 0;
+    double commCash = 0, commCard = 0, commIdram = 0, commCoupon = 0, commService = 0, commBank = 0, commDebt = 0;
     if (db2.next()) {
         commCash = db2.doubleValue("f_cash");
         commCard = db2.doubleValue("f_card");
         commIdram = db2.doubleValue("f_idram");
         commCoupon = db2.doubleValue("f_coupon");
         commService = db2.doubleValue("f_couponservice");
+        commBank = db2.doubleValue("f_bank");
         commDebt = db2.doubleValue("f_debt");
 
         p.ctext(tr("Common"));
@@ -186,7 +187,8 @@ void ReportPrint::printTotal(const QDate &date, const QString &printedBy, const 
         row("Իդրամ", commIdram);
         row("Նվեր քարտ", commCoupon);
         row("Ավտոլվացման կտրոն", commService);
-        row(tr("Փոխանցում"), commDebt);
+        row(QStringLiteral("Փոխանցում"), commBank);
+        row(QStringLiteral("Պարտք"), commDebt);
         row(tr("Զեղչ"), db2.doubleValue("f_discount"));
     }
 
@@ -198,13 +200,15 @@ void ReportPrint::printTotal(const QDate &date, const QString &printedBy, const 
 
     db2[":f_date"] = date;
     db2[":f_branch"] = defrest(dr_branch).toInt();
-    db2.exec("select pay.f_order, pay.f_govnumber, pay.f_debt, pay.f_datetime as f_pay_dt, pay.f_payment_mode, "
-             "(select min(pos.f_datetime) from o_header_debt pos "
-             " where pos.f_order=pay.f_order and pos.f_debt > 0.001) as f_debt_dt "
-             "from o_header_debt pay "
-             "inner join o_header oh on oh.f_id=pay.f_order "
-             "where pay.f_debt < -0.001 and date(pay.f_datetime)=:f_date and oh.f_branch=:f_branch "
-             "order by pay.f_datetime, pay.f_order");
+    const int utcOffsetSec = QDateTime::currentDateTime().offsetFromUtc();
+    db2.exec(QStringLiteral(
+                 "select pay.f_order, pay.f_govnumber, pay.f_debt, pay.f_datetime as f_pay_dt, pay.f_payment_mode, "
+                 "(select min(pos.f_datetime) from o_header_debt pos "
+                 " where pos.f_order=pay.f_order and pos.f_debt > 0.001) as f_debt_dt "
+                 "from o_header_debt pay "
+                 "inner join o_header oh on oh.f_id=pay.f_order "
+                 "where pay.f_debt < -0.001 and date(pay.f_datetime + interval %1 second)=:f_date and oh.f_branch=:f_branch "
+                 "order by pay.f_datetime, pay.f_order").arg(utcOffsetSec));
 
     while(db2.next()) {
         if(debtPayCount == 0) {
@@ -262,11 +266,11 @@ void ReportPrint::printTotal(const QDate &date, const QString &printedBy, const 
             break;
         }
 
-        const QDateTime debtCreated = db2.dateTimeValue("f_debt_dt");
+        const QDateTime debtCreated = DebtPay::utcToLocal(db2.dateTimeValue("f_debt_dt"));
         const QString debtCreatedText = debtCreated.isValid()
                                         ? debtCreated.toString("yyyy-MM-dd HH:mm")
                                         : "-";
-        const QDateTime paidAt = db2.dateTimeValue("f_pay_dt");
+        const QDateTime paidAt = DebtPay::utcToLocal(db2.dateTimeValue("f_pay_dt"));
         const QString paidAtText = paidAt.isValid()
                                    ? paidAt.toString("yyyy-MM-dd HH:mm")
                                    : "-";
@@ -369,7 +373,10 @@ void ReportPrint::printTotal(const QDate &date, const QString &printedBy, const 
     p.ltext("Ավտոլվացման կտրոն", 0);
     p.rtext(float_str(commService, 2));
     p.br();
-    p.ltext(tr("Փոխանցում"), 0);
+    p.ltext(QStringLiteral("Փոխանցում"), 0);
+    p.rtext(float_str(commBank, 2));
+    p.br();
+    p.ltext(QStringLiteral("Պարտք"), 0);
     p.rtext(float_str(commDebt, 2));
     p.br();
     p.ltext("Պահում (1000դրամ)", 0);
@@ -502,7 +509,7 @@ void ReportPrint::printTotalShort(const QDate &date, const QString &printedBy, c
     db2[":f_state"] = ORDER_STATE_CLOSED;
     db2[":f_branch"] = defrest(dr_branch).toInt();
     db2.exec("select sum(p.f_cash) as f_cash, sum(p.f_card) as f_card, "
-             "sum(p.f_coupon) as f_coupon, sum(p.f_debt) as f_debt, sum(p.f_discount) as f_discount "
+             "sum(p.f_coupon) as f_coupon, sum(p.f_bank) as f_bank, sum(p.f_debt) as f_debt, sum(p.f_discount) as f_discount "
              "from o_header_payment p "
              "left join o_header h on h.f_id=p.f_id "
              "where h.f_branch=:f_branch and h.f_state=:f_state and h.f_dateCash=:f_dateCash");
@@ -510,6 +517,7 @@ void ReportPrint::printTotalShort(const QDate &date, const QString &printedBy, c
     if (db2.next()) {
         double fCash = db2.doubleValue("f_cash");
         double fCard = db2.doubleValue("f_card");
+        double fBank = db2.doubleValue("f_bank");
         double fDebt = db2.doubleValue("f_debt");
         double fCoupon = db2.doubleValue("f_coupon");
 
@@ -519,14 +527,18 @@ void ReportPrint::printTotalShort(const QDate &date, const QString &printedBy, c
         p.setFontBold(false);
 
         p.ltext(tr("Total"), 0);
-        p.rtext(float_str(fCash + fCard + fDebt + fCoupon, 2));
+        p.rtext(float_str(fCash + fCard + fBank + fDebt + fCoupon, 2));
         p.br();
 
         p.ltext(tr("Card"), 0);
         p.rtext(float_str(fCard, 2));
         p.br();
 
-        p.ltext(tr("Փոխանցում"), 0);
+        p.ltext(QStringLiteral("Փոխանցում"), 0);
+        p.rtext(float_str(fBank, 2));
+        p.br();
+
+        p.ltext(QStringLiteral("Պարտք"), 0);
         p.rtext(float_str(fDebt, 2));
         p.br();
 
@@ -637,12 +649,12 @@ void ReportPrint::printDebtPaymentReceipt(int orderId,
     p.image("./logo_print.png", Qt::AlignHCenter);
     p.br();
 
-    p.setFontSize(receiptFontPt(22));
+    p.setFontSize(receiptFontPt(13));
     p.setFontBold(true);
     p.ctext(tr("Debt payment"));
     p.br();
 
-    p.setFontSize(receiptFontPt(18));
+    p.setFontSize(receiptFontPt(9));
     p.setFontBold(false);
     p.lrtext(tr("Order"), QString::number(orderId));
     p.br();
@@ -658,5 +670,9 @@ void ReportPrint::printDebtPaymentReceipt(int orderId,
     p.lrtext(tr("Amount"), float_str(amount, 2));
     p.br();
     p.line();
+    for(int i = 0; i < 15; ++i) {
+        p.br();
+    }
+    p.ctext("-+-+-+-+-+-+-+-");
     printC5(p, receiptPrinter.printer());
 }

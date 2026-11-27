@@ -84,6 +84,11 @@
         <source>Name</source>
         <translation>Անվանում</translation>
     </message>
+    <message>
+        <location filename="../Selector/dwselector.cpp" line="17"/>
+        <source>Refresh cache</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>DWSelectorCar</name>
@@ -391,12 +396,12 @@
         <translation>Պահեստ</translation>
     </message>
     <message>
-        <location filename="../Selector/dwselectorreststore.cpp" line="16"/>
+        <location filename="../Selector/dwselectorreststore.cpp" line="15"/>
         <source>Code</source>
         <translation>Կոդ</translation>
     </message>
     <message>
-        <location filename="../Selector/dwselectorreststore.cpp" line="16"/>
+        <location filename="../Selector/dwselectorreststore.cpp" line="15"/>
         <source>Name</source>
         <translation>Անվանում</translation>
     </message>
@@ -830,6 +835,107 @@ name</source>
     </message>
 </context>
 <context>
+    <name>DlgAsExportDishAccounts</name>
+    <message>
+        <location filename="../Filter/dlgasexportdishaccounts.ui" line="14"/>
+        <location filename="../Filter/dlgasexportdishaccounts.cpp" line="32"/>
+        <source>Products</source>
+        <translation>Ապրանքներ</translation>
+    </message>
+    <message>
+        <location filename="../Filter/dlgasexportdishaccounts.ui" line="20"/>
+        <location filename="../Filter/dlgasexportdishaccounts.cpp" line="33"/>
+        <source>Filter</source>
+        <translation>Ֆիլտեր</translation>
+    </message>
+    <message>
+        <location filename="../Filter/dlgasexportdishaccounts.ui" line="33"/>
+        <source>Empty cells keep the common values from Config.</source>
+        <translation>Դատարկ վանդակներում մնում են Կարգավորման ընդհանուր արժեքները։</translation>
+    </message>
+    <message>
+        <location filename="../Filter/dlgasexportdishaccounts.cpp" line="34"/>
+        <source>Empty cells keep the common values.</source>
+        <translation>Դատարկ վանդակներում մնում են ընդհանուր արժեքները։</translation>
+    </message>
+    <message>
+        <location filename="../Filter/dlgasexportdishaccounts.cpp" line="43"/>
+        <source>Code</source>
+        <translation>Կոդ</translation>
+    </message>
+    <message>
+        <location filename="../Filter/dlgasexportdishaccounts.cpp" line="44"/>
+        <source>ArmSoft</source>
+        <translation>ArmSoft</translation>
+    </message>
+    <message>
+        <location filename="../Filter/dlgasexportdishaccounts.cpp" line="45"/>
+        <source>Name</source>
+        <translation>Անվանում</translation>
+    </message>
+    <message>
+        <location filename="../Filter/dlgasexportdishaccounts.cpp" line="35"/>
+        <location filename="../Filter/dlgasexportdishaccounts.cpp" line="46"/>
+        <source>Buyer account (E)</source>
+        <translation>Գնորդի հաշիվ (E)</translation>
+    </message>
+    <message>
+        <location filename="../Filter/dlgasexportdishaccounts.cpp" line="36"/>
+        <location filename="../Filter/dlgasexportdishaccounts.cpp" line="47"/>
+        <source>Prepayment account (F)</source>
+        <translation>Կանխավճարի հաշիվ (F)</translation>
+    </message>
+    <message>
+        <location filename="../Filter/dlgasexportdishaccounts.cpp" line="37"/>
+        <location filename="../Filter/dlgasexportdishaccounts.cpp" line="48"/>
+        <source>Cashless account (G)</source>
+        <translation>Անկանխիկ հաշիվ (G)</translation>
+    </message>
+    <message>
+        <location filename="../Filter/dlgasexportdishaccounts.cpp" line="38"/>
+        <location filename="../Filter/dlgasexportdishaccounts.cpp" line="49"/>
+        <source>VAT account (L)</source>
+        <translation>ԱԱՀ հաշիվ (L)</translation>
+    </message>
+    <message>
+        <location filename="../Filter/dlgasexportdishaccounts.cpp" line="39"/>
+        <location filename="../Filter/dlgasexportdishaccounts.cpp" line="50"/>
+        <source>Eco tax (W)</source>
+        <translation>Էկո հարկ (W)</translation>
+    </message>
+    <message>
+        <location filename="../Filter/dlgasexportdishaccounts.cpp" line="40"/>
+        <location filename="../Filter/dlgasexportdishaccounts.cpp" line="51"/>
+        <source>Expense account (X)</source>
+        <translation>Ծախսի հաշիվ (X)</translation>
+    </message>
+    <message>
+        <location filename="../Filter/dlgasexportdishaccounts.cpp" line="133"/>
+        <source>Common value</source>
+        <translation>Ընդհանուր արժեք</translation>
+    </message>
+    <message>
+        <location filename="../Filter/dlgasexportdishaccounts.cpp" line="136"/>
+        <source>Individual value</source>
+        <translation>Անհատական արժեք</translation>
+    </message>
+    <message>
+        <location filename="../Filter/dlgasexportdishaccounts.cpp" line="193"/>
+        <source>Product list was not loaded</source>
+        <translation>Ապրանքների ցանկը չի բեռնվել</translation>
+    </message>
+    <message>
+        <location filename="../Filter/dlgasexportdishaccounts.ui" line="74"/>
+        <source>OK</source>
+        <translation>Այո</translation>
+    </message>
+    <message>
+        <location filename="../Filter/dlgasexportdishaccounts.ui" line="81"/>
+        <source>Cancel</source>
+        <translation>Հրաժարվել</translation>
+    </message>
+</context>
+<context>
     <name>DlgAttendanceSelectWorkers</name>
     <message>
         <location filename="dlgattendanceselectworkers.ui" line="14"/>
@@ -1237,14 +1343,14 @@ name</source>
     </message>
     <message>
         <location filename="../RowEditor/dlgcouponservicedocument.ui" line="212"/>
-        <location filename="../RowEditor/dlgcouponservicedocument.cpp" line="186"/>
+        <location filename="../RowEditor/dlgcouponservicedocument.cpp" line="334"/>
         <source>Date</source>
         <translation>Ամսաթիվ</translation>
     </message>
     <message>
         <location filename="../RowEditor/dlgcouponservicedocument.ui" line="170"/>
         <location filename="../RowEditor/dlgcouponservicedocument.ui" line="263"/>
-        <location filename="../RowEditor/dlgcouponservicedocument.cpp" line="241"/>
+        <location filename="../RowEditor/dlgcouponservicedocument.cpp" line="389"/>
         <source>Total</source>
         <translation>Ընդամենը</translation>
     </message>
@@ -1280,19 +1386,19 @@ name</source>
     </message>
     <message>
         <location filename="../RowEditor/dlgcouponservicedocument.ui" line="155"/>
-        <location filename="../RowEditor/dlgcouponservicedocument.cpp" line="236"/>
+        <location filename="../RowEditor/dlgcouponservicedocument.cpp" line="384"/>
         <source>Quantity</source>
         <translation>Քանակ</translation>
     </message>
     <message>
         <location filename="../RowEditor/dlgcouponservicedocument.ui" line="160"/>
-        <location filename="../RowEditor/dlgcouponservicedocument.cpp" line="237"/>
+        <location filename="../RowEditor/dlgcouponservicedocument.cpp" line="385"/>
         <source>Price</source>
         <translation>Գին</translation>
     </message>
     <message>
         <location filename="../RowEditor/dlgcouponservicedocument.ui" line="165"/>
-        <location filename="../RowEditor/dlgcouponservicedocument.cpp" line="238"/>
+        <location filename="../RowEditor/dlgcouponservicedocument.cpp" line="386"/>
         <source>Discount</source>
         <translation>Զեղչ</translation>
     </message>
@@ -1302,79 +1408,84 @@ name</source>
         <translation>Պիտանի է մինջև</translation>
     </message>
     <message>
-        <location filename="../RowEditor/dlgcouponservicedocument.cpp" line="104"/>
+        <location filename="../RowEditor/dlgcouponservicedocument.cpp" line="195"/>
         <source>Partner is not selected</source>
         <translation>Գործըները նշված չէ</translation>
     </message>
     <message>
-        <location filename="../RowEditor/dlgcouponservicedocument.cpp" line="157"/>
+        <location filename="../RowEditor/dlgcouponservicedocument.cpp" line="255"/>
+        <source>This coupon already saled</source>
+        <translation type="unfinished">Կտրոնը օգտագործված է</translation>
+    </message>
+    <message>
+        <location filename="../RowEditor/dlgcouponservicedocument.cpp" line="305"/>
         <source>Saved</source>
         <translation>Պահպանված է</translation>
     </message>
     <message>
-        <location filename="../RowEditor/dlgcouponservicedocument.cpp" line="163"/>
+        <location filename="../RowEditor/dlgcouponservicedocument.cpp" line="311"/>
         <source>Document wasnt saved</source>
         <translation>Փասթաթուղթը պահպանված չէ</translation>
     </message>
     <message>
-        <location filename="../RowEditor/dlgcouponservicedocument.cpp" line="224"/>
+        <location filename="../RowEditor/dlgcouponservicedocument.cpp" line="372"/>
         <source>&lt;&lt;ARMPETROL&gt;&gt; LTD</source>
         <translation>&lt;&lt;ARMPETROL&gt;&gt; LTD</translation>
     </message>
     <message>
-        <location filename="../RowEditor/dlgcouponservicedocument.cpp" line="225"/>
+        <location filename="../RowEditor/dlgcouponservicedocument.cpp" line="373"/>
         <source>DEAL</source>
         <translation>ԱԿՏ</translation>
     </message>
     <message>
-        <location filename="../RowEditor/dlgcouponservicedocument.cpp" line="226"/>
+        <location filename="../RowEditor/dlgcouponservicedocument.cpp" line="374"/>
         <source>ACCEPTANCE - DELIVERY</source>
         <translation>ՀԱՆՁՄԱՆ - ԸՆԴՈՒՆՄԱՆ</translation>
     </message>
     <message>
-        <location filename="../RowEditor/dlgcouponservicedocument.cpp" line="228"/>
-        <location filename="../RowEditor/dlgcouponservicedocument.cpp" line="243"/>
+        <location filename="../RowEditor/dlgcouponservicedocument.cpp" line="376"/>
+        <location filename="../RowEditor/dlgcouponservicedocument.cpp" line="391"/>
         <source>Receiver:</source>
         <translation>Ստացող</translation>
     </message>
     <message>
-        <location filename="../RowEditor/dlgcouponservicedocument.cpp" line="230"/>
+        <location filename="../RowEditor/dlgcouponservicedocument.cpp" line="378"/>
         <source>Payment:</source>
         <translation>Վճարում</translation>
     </message>
     <message>
-        <location filename="../RowEditor/dlgcouponservicedocument.cpp" line="232"/>
+        <location filename="../RowEditor/dlgcouponservicedocument.cpp" line="380"/>
         <source>Paid:</source>
         <translation>Վճարված է</translation>
     </message>
     <message>
-        <location filename="../RowEditor/dlgcouponservicedocument.cpp" line="234"/>
+        <location filename="../RowEditor/dlgcouponservicedocument.cpp" line="382"/>
         <source>NN</source>
         <translation>NN</translation>
     </message>
     <message>
-        <location filename="../RowEditor/dlgcouponservicedocument.cpp" line="235"/>
+        <location filename="../RowEditor/dlgcouponservicedocument.cpp" line="383"/>
         <source>Name</source>
         <translation>Անվանում</translation>
     </message>
     <message>
-        <location filename="../RowEditor/dlgcouponservicedocument.cpp" line="239"/>
+        <location filename="../RowEditor/dlgcouponservicedocument.cpp" line="387"/>
         <source>Amount</source>
         <translation>Գումար</translation>
     </message>
     <message>
-        <location filename="../RowEditor/dlgcouponservicedocument.cpp" line="244"/>
+        <location filename="../RowEditor/dlgcouponservicedocument.cpp" line="392"/>
         <source>Deliver:</source>
         <translation>Հանձնող</translation>
     </message>
     <message>
-        <location filename="../RowEditor/dlgcouponservicedocument.cpp" line="245"/>
-        <location filename="../RowEditor/dlgcouponservicedocument.cpp" line="246"/>
+        <location filename="../RowEditor/dlgcouponservicedocument.cpp" line="393"/>
+        <location filename="../RowEditor/dlgcouponservicedocument.cpp" line="394"/>
         <source>(signature)</source>
         <translation>Ստորագրություն</translation>
     </message>
     <message>
-        <location filename="../RowEditor/dlgcouponservicedocument.cpp" line="191"/>
+        <location filename="../RowEditor/dlgcouponservicedocument.cpp" line="339"/>
         <source>Printed:</source>
         <translation>Տպված</translation>
     </message>
@@ -1384,7 +1495,7 @@ name</source>
         <translation>խումբ</translation>
     </message>
     <message>
-        <location filename="../RowEditor/dlgcouponservicedocument.cpp" line="164"/>
+        <location filename="../RowEditor/dlgcouponservicedocument.cpp" line="162"/>
         <source>Coupon %1 — %2 is already included in this document</source>
         <translation>Կտրոն %1 — %2 արդեն կա այս փաստաթղթում</translation>
     </message>
@@ -1442,32 +1553,32 @@ name</source>
         <translation>Հրաժարվել</translation>
     </message>
     <message>
-        <location filename="dlgcouponservicedocumentplus.cpp" line="64"/>
+        <location filename="dlgcouponservicedocumentplus.cpp" line="72"/>
         <source>Partner is not selected</source>
         <translation>Գործըները նշված չէ</translation>
     </message>
     <message>
-        <location filename="dlgcouponservicedocumentplus.cpp" line="69"/>
+        <location filename="dlgcouponservicedocumentplus.cpp" line="77"/>
         <source>No valid coupons selected</source>
         <translation>Կտրոնները նշված չէն</translation>
     </message>
     <message>
-        <location filename="dlgcouponservicedocumentplus.cpp" line="74"/>
+        <location filename="dlgcouponservicedocumentplus.cpp" line="82"/>
         <source>Price is not defined</source>
         <translation>Գինը նշված չէ</translation>
     </message>
     <message>
-        <location filename="dlgcouponservicedocumentplus.cpp" line="84"/>
+        <location filename="dlgcouponservicedocumentplus.cpp" line="92"/>
         <source>Coupon type is not selected</source>
         <translation>Կտրոնի տեսակը նշված չէ</translation>
     </message>
     <message>
-        <location filename="dlgcouponservicedocumentplus.cpp" line="135"/>
+        <location filename="dlgcouponservicedocumentplus.cpp" line="160"/>
         <source>Invalid code</source>
         <translation>Սխալ կոդ</translation>
     </message>
     <message>
-        <location filename="dlgcouponservicedocumentplus.cpp" line="150"/>
+        <location filename="dlgcouponservicedocumentplus.cpp" line="177"/>
         <source>This coupon already saled</source>
         <translation>Կտրոնը օգտագործված է</translation>
     </message>
@@ -1669,7 +1780,7 @@ name</source>
     <name>DlgGPOSOrderInfo</name>
     <message>
         <location filename="dlggposorderinfo.ui" line="14"/>
-        <location filename="dlggposorderinfo.cpp" line="36"/>
+        <location filename="dlggposorderinfo.cpp" line="46"/>
         <source>Order</source>
         <translation>Պատվեր</translation>
     </message>
@@ -1689,67 +1800,154 @@ name</source>
         <translation>Սպասարկող</translation>
     </message>
     <message>
-        <location filename="dlggposorderinfo.ui" line="197"/>
+        <location filename="dlggposorderinfo.ui" line="200"/>
+        <source>Dishes</source>
+        <translation type="unfinished">Ապրանքների ցանկ</translation>
+    </message>
+    <message>
+        <location filename="dlggposorderinfo.ui" line="219"/>
         <source>Name</source>
         <translation>Անվանում</translation>
     </message>
     <message>
-        <location filename="dlggposorderinfo.ui" line="202"/>
+        <location filename="dlggposorderinfo.ui" line="224"/>
         <source>Qty</source>
         <translation>Քնկ</translation>
     </message>
     <message>
-        <location filename="dlggposorderinfo.ui" line="207"/>
+        <location filename="dlggposorderinfo.ui" line="229"/>
         <source>Amount</source>
         <translation>Գումար</translation>
     </message>
     <message>
-        <location filename="dlggposorderinfo.ui" line="212"/>
+        <location filename="dlggposorderinfo.ui" line="234"/>
         <source>RecId</source>
         <translation>Գրանցման համար</translation>
     </message>
     <message>
-        <location filename="dlggposorderinfo.ui" line="217"/>
+        <location filename="dlggposorderinfo.ui" line="239"/>
         <source>Adgt</source>
         <translation>Adgt</translation>
     </message>
     <message>
-        <location filename="dlggposorderinfo.ui" line="222"/>
+        <location filename="dlggposorderinfo.ui" line="244"/>
         <source>DishId</source>
         <translation>Ապրանքի ID</translation>
     </message>
     <message>
-        <location filename="dlggposorderinfo.ui" line="227"/>
+        <location filename="dlggposorderinfo.ui" line="249"/>
+        <location filename="dlggposorderinfo.ui" line="523"/>
         <source>Price</source>
         <translation>Գին</translation>
     </message>
     <message>
-        <location filename="dlggposorderinfo.ui" line="232"/>
+        <location filename="dlggposorderinfo.ui" line="254"/>
         <source>History</source>
         <translation>Պատմություն</translation>
     </message>
     <message>
-        <location filename="dlggposorderinfo.ui" line="237"/>
+        <location filename="dlggposorderinfo.ui" line="259"/>
         <source>Complex</source>
         <translation>Կոմպլեքս</translation>
     </message>
     <message>
-        <location filename="dlggposorderinfo.ui" line="242"/>
+        <location filename="dlggposorderinfo.ui" line="264"/>
         <source>Delete</source>
         <translation>Ջնջել</translation>
     </message>
     <message>
-        <location filename="dlggposorderinfo.ui" line="247"/>
+        <location filename="dlggposorderinfo.ui" line="269"/>
         <source>Replace</source>
         <translation>Փոխարինել</translation>
     </message>
     <message>
-        <location filename="dlggposorderinfo.ui" line="271"/>
+        <location filename="dlggposorderinfo.ui" line="305"/>
         <source>Total</source>
         <translation>Ընդամենը</translation>
     </message>
     <message>
-        <location filename="dlggposorderinfo.ui" line="316"/>
+        <location filename="dlggposorderinfo.ui" line="363"/>
+        <location filename="dlggposorderinfo.cpp" line="483"/>
+        <source>Date/time</source>
+        <translation type="unfinished">Ամսաթիվ/ժամ</translation>
+    </message>
+    <message>
+        <location filename="dlggposorderinfo.ui" line="373"/>
+        <location filename="dlggposorderinfo.cpp" line="485"/>
+        <source>Request</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="dlggposorderinfo.ui" line="378"/>
+        <location filename="dlggposorderinfo.cpp" line="486"/>
+        <source>Response</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="dlggposorderinfo.ui" line="383"/>
+        <location filename="dlggposorderinfo.cpp" line="490"/>
+        <source>Error</source>
+        <translation type="unfinished">Սխալ</translation>
+    </message>
+    <message>
+        <location filename="dlggposorderinfo.ui" line="392"/>
+        <location filename="dlggposorderinfo.ui" line="401"/>
+        <source>Card</source>
+        <translation type="unfinished">Քարտ</translation>
+    </message>
+    <message>
+        <location filename="dlggposorderinfo.ui" line="415"/>
+        <source>Holder</source>
+        <translation type="unfinished">Պարտքատեր</translation>
+    </message>
+    <message>
+        <location filename="dlggposorderinfo.ui" line="429"/>
+        <location filename="dlggposorderinfo.ui" line="537"/>
+        <source>Discount</source>
+        <translation type="unfinished">Զեղչ</translation>
+    </message>
+    <message>
+        <location filename="dlggposorderinfo.ui" line="443"/>
+        <source>Mode</source>
+        <translation type="unfinished">Ռեժիմ</translation>
+    </message>
+    <message>
+        <location filename="dlggposorderinfo.ui" line="457"/>
+        <source>Model</source>
+        <translation type="unfinished">Մատնիշ</translation>
+    </message>
+    <message>
+        <location filename="dlggposorderinfo.ui" line="471"/>
+        <source>Info</source>
+        <translation type="unfinished">Տեղեկություններ</translation>
+    </message>
+    <message>
+        <location filename="dlggposorderinfo.ui" line="486"/>
+        <source>Talon</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="dlggposorderinfo.ui" line="495"/>
+        <source>Code</source>
+        <translation type="unfinished">Կոդ</translation>
+    </message>
+    <message>
+        <location filename="dlggposorderinfo.ui" line="509"/>
+        <source>Partner</source>
+        <translation type="unfinished">Գործընկեր</translation>
+    </message>
+    <message>
+        <location filename="dlggposorderinfo.ui" line="551"/>
+        <source>Group</source>
+        <translation type="unfinished">Խումբ</translation>
+    </message>
+    <message>
+        <location filename="dlggposorderinfo.ui" line="565"/>
+        <source>Valid to</source>
+        <translation type="unfinished">Ակտիվ է մինջև</translation>
+    </message>
+    <message>
+        <location filename="dlggposorderinfo.ui" line="599"/>
         <source>Close</source>
         <translation>Փակել</translation>
     </message>
@@ -1769,27 +1967,35 @@ name</source>
         <translation>ՀԴՄ</translation>
     </message>
     <message>
-        <location filename="dlggposorderinfo.cpp" line="116"/>
+        <location filename="dlggposorderinfo.cpp" line="142"/>
         <source>Invalid order or dish row</source>
         <translation>Սխալ պատվեր կամ ապրանքի տող</translation>
     </message>
     <message>
-        <location filename="dlggposorderinfo.cpp" line="150"/>
+        <location filename="dlggposorderinfo.cpp" line="176"/>
         <source>Invalid order or dish</source>
         <translation>Սխալ պատվեր կամ ապրանք</translation>
     </message>
     <message>
-        <location filename="dlggposorderinfo.cpp" line="155"/>
+        <location filename="dlggposorderinfo.cpp" line="181"/>
         <source>Store is not defined for selected dish</source>
         <translation>Ընտրված ապրանքի պահեստը նշված չէ</translation>
     </message>
     <message>
-        <location filename="dlggposorderinfo.cpp" line="203"/>
+        <location filename="dlggposorderinfo.cpp" line="229"/>
         <source>Invalid order id: 0</source>
         <translation>Սխալ պատվերի ID: 0</translation>
     </message>
     <message>
-        <location filename="dlggposorderinfo.cpp" line="273"/>
+        <location filename="dlggposorderinfo.cpp" line="494"/>
+        <source>HDM log entry</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="dlggposorderinfo.ui" line="335"/>
+        <location filename="dlggposorderinfo.ui" line="368"/>
+        <location filename="dlggposorderinfo.cpp" line="299"/>
+        <location filename="dlggposorderinfo.cpp" line="484"/>
         <source>Fiscal</source>
         <translation>Ֆիսկալ</translation>
     </message>
@@ -1824,6 +2030,105 @@ name</source>
         <location filename="dlggetidname.cpp" line="70"/>
         <source>Store</source>
         <translation>Պահեստ</translation>
+    </message>
+</context>
+<context>
+    <name>DlgGiftCartStatus</name>
+    <message>
+        <location filename="../Filter/dlggiftcartstatus.ui" line="14"/>
+        <source>Gift card warehouse</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../Filter/dlggiftcartstatus.ui" line="20"/>
+        <source>Code</source>
+        <translation>Կոդ</translation>
+    </message>
+    <message>
+        <location filename="../Filter/dlggiftcartstatus.ui" line="34"/>
+        <source>Amount</source>
+        <translation>Գումար</translation>
+    </message>
+    <message>
+        <location filename="../Filter/dlggiftcartstatus.ui" line="48"/>
+        <source>Comment</source>
+        <translation>Մեկնաբանություն</translation>
+    </message>
+    <message>
+        <location filename="../Filter/dlggiftcartstatus.ui" line="58"/>
+        <source>Current warehouse</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../Filter/dlggiftcartstatus.ui" line="72"/>
+        <source>New warehouse</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../Filter/dlggiftcartstatus.ui" line="105"/>
+        <source>OK</source>
+        <translation>Լավ</translation>
+    </message>
+    <message>
+        <location filename="../Filter/dlggiftcartstatus.ui" line="112"/>
+        <source>Cancel</source>
+        <translation>Չեղարկել</translation>
+    </message>
+    <message>
+        <location filename="../Filter/dlggiftcartstatus.cpp" line="34"/>
+        <location filename="../Filter/dlggiftcartstatus.cpp" line="93"/>
+        <source>Database is not connected.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../Filter/dlggiftcartstatus.cpp" line="67"/>
+        <source>Gift card not found.</source>
+        <translation>Նվեր քարտը չի գտնվել։</translation>
+    </message>
+    <message>
+        <location filename="../Filter/dlggiftcartstatus.cpp" line="79"/>
+        <source>Sold</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../Filter/dlggiftcartstatus.cpp" line="114"/>
+        <source> (current)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../Filter/dlggiftcartstatus.cpp" line="170"/>
+        <source>Access denied</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../Filter/dlggiftcartstatus.cpp" line="186"/>
+        <source>Nothing was changed.</source>
+        <translation>Փոփոխություն չկա։</translation>
+    </message>
+    <message>
+        <location filename="../Filter/dlggiftcartstatus.cpp" line="193"/>
+        <source>Select a new status.</source>
+        <translation>Ընտրեք նոր կարգավիճակ։</translation>
+    </message>
+    <message>
+        <location filename="../Filter/dlggiftcartstatus.cpp" line="197"/>
+        <source>Sold gift card can be moved only to status %1.</source>
+        <translation type="unfinished">Վաճառված քարտը կարելի է տեղափոխել միայն %1 կարգավիճակ։</translation>
+    </message>
+    <message>
+        <location filename="../Filter/dlggiftcartstatus.cpp" line="216"/>
+        <source>Saved.</source>
+        <translation>Պահպանված է։</translation>
+    </message>
+    <message>
+        <location filename="../Filter/dlggiftcartstatus.cpp" line="218"/>
+        <source>Status changed.</source>
+        <translation>Կարգավիճակը փոխվել է։</translation>
+    </message>
+    <message>
+        <location filename="../Filter/dlggiftcartstatus.cpp" line="220"/>
+        <source>Comment saved.</source>
+        <translation>Մեկնաբանությունը պահպանված է։</translation>
     </message>
 </context>
 <context>
@@ -2259,6 +2564,85 @@ for this operation</source>
     </message>
 </context>
 <context>
+    <name>DlgTalonServiceCreate</name>
+    <message>
+        <location filename="dlgtalonservicecreate.ui" line="14"/>
+        <source>New talons</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="dlgtalonservicecreate.ui" line="22"/>
+        <source>Group</source>
+        <translation type="unfinished">Խումբ</translation>
+    </message>
+    <message>
+        <location filename="dlgtalonservicecreate.ui" line="32"/>
+        <source>Last number</source>
+        <translation type="unfinished">Վերջին համար</translation>
+    </message>
+    <message>
+        <location filename="dlgtalonservicecreate.ui" line="39"/>
+        <source>00000</source>
+        <translation type="unfinished">00000</translation>
+    </message>
+    <message>
+        <location filename="dlgtalonservicecreate.ui" line="46"/>
+        <source>Quantity</source>
+        <translation type="unfinished">Քանակ</translation>
+    </message>
+    <message>
+        <location filename="dlgtalonservicecreate.ui" line="66"/>
+        <source>Price</source>
+        <translation type="unfinished">Գին</translation>
+    </message>
+    <message>
+        <location filename="dlgtalonservicecreate.ui" line="73"/>
+        <source>0</source>
+        <translation type="unfinished">0</translation>
+    </message>
+    <message>
+        <location filename="dlgtalonservicecreate.ui" line="97"/>
+        <source>OK</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="dlgtalonservicecreate.ui" line="104"/>
+        <source>Cancel</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="dlgtalonservicecreate.cpp" line="50"/>
+        <source>No talon groups</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="dlgtalonservicecreate.cpp" line="96"/>
+        <source>Created talons</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="dlgtalonservicecreate.cpp" line="105"/>
+        <source>Copy</source>
+        <translation type="unfinished">Պատճե</translation>
+    </message>
+    <message>
+        <location filename="dlgtalonservicecreate.cpp" line="140"/>
+        <source>Group code must be two digits</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="dlgtalonservicecreate.cpp" line="145"/>
+        <source>Talon number exceeds 5 digits</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="dlgtalonservicecreate.cpp" line="151"/>
+        <source>Create %1 talons?
+%2 — %3</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>DlgTracking</name>
     <message>
         <location filename="dlgtracking.ui" line="14"/>
@@ -2405,17 +2789,22 @@ for this operation</source>
         <translation>Իրավունքներ</translation>
     </message>
     <message>
-        <location filename="dlguserrights.ui" line="356"/>
+        <location filename="dlguserrights.ui" line="410"/>
+        <source>Resort լոգեր (audit)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="dlguserrights.ui" line="439"/>
         <source>Check/uncheck all</source>
         <translation>Նշել/չնշել բոլորը</translation>
     </message>
     <message>
-        <location filename="dlguserrights.ui" line="376"/>
+        <location filename="dlguserrights.ui" line="459"/>
         <source>OK</source>
         <translation>Այո</translation>
     </message>
     <message>
-        <location filename="dlguserrights.ui" line="383"/>
+        <location filename="dlguserrights.ui" line="466"/>
         <source>Cancel</source>
         <translation>Հրաժարվել</translation>
     </message>
@@ -2447,8 +2836,8 @@ for this operation</source>
     </message>
     <message>
         <location filename="dlguserrights.ui" line="113"/>
-        <location filename="dlguserrights.ui" line="232"/>
         <location filename="dlguserrights.ui" line="272"/>
+        <location filename="dlguserrights.ui" line="345"/>
         <source>Դիտել</source>
         <translation>Դիտել</translation>
     </message>
@@ -2484,76 +2873,111 @@ for this operation</source>
     </message>
     <message>
         <location filename="dlguserrights.ui" line="176"/>
+        <source>Նշել որպես դիտված</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="dlguserrights.ui" line="186"/>
         <source>Հաշվարկել ապրանքների ելք վաճառքի հիման վրա</source>
         <translation>Հաշվարկել ապրանքների ելք վաճառքի հիման վրա</translation>
     </message>
     <message>
-        <location filename="dlguserrights.ui" line="192"/>
+        <location filename="dlguserrights.ui" line="196"/>
+        <source>POS․ Պահեստի մուտքեր</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="dlguserrights.ui" line="206"/>
+        <source>POS․ Մնացորդներ</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="dlguserrights.ui" line="216"/>
+        <source>POS․ Ջարդ</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="dlguserrights.ui" line="232"/>
         <source>Տեղեկատուներ</source>
         <translation>Տեղեկատուներ</translation>
     </message>
     <message>
-        <location filename="dlguserrights.ui" line="199"/>
+        <location filename="dlguserrights.ui" line="239"/>
         <source>Ապրանքների ցանկ</source>
         <translation>Ապրանքների ցանկ</translation>
     </message>
     <message>
-        <location filename="dlguserrights.ui" line="209"/>
+        <location filename="dlguserrights.ui" line="249"/>
         <source>Խմբագրել ապրանքների ցանկը</source>
         <translation>Խմբագրել ապրանքների ցանկը</translation>
     </message>
     <message>
-        <location filename="dlguserrights.ui" line="225"/>
+        <location filename="dlguserrights.ui" line="265"/>
         <source>Զեղչի համակարգ</source>
         <translation>Զեղչի համակարգ</translation>
     </message>
     <message>
-        <location filename="dlguserrights.ui" line="242"/>
+        <location filename="dlguserrights.ui" line="282"/>
         <source>Խմբագրել</source>
         <translation>Խմբագրել</translation>
     </message>
     <message>
-        <location filename="dlguserrights.ui" line="249"/>
+        <location filename="dlguserrights.ui" line="289"/>
         <source>Կատարել գործարք</source>
         <translation>Կատարել գործարք</translation>
     </message>
     <message>
-        <location filename="dlguserrights.ui" line="265"/>
+        <location filename="dlguserrights.ui" line="305"/>
+        <source>Նվեր քարտեր</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="dlguserrights.ui" line="312"/>
+        <source>Փոխել կարգավիճակը</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="dlguserrights.ui" line="322"/>
+        <source>Ֆիսկալ և մնացորդ</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="dlguserrights.ui" line="338"/>
         <source>Կարգավորումներ</source>
         <translation>Կարգավորումներ</translation>
     </message>
     <message>
-        <location filename="dlguserrights.ui" line="282"/>
+        <location filename="dlguserrights.ui" line="355"/>
         <source>Խմբգրել սրահը</source>
         <translation>Խմբգրել սրահը</translation>
     </message>
     <message>
-        <location filename="dlguserrights.ui" line="289"/>
+        <location filename="dlguserrights.ui" line="362"/>
         <source>խմբագրել պահեստների ցանկը</source>
         <translation>խմբագրել պահեստների ցանկը</translation>
     </message>
     <message>
-        <location filename="dlguserrights.ui" line="296"/>
+        <location filename="dlguserrights.ui" line="369"/>
         <source>Խմբագրել դրամարկղների ցանկը</source>
         <translation>Խմբագրել դրամարկղների ցանկը</translation>
     </message>
     <message>
-        <location filename="dlguserrights.ui" line="303"/>
+        <location filename="dlguserrights.ui" line="376"/>
         <source>Խմբագրել գործընկերների ցանկը</source>
         <translation>Խմբագրել գործընկերների ցանկը</translation>
     </message>
     <message>
-        <location filename="dlguserrights.ui" line="313"/>
+        <location filename="dlguserrights.ui" line="386"/>
         <source>Խմբագրել օգտագործողների ցանկը</source>
         <translation>Խմբագրել օգտագործողների ցանկը</translation>
     </message>
     <message>
-        <location filename="dlguserrights.ui" line="320"/>
+        <location filename="dlguserrights.ui" line="393"/>
         <source>Խմբագրել օգտագործողների իրավասությունները</source>
         <translation>Խմբագրել օգտագործողների իրավասությունները</translation>
     </message>
     <message>
-        <location filename="dlguserrights.ui" line="327"/>
+        <location filename="dlguserrights.ui" line="400"/>
         <source>Խմբագրել կարգավորումները</source>
         <translation>Խմբագրել կարգավորումները</translation>
     </message>
@@ -2592,52 +3016,62 @@ for this operation</source>
         <translation>Մասնաճյուղ</translation>
     </message>
     <message>
-        <location filename="../Filter/fasexportsale.cpp" line="221"/>
+        <location filename="../Filter/fasexportsale.cpp" line="286"/>
         <source>ArmSoft export</source>
         <translation>ArmSoft արտահանում</translation>
     </message>
     <message>
-        <location filename="../Filter/fasexportsale.cpp" line="222"/>
+        <location filename="../Filter/fasexportsale.cpp" line="287"/>
         <source>Copy</source>
         <translation>Պատճե</translation>
     </message>
     <message>
-        <location filename="../Filter/fasexportsale.cpp" line="224"/>
+        <location filename="../Filter/fasexportsale.cpp" line="289"/>
         <source>Config</source>
         <translation>Կարգավորում</translation>
     </message>
     <message>
-        <location filename="../Filter/fasexportsale.cpp" line="256"/>
+        <location filename="../Filter/fasexportsale.cpp" line="291"/>
+        <source>Products</source>
+        <translation>Ապրանքներ</translation>
+    </message>
+    <message>
+        <location filename="../Filter/fasexportsale.cpp" line="293"/>
+        <source>Buyer, prepayment, cashless and VAT accounts, eco tax and expense account per product</source>
+        <translation>Գնորդի, կանխավճարի, անկանխիկ և ԱԱՀ հաշիվներ, էկո հարկ և ծախսի հաշիվ յուրաքանչյուր ապրանքի համար</translation>
+    </message>
+    <message>
+        <location filename="../Filter/fasexportsale.cpp" line="324"/>
         <source>Common 1</source>
-        <translation>Common 1</translation>
+        <translation>Ընդհանուր 1</translation>
     </message>
     <message>
-        <location filename="../Filter/fasexportsale.cpp" line="257"/>
+        <location filename="../Filter/fasexportsale.cpp" line="325"/>
         <source>ImportRetailInvoice</source>
-        <translation>ImportRetailInvoice</translation>
+        <translation>Մանրածախ հաշիվ-ապրանքագիր</translation>
     </message>
     <message>
-        <location filename="../Filter/fasexportsale.cpp" line="332"/>
+        <location filename="../Filter/fasexportsale.cpp" line="404"/>
         <source>Open Config and fill required fields.</source>
-        <translation>Բացեք Config-ը և լրացրեք պարտադիր դաշտերը:</translation>
+        <translation>Բացեք Կարգավորումը և լրացրեք պարտադիր դաշտերը։</translation>
     </message>
     <message>
-        <location filename="../Filter/fasexportsale.cpp" line="423"/>
+        <location filename="../Filter/fasexportsale.cpp" line="505"/>
         <source>%1 rows skipped: item code is empty</source>
         <translation>%1 տող արկա է թողնվել, ապրանքի կոդը դատարկ է</translation>
     </message>
     <message>
-        <location filename="../Filter/fasexportsale.cpp" line="426"/>
+        <location filename="../Filter/fasexportsale.cpp" line="508"/>
         <source>%1 rows have no store mapping (r_store_as_map.f_store = o_dish.f_store)</source>
         <translation>%1 տողի համար պահեստի համապատասխանություն չկա</translation>
     </message>
     <message>
-        <location filename="../Filter/fasexportsale.cpp" line="451"/>
+        <location filename="../Filter/fasexportsale.cpp" line="533"/>
         <source>Report query is not configured</source>
         <translation>Հաշվետվության հարցումը կարգավորված չէ</translation>
     </message>
     <message>
-        <location filename="../Filter/fasexportsale.cpp" line="495"/>
+        <location filename="../Filter/fasexportsale.cpp" line="577"/>
         <source>Branch is required</source>
         <translation>Մասնագյուբը պարտադիր է</translation>
     </message>
@@ -2906,27 +3340,27 @@ for this operation</source>
         <translation>Հաշվետվության ձև</translation>
     </message>
     <message>
-        <location filename="../Filter/fcoupondocuments.cpp" line="15"/>
+        <location filename="../Filter/fcoupondocuments.cpp" line="40"/>
         <source>Coupons of services</source>
         <translation>Կանխավճարային կտրոններ</translation>
     </message>
     <message>
-        <location filename="../Filter/fcoupondocuments.cpp" line="98"/>
+        <location filename="../Filter/fcoupondocuments.cpp" line="118"/>
         <source>Coupon balance with partners</source>
         <translation>Կտրոնների մնացորդ</translation>
     </message>
     <message>
-        <location filename="../Filter/fcoupondocuments.cpp" line="21"/>
+        <location filename="../Filter/fcoupondocuments.cpp" line="46"/>
         <source>Sale</source>
         <translation>Վաճառք</translation>
     </message>
     <message>
-        <location filename="../Filter/fcoupondocuments.cpp" line="22"/>
+        <location filename="../Filter/fcoupondocuments.cpp" line="47"/>
         <source>Return</source>
         <translation>Վերադարձ</translation>
     </message>
     <message>
-        <location filename="../Filter/fcoupondocuments.cpp" line="24"/>
+        <location filename="../Filter/fcoupondocuments.cpp" line="49"/>
         <source>Payment</source>
         <translation>Վճարում</translation>
     </message>
@@ -3054,12 +3488,47 @@ for this operation</source>
         <translation>-</translation>
     </message>
     <message>
-        <location filename="../Filter/fcouponsservice.cpp" line="11"/>
+        <location filename="../Filter/fcouponsservice.ui" line="69"/>
+        <source>Talon type</source>
+        <translation>Տալոնի տեսակ</translation>
+    </message>
+    <message>
+        <location filename="../Filter/fcouponsservice.ui" line="86"/>
+        <source>Status</source>
+        <translation>Կարգավիճակ</translation>
+    </message>
+    <message>
+        <location filename="../Filter/fcouponsservice.cpp" line="91"/>
+        <source>All</source>
+        <translation>Բոլորը</translation>
+    </message>
+    <message>
+        <location filename="../Filter/fcouponsservice.cpp" line="92"/>
+        <source>Regular</source>
+        <translation>Սովորական</translation>
+    </message>
+    <message>
+        <location filename="../Filter/fcouponsservice.cpp" line="93"/>
+        <source>Electronic</source>
+        <translation>Էլեկտրոնային</translation>
+    </message>
+    <message>
+        <location filename="../Filter/fcouponsservice.cpp" line="95"/>
+        <source>Sold, not used</source>
+        <translation>Վաճառված, չօգտագործված</translation>
+    </message>
+    <message>
+        <location filename="../Filter/fcouponsservice.cpp" line="96"/>
         <source>Coupons of services</source>
         <translation>Կանխավճարային կտրոններ</translation>
     </message>
     <message>
-        <location filename="../Filter/fcouponsservice.cpp" line="41"/>
+        <location filename="../Filter/fcouponsservice.cpp" line="98"/>
+        <source>New talons</source>
+        <translation>Նոր տալոններ</translation>
+    </message>
+    <message>
+        <location filename="../Filter/fcouponsservice.cpp" line="130"/>
         <source>Coupon of service remains</source>
         <translation>Կանխավճարային կտրոնների մնացորդ</translation>
     </message>
@@ -3369,71 +3838,222 @@ for this operation</source>
     </message>
 </context>
 <context>
-    <name>FTaxReturn</name>
+    <name>FGiftCart</name>
     <message>
-        <location filename="../Filter/ftaxreturn.ui" line="14"/>
+        <location filename="../Filter/fgiftcart.ui" line="14"/>
         <source>Form</source>
-        <translation>Ձև</translation>
+        <translation type="unfinished">Ձև</translation>
     </message>
     <message>
-        <location filename="../Filter/ftaxreturn.cpp" line="11"/>
-        <source>HDM return</source>
-        <translation>ՀԴՄ վերադարձ</translation>
+        <location filename="../Filter/fgiftcart.ui" line="23"/>
+        <source>View</source>
+        <translation>Տեսակ</translation>
     </message>
     <message>
-        <location filename="../Filter/ftaxreturn.cpp" line="25"/>
-        <source>HDM return %1 - %2</source>
-        <translation>ՀԴՄ վերադարձ %1 - %2</translation>
+        <location filename="../Filter/fgiftcart.ui" line="40"/>
+        <location filename="../Filter/fgiftcart.cpp" line="156"/>
+        <location filename="../Filter/fgiftcart.cpp" line="177"/>
+        <source>Status</source>
+        <translation>Կարգավիճակ</translation>
     </message>
     <message>
-        <location filename="../Filter/ftaxreturn.cpp" line="36"/>
-        <source>Date/time</source>
-        <translation>Ամսաթիվ/ժամ</translation>
-    </message>
-    <message>
-        <location filename="../Filter/ftaxreturn.cpp" line="37"/>
-        <source>Order</source>
-        <translation>Պատվեր</translation>
-    </message>
-    <message>
-        <location filename="../Filter/ftaxreturn.cpp" line="38"/>
-        <source>Returned receipt</source>
-        <translation>Վերադարձվող կտրոն</translation>
-    </message>
-    <message>
-        <location filename="../Filter/ftaxreturn.cpp" line="39"/>
-        <source>CRN</source>
-        <translation>CRN</translation>
-    </message>
-    <message>
-        <location filename="../Filter/ftaxreturn.cpp" line="40"/>
-        <source>Return fiscal</source>
-        <translation>Վերադարձի ՀԴՄ</translation>
-    </message>
-    <message>
-        <location filename="../Filter/ftaxreturn.cpp" line="41"/>
+        <location filename="../Filter/fgiftcart.ui" line="57"/>
+        <location filename="../Filter/fgiftcart.cpp" line="153"/>
+        <location filename="../Filter/fgiftcart.cpp" line="178"/>
         <source>Amount</source>
         <translation>Գումար</translation>
     </message>
     <message>
-        <location filename="../Filter/ftaxreturn.cpp" line="42"/>
+        <location filename="../Filter/fgiftcart.cpp" line="27"/>
+        <source>Detailed</source>
+        <translation>Մանրամասն</translation>
+    </message>
+    <message>
+        <location filename="../Filter/fgiftcart.cpp" line="28"/>
+        <source>Summary</source>
+        <translation>Ամփոփ</translation>
+    </message>
+    <message>
+        <location filename="../Filter/fgiftcart.cpp" line="60"/>
+        <location filename="../Filter/fgiftcart.cpp" line="64"/>
+        <source>All</source>
+        <translation>Բոլորը</translation>
+    </message>
+    <message>
+        <location filename="../Filter/fgiftcart.cpp" line="25"/>
+        <location filename="../Filter/fgiftcart.cpp" line="124"/>
+        <source>Gift cards</source>
+        <translation>Նվեր քարտեր</translation>
+    </message>
+    <message>
+        <location filename="../Filter/fgiftcart.cpp" line="68"/>
+        <source>Database is not connected.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../Filter/fgiftcart.cpp" line="121"/>
+        <source>Gift cards summary</source>
+        <translation>Նվեր քարտերի ամփոփ</translation>
+    </message>
+    <message>
+        <location filename="../Filter/fgiftcart.cpp" line="150"/>
+        <source>Code</source>
+        <translation>Կոդ</translation>
+    </message>
+    <message>
+        <location filename="../Filter/fgiftcart.cpp" line="151"/>
+        <source>Number</source>
+        <translation>Համար</translation>
+    </message>
+    <message>
+        <location filename="../Filter/fgiftcart.cpp" line="152"/>
+        <source>Comment</source>
+        <translation>Մեկնաբանություն</translation>
+    </message>
+    <message>
+        <location filename="../Filter/fgiftcart.cpp" line="154"/>
+        <source>Fiscal</source>
+        <translation>Ֆիսկալ</translation>
+    </message>
+    <message>
+        <location filename="../Filter/fgiftcart.cpp" line="155"/>
+        <source>Balance</source>
+        <translation>Բալանս</translation>
+    </message>
+    <message>
+        <location filename="../Filter/fgiftcart.cpp" line="179"/>
+        <source>Qty</source>
+        <translation>Քանակ</translation>
+    </message>
+    <message>
+        <location filename="../Filter/fgiftcart.cpp" line="40"/>
+        <source>Show usage</source>
+        <translation>Ցույց տալ օգտագործումնը</translation>
+    </message>
+    <message>
+        <location filename="../Filter/fgiftcart.cpp" line="227"/>
+        <source>Access denied</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../Filter/fgiftcart.cpp" line="240"/>
+        <source>Switch to detailed view.</source>
+        <translation>Անցեք մանրամասն տեսակին։</translation>
+    </message>
+    <message>
+        <location filename="../Filter/fgiftcart.cpp" line="211"/>
+        <location filename="../Filter/fgiftcart.cpp" line="222"/>
+        <location filename="../Filter/fgiftcart.cpp" line="246"/>
+        <source>Select a gift card row.</source>
+        <translation>Ընտրեք նվեր քարտի տողը։</translation>
+    </message>
+</context>
+<context>
+    <name>FGiftCartFiscal</name>
+    <message>
+        <location filename="../Filter/fgiftcartfiscal.ui" line="14"/>
+        <source>Form</source>
+        <translation type="unfinished">Ձև</translation>
+    </message>
+    <message>
+        <location filename="../Filter/fgiftcartfiscal.ui" line="23"/>
+        <source>Միայն մնացորդով</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../Filter/fgiftcartfiscal.ui" line="30"/>
+        <source>Բացել</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../Filter/fgiftcartfiscal.ui" line="37"/>
+        <source>Փակել</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>FGiftCartUsage</name>
+    <message>
+        <location filename="../Filter/fgiftcartusage.ui" line="17"/>
+        <location filename="../Filter/fgiftcartusage.cpp" line="61"/>
+        <source>Gift card</source>
+        <translation>Նվեր քարտ</translation>
+    </message>
+    <message>
+        <location filename="../Filter/fgiftcartusage.cpp" line="11"/>
+        <location filename="../Filter/fgiftcartusage.cpp" line="22"/>
+        <source>Gift card usage</source>
+        <translation>Նվեր քարտի օգտագործում</translation>
+    </message>
+    <message>
+        <location filename="../Filter/fgiftcartusage.cpp" line="33"/>
+        <source>Order #</source>
+        <translation>Պատվեր</translation>
+    </message>
+    <message>
+        <location filename="../Filter/fgiftcartusage.cpp" line="34"/>
         <source>Order date</source>
-        <translation>Ամսաթիվ (պատվեր)</translation>
+        <translation>Պատվերի ամսաթիվ</translation>
     </message>
     <message>
-        <location filename="../Filter/ftaxreturn.cpp" line="43"/>
-        <source>Gov number</source>
-        <translation>Պետհարանիշ</translation>
+        <location filename="../Filter/fgiftcartusage.cpp" line="35"/>
+        <source>Branch</source>
+        <translation>Մասնաճյուղ</translation>
     </message>
     <message>
-        <location filename="../Filter/ftaxreturn.cpp" line="44"/>
-        <source>Table</source>
-        <translation>Սեղան</translation>
+        <location filename="../Filter/fgiftcartusage.cpp" line="36"/>
+        <source>Lisence plate</source>
+        <translation>Պետհամարանիշ</translation>
     </message>
     <message>
-        <location filename="../Filter/ftaxreturn.cpp" line="45"/>
-        <source>Error</source>
-        <translation>Սխալ</translation>
+        <location filename="../Filter/fgiftcartusage.cpp" line="37"/>
+        <source>Car model</source>
+        <translation>Ավտոմոբիլի մոդել</translation>
+    </message>
+    <message>
+        <location filename="../Filter/fgiftcartusage.cpp" line="38"/>
+        <source>Used</source>
+        <translation>Օգտագործված</translation>
+    </message>
+    <message>
+        <location filename="../Filter/fgiftcartusage.cpp" line="39"/>
+        <source>Payment</source>
+        <translation>Վճարում</translation>
+    </message>
+    <message>
+        <location filename="../Filter/fgiftcartusage.cpp" line="56"/>
+        <source>Cash</source>
+        <translation>Կանխիկ</translation>
+    </message>
+    <message>
+        <location filename="../Filter/fgiftcartusage.cpp" line="57"/>
+        <source>Card</source>
+        <translation>Քարտ</translation>
+    </message>
+    <message>
+        <location filename="../Filter/fgiftcartusage.cpp" line="58"/>
+        <source>Idram</source>
+        <translation>Idram</translation>
+    </message>
+    <message>
+        <location filename="../Filter/fgiftcartusage.cpp" line="59"/>
+        <source>Prepaid</source>
+        <translation>Կանխավճար</translation>
+    </message>
+    <message>
+        <location filename="../Filter/fgiftcartusage.cpp" line="60"/>
+        <source>Debt</source>
+        <translation>Փոխանցում</translation>
+    </message>
+    <message>
+        <location filename="../Filter/fgiftcartusage.cpp" line="62"/>
+        <source>Gift transfer</source>
+        <translation>Նվեր փոխանցում</translation>
+    </message>
+    <message>
+        <location filename="../Filter/fgiftcartusage.cpp" line="63"/>
+        <source>Coupon service</source>
+        <translation>Ավտոկտրոն</translation>
     </message>
 </context>
 <context>
@@ -3449,62 +4069,66 @@ for this operation</source>
         <translation>Ստատուս</translation>
     </message>
     <message>
-        <location filename="../Filter/fheaderdebt.ui" line="52"/>
+        <location filename="../Filter/fheaderdebt.ui" line="59"/>
         <source>All</source>
         <translation>Բոլորը</translation>
     </message>
     <message>
-        <location filename="../Filter/fheaderdebt.ui" line="57"/>
+        <location filename="../Filter/fheaderdebt.ui" line="64"/>
         <source>Unpaid</source>
         <translation>Չվճարված</translation>
     </message>
     <message>
-        <location filename="../Filter/fheaderdebt.ui" line="62"/>
+        <location filename="../Filter/fheaderdebt.ui" line="69"/>
         <source>Paid</source>
         <translation>Վճարված</translation>
     </message>
     <message>
-        <location filename="../Filter/fheaderdebt.cpp" line="19"/>
+        <location filename="../Filter/fheaderdebt.cpp" line="26"/>
         <source>Order debts</source>
         <translation>Պատրքեր</translation>
     </message>
     <message>
-        <location filename="../Filter/fheaderdebt.cpp" line="36"/>
+        <location filename="../Filter/fheaderdebt.cpp" line="46"/>
         <source>Order debts %1 - %2</source>
         <translation>Պարտքեր %1 -%2</translation>
     </message>
     <message>
-        <location filename="../Filter/fheaderdebt.cpp" line="47"/>
+        <location filename="../Filter/fheaderdebt.cpp" line="70"/>
+        <location filename="../Filter/fheaderdebt.cpp" line="102"/>
         <source>Order</source>
         <translation>Պատվեր</translation>
     </message>
     <message>
-        <location filename="../Filter/fheaderdebt.cpp" line="48"/>
+        <location filename="../Filter/fheaderdebt.cpp" line="71"/>
+        <location filename="../Filter/fheaderdebt.cpp" line="103"/>
         <source>Gov number</source>
         <translation>Պետհարանիշ</translation>
     </message>
     <message>
-        <location filename="../Filter/fheaderdebt.cpp" line="49"/>
+        <location filename="../Filter/fheaderdebt.cpp" line="104"/>
         <source>Debt date</source>
         <translation>Պարտքի ամսաթիվ</translation>
     </message>
     <message>
-        <location filename="../Filter/fheaderdebt.cpp" line="50"/>
+        <location filename="../Filter/fheaderdebt.cpp" line="105"/>
         <source>Payment date</source>
         <translation>Վճարման ամսաթիվ</translation>
     </message>
     <message>
-        <location filename="../Filter/fheaderdebt.cpp" line="51"/>
+        <location filename="../Filter/fheaderdebt.cpp" line="58"/>
+        <location filename="../Filter/fheaderdebt.cpp" line="106"/>
         <source>Debt</source>
         <translation>Պարտք</translation>
     </message>
     <message>
-        <location filename="../Filter/fheaderdebt.cpp" line="52"/>
+        <location filename="../Filter/fheaderdebt.cpp" line="59"/>
+        <location filename="../Filter/fheaderdebt.cpp" line="107"/>
         <source>Payment</source>
         <translation>Վճարում</translation>
     </message>
     <message>
-        <location filename="../Filter/fheaderdebt.cpp" line="53"/>
+        <location filename="../Filter/fheaderdebt.cpp" line="108"/>
         <source>Balance</source>
         <translation>Բալանս</translation>
     </message>
@@ -3514,34 +4138,24 @@ for this operation</source>
         <translation>Ըստ շարժի</translation>
     </message>
     <message>
-        <location filename="../Filter/fheaderdebt.cpp" line="66"/>
+        <location filename="../Filter/fheaderdebt.cpp" line="72"/>
         <source>Date</source>
         <translation>Ամսաթիվ</translation>
     </message>
     <message>
-        <location filename="../Filter/fheaderdebt.cpp" line="67"/>
+        <location filename="../Filter/fheaderdebt.cpp" line="73"/>
         <source>Type</source>
         <translation>Տեսակ</translation>
     </message>
     <message>
-        <location filename="../Filter/fheaderdebt.cpp" line="68"/>
+        <location filename="../Filter/fheaderdebt.cpp" line="74"/>
         <source>Amount</source>
         <translation>Գումար</translation>
     </message>
     <message>
-        <location filename="../Filter/fheaderdebt.cpp" line="69"/>
+        <location filename="../Filter/fheaderdebt.cpp" line="75"/>
         <source>Payment mode</source>
         <translation>Վճարման եղանակ</translation>
-    </message>
-    <message>
-        <location filename="../Filter/fheaderdebt.cpp" line="58"/>
-        <source>Debt</source>
-        <translation>Պարտք</translation>
-    </message>
-    <message>
-        <location filename="../Filter/fheaderdebt.cpp" line="59"/>
-        <source>Payment</source>
-        <translation>Վճարում</translation>
     </message>
 </context>
 <context>
@@ -3612,68 +4226,69 @@ for this operation</source>
         <translation>Ճաշացանկ</translation>
     </message>
     <message>
-        <location filename="../Filter/fmenureview.cpp" line="10"/>
-        <location filename="../Filter/fmenureview.cpp" line="27"/>
+        <location filename="../Filter/fmenureview.cpp" line="14"/>
+        <location filename="../Filter/fmenureview.cpp" line="73"/>
         <source>Menu review</source>
         <translation>Ճաշացանկ</translation>
     </message>
     <message>
-        <location filename="../Filter/fmenureview.cpp" line="44"/>
+        <location filename="../Filter/fmenureview.cpp" line="99"/>
         <source>Dish code</source>
         <translation>Ապրանքի կոդ</translation>
     </message>
     <message>
-        <location filename="../Filter/fmenureview.cpp" line="45"/>
+        <location filename="../Filter/fmenureview.cpp" line="100"/>
+        <location filename="../Filter/fmenureview.cpp" line="208"/>
         <source>Dish</source>
         <translation>Վաճառք․ ապրանք</translation>
     </message>
     <message>
-        <location filename="../Filter/fmenureview.cpp" line="46"/>
+        <location filename="../Filter/fmenureview.cpp" line="101"/>
         <source>Goods</source>
         <translation>Բաղադրիչ</translation>
     </message>
     <message>
-        <location filename="../Filter/fmenureview.cpp" line="47"/>
+        <location filename="../Filter/fmenureview.cpp" line="102"/>
         <source>Price</source>
         <translation>Գին</translation>
     </message>
     <message>
-        <location filename="../Filter/fmenureview.cpp" line="48"/>
+        <location filename="../Filter/fmenureview.cpp" line="103"/>
         <source>Qty</source>
         <translation>Քնկ</translation>
     </message>
     <message>
-        <location filename="../Filter/fmenureview.cpp" line="49"/>
+        <location filename="../Filter/fmenureview.cpp" line="104"/>
         <source>Meas.</source>
         <translation>ՉՄ</translation>
     </message>
     <message>
-        <location filename="../Filter/fmenureview.ui" line="48"/>
+        <location filename="../Filter/fmenureview.cpp" line="206"/>
+        <source>Code</source>
+        <translation type="unfinished">Կոդ</translation>
+    </message>
+    <message>
+        <location filename="../Filter/fmenureview.ui" line="37"/>
         <source>Բաղադրատոմսերով</source>
         <translation>Բաղադրատոմսերով</translation>
     </message>
     <message>
-        <location filename="../Filter/fmenureview.ui" line="61"/>
+        <location filename="../Filter/fmenureview.ui" line="50"/>
         <source>Գներ</source>
         <translation>Գներ</translation>
     </message>
     <message>
-        <location filename="../Filter/fmenureview.cpp" line="175"/>
-        <source>Menu</source>
-        <translation>Ճաշացանկ</translation>
-    </message>
-    <message>
-        <location filename="../Filter/fmenureview.cpp" line="176"/>
+        <location filename="../Filter/fmenureview.cpp" line="207"/>
         <source>Group</source>
         <translation>Խումբ</translation>
     </message>
     <message>
-        <location filename="../Filter/fmenureview.cpp" line="178"/>
+        <location filename="../Filter/fmenureview.cpp" line="209"/>
         <source>Store</source>
         <translation>Պահեստ</translation>
     </message>
     <message>
-        <location filename="../Filter/fmenureview.cpp" line="179"/>
+        <location filename="../Filter/fmenureview.cpp" line="210"/>
         <source>Service receipt printer</source>
         <translation>Սպասարկման կտրոնի տպիչ</translation>
     </message>
@@ -3916,6 +4531,157 @@ for this operation</source>
     </message>
 </context>
 <context>
+    <name>FResortLog</name>
+    <message>
+        <location filename="../Filter/fresortlog.ui" line="14"/>
+        <source>Form</source>
+        <translation type="unfinished">Ձև</translation>
+    </message>
+    <message>
+        <location filename="../Filter/fresortlog.ui" line="34"/>
+        <source>Start date</source>
+        <translation type="unfinished">Start date</translation>
+    </message>
+    <message>
+        <location filename="../Filter/fresortlog.ui" line="44"/>
+        <source>End date</source>
+        <translation type="unfinished">End date</translation>
+    </message>
+    <message>
+        <location filename="../Filter/fresortlog.ui" line="54"/>
+        <location filename="../Filter/fresortlog.cpp" line="56"/>
+        <location filename="../Filter/fresortlog.cpp" line="106"/>
+        <source>User</source>
+        <translation type="unfinished">Օգտգործող</translation>
+    </message>
+    <message>
+        <location filename="../Filter/fresortlog.ui" line="73"/>
+        <source>[0-9,]*</source>
+        <translation type="unfinished">[0-9,]*</translation>
+    </message>
+    <message>
+        <location filename="../Filter/fresortlog.ui" line="80"/>
+        <source>Entity type</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../Filter/fresortlog.ui" line="88"/>
+        <location filename="../Filter/fresortlog.cpp" line="17"/>
+        <source>All</source>
+        <translation type="unfinished">Բոլորը</translation>
+    </message>
+    <message>
+        <location filename="../Filter/fresortlog.ui" line="96"/>
+        <location filename="../Filter/fresortlog.cpp" line="18"/>
+        <source>Dish</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../Filter/fresortlog.ui" line="99"/>
+        <source>dish</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../Filter/fresortlog.ui" line="104"/>
+        <location filename="../Filter/fresortlog.cpp" line="19"/>
+        <source>Store document</source>
+        <translation type="unfinished">ՄՆԱՑՈՐԴՆԵՐ</translation>
+    </message>
+    <message>
+        <location filename="../Filter/fresortlog.ui" line="107"/>
+        <source>store_doc</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../Filter/fresortlog.ui" line="112"/>
+        <location filename="../Filter/fresortlog.cpp" line="20"/>
+        <source>Complex dish</source>
+        <translation type="unfinished">Փաթեթներ</translation>
+    </message>
+    <message>
+        <location filename="../Filter/fresortlog.ui" line="115"/>
+        <source>dish_complex</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../Filter/fresortlog.ui" line="123"/>
+        <source>Record ID</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../Filter/fresortlog.cpp" line="21"/>
+        <source>Gift card</source>
+        <translation type="unfinished">Նվեր քարտ</translation>
+    </message>
+    <message>
+        <location filename="../Filter/fresortlog.cpp" line="22"/>
+        <source>Store recalc</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../Filter/fresortlog.cpp" line="23"/>
+        <source>Resort audit log</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../Filter/fresortlog.cpp" line="42"/>
+        <source>Resort audit log %1 - %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../Filter/fresortlog.cpp" line="55"/>
+        <location filename="../Filter/fresortlog.cpp" line="105"/>
+        <source>Date/time</source>
+        <translation type="unfinished">Ամսաթիվ/ժամ</translation>
+    </message>
+    <message>
+        <location filename="../Filter/fresortlog.cpp" line="57"/>
+        <location filename="../Filter/fresortlog.cpp" line="107"/>
+        <source>Type</source>
+        <translation type="unfinished">Տեսակ</translation>
+    </message>
+    <message>
+        <location filename="../Filter/fresortlog.cpp" line="58"/>
+        <location filename="../Filter/fresortlog.cpp" line="108"/>
+        <source>Record</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../Filter/fresortlog.cpp" line="59"/>
+        <location filename="../Filter/fresortlog.cpp" line="109"/>
+        <source>Action</source>
+        <translation type="unfinished">Գործողություն</translation>
+    </message>
+    <message>
+        <location filename="../Filter/fresortlog.cpp" line="60"/>
+        <location filename="../Filter/fresortlog.cpp" line="113"/>
+        <source>Field</source>
+        <translation type="unfinished">Դաշտ</translation>
+    </message>
+    <message>
+        <location filename="../Filter/fresortlog.cpp" line="61"/>
+        <location filename="../Filter/fresortlog.cpp" line="121"/>
+        <source>Old value</source>
+        <translation type="unfinished">Հին արինակ</translation>
+    </message>
+    <message>
+        <location filename="../Filter/fresortlog.cpp" line="62"/>
+        <location filename="../Filter/fresortlog.cpp" line="124"/>
+        <source>New value</source>
+        <translation type="unfinished">Նոր արինակ</translation>
+    </message>
+    <message>
+        <location filename="../Filter/fresortlog.cpp" line="127"/>
+        <source>Snapshot before change</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../Filter/fresortlog.cpp" line="131"/>
+        <source>Audit log entry</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>FRestSaleByStore</name>
     <message>
         <location filename="../Filter/frestsalebystore.ui" line="14"/>
@@ -4008,16 +4774,16 @@ for this operation</source>
     </message>
     <message>
         <location filename="../Filter/frestauranttotal.ui" line="372"/>
-        <location filename="../Filter/frestauranttotal.cpp" line="184"/>
-        <location filename="../Filter/frestauranttotal.cpp" line="282"/>
-        <location filename="../Filter/frestauranttotal.cpp" line="725"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="608"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="712"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="1163"/>
         <source>Table</source>
         <translation>Սեղան</translation>
     </message>
     <message>
         <location filename="../Filter/frestauranttotal.ui" line="421"/>
-        <location filename="../Filter/frestauranttotal.cpp" line="175"/>
-        <location filename="../Filter/frestauranttotal.cpp" line="272"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="599"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="702"/>
         <source>Order #</source>
         <translation>Պատվեր</translation>
     </message>
@@ -4028,14 +4794,14 @@ for this operation</source>
     </message>
     <message>
         <location filename="../Filter/frestauranttotal.ui" line="540"/>
-        <location filename="../Filter/frestauranttotal.cpp" line="296"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="726"/>
         <source>ArmSoft</source>
         <translation>ArmSoft</translation>
     </message>
     <message>
         <location filename="../Filter/frestauranttotal.ui" line="684"/>
-        <location filename="../Filter/frestauranttotal.cpp" line="192"/>
-        <location filename="../Filter/frestauranttotal.cpp" line="290"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="616"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="720"/>
         <source>Dish state</source>
         <translation>Ապրանքի վիճակ</translation>
     </message>
@@ -4051,8 +4817,8 @@ for this operation</source>
     </message>
     <message>
         <location filename="../Filter/frestauranttotal.ui" line="467"/>
-        <location filename="../Filter/frestauranttotal.cpp" line="182"/>
-        <location filename="../Filter/frestauranttotal.cpp" line="279"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="606"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="709"/>
         <source>Hall</source>
         <translation>Սրահ</translation>
     </message>
@@ -4074,8 +4840,8 @@ ledger</source>
     </message>
     <message>
         <location filename="../Filter/frestauranttotal.ui" line="179"/>
-        <location filename="../Filter/frestauranttotal.cpp" line="186"/>
-        <location filename="../Filter/frestauranttotal.cpp" line="284"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="610"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="714"/>
         <source>Staff</source>
         <translation>Սպասարկող</translation>
     </message>
@@ -4095,14 +4861,19 @@ ledger</source>
         <translation>d.f_type;dt.f_</translation>
     </message>
     <message>
+        <location filename="../Filter/frestauranttotal.ui" line="938"/>
+        <source>dh.f_name</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="../Filter/frestauranttotal.ui" line="460"/>
         <source>Date end</source>
         <translation>Վերջ</translation>
     </message>
     <message>
         <location filename="../Filter/frestauranttotal.ui" line="834"/>
-        <location filename="../Filter/frestauranttotal.cpp" line="199"/>
-        <location filename="../Filter/frestauranttotal.cpp" line="297"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="623"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="727"/>
         <source>Tax</source>
         <translation>ՀԴՄ</translation>
     </message>
@@ -4123,8 +4894,8 @@ ledger</source>
     </message>
     <message>
         <location filename="../Filter/frestauranttotal.ui" line="714"/>
-        <location filename="../Filter/frestauranttotal.cpp" line="190"/>
-        <location filename="../Filter/frestauranttotal.cpp" line="288"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="614"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="718"/>
         <source>Store</source>
         <translation>Պահեստ</translation>
     </message>
@@ -4135,8 +4906,8 @@ ledger</source>
     </message>
     <message>
         <location filename="../Filter/frestauranttotal.ui" line="792"/>
-        <location filename="../Filter/frestauranttotal.cpp" line="196"/>
-        <location filename="../Filter/frestauranttotal.cpp" line="294"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="620"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="724"/>
         <source>Dish</source>
         <translation>Ապրանք</translation>
     </message>
@@ -4152,8 +4923,8 @@ ledger</source>
     </message>
     <message>
         <location filename="../Filter/frestauranttotal.ui" line="750"/>
-        <location filename="../Filter/frestauranttotal.cpp" line="194"/>
-        <location filename="../Filter/frestauranttotal.cpp" line="292"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="618"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="722"/>
         <source>Dish type</source>
         <translation>Ապրանքի տեսակը</translation>
     </message>
@@ -4170,263 +4941,269 @@ ledger</source>
         <translation>Ոչ</translation>
     </message>
     <message>
-        <location filename="../Filter/frestauranttotal.cpp" line="31"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="318"/>
         <source>Remove</source>
         <translation>Հեռացնել</translation>
     </message>
     <message>
-        <location filename="../Filter/frestauranttotal.cpp" line="176"/>
-        <location filename="../Filter/frestauranttotal.cpp" line="273"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="600"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="703"/>
         <source>State code</source>
         <translation>Վիճակի կոդ</translation>
     </message>
     <message>
-        <location filename="../Filter/frestauranttotal.cpp" line="177"/>
-        <location filename="../Filter/frestauranttotal.cpp" line="274"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="601"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="704"/>
         <source>State</source>
         <translation>Վիճակ</translation>
     </message>
     <message>
-        <location filename="../Filter/frestauranttotal.cpp" line="178"/>
-        <location filename="../Filter/frestauranttotal.cpp" line="275"/>
-        <location filename="../Filter/frestauranttotal.cpp" line="728"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="602"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="705"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="1166"/>
         <source>Date</source>
         <translation>Ամսաթիվ</translation>
     </message>
     <message>
-        <location filename="../Filter/frestauranttotal.cpp" line="179"/>
-        <location filename="../Filter/frestauranttotal.cpp" line="276"/>
-        <location filename="../Filter/frestauranttotal.cpp" line="741"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="603"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="706"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="1179"/>
         <source>Opened</source>
         <translation>Բացված</translation>
     </message>
     <message>
-        <location filename="../Filter/frestauranttotal.cpp" line="180"/>
-        <location filename="../Filter/frestauranttotal.cpp" line="277"/>
-        <location filename="../Filter/frestauranttotal.cpp" line="745"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="604"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="707"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="1183"/>
         <source>Closed</source>
         <translation>Փակված</translation>
     </message>
     <message>
-        <location filename="../Filter/frestauranttotal.cpp" line="181"/>
-        <location filename="../Filter/frestauranttotal.cpp" line="278"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="605"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="708"/>
         <source>Hall code</source>
         <translation>Սրահի կոդ</translation>
     </message>
     <message>
-        <location filename="../Filter/frestauranttotal.cpp" line="183"/>
-        <location filename="../Filter/frestauranttotal.cpp" line="281"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="607"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="711"/>
         <source>Table code</source>
         <translation>Սեղանի կոդ</translation>
     </message>
     <message>
-        <location filename="../Filter/frestauranttotal.cpp" line="185"/>
-        <location filename="../Filter/frestauranttotal.cpp" line="283"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="609"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="713"/>
         <source>Staff code</source>
         <translation>Սպասարկողի  կոդ</translation>
     </message>
     <message>
-        <location filename="../Filter/frestauranttotal.cpp" line="187"/>
-        <location filename="../Filter/frestauranttotal.cpp" line="285"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="611"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="715"/>
         <source>City ledger code</source>
         <translation>Պարտքատերի կոդ</translation>
     </message>
     <message>
-        <location filename="../Filter/frestauranttotal.cpp" line="188"/>
-        <location filename="../Filter/frestauranttotal.cpp" line="286"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="612"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="716"/>
         <source>City ledger</source>
         <translation>Պարքատեր</translation>
     </message>
     <message>
-        <location filename="../Filter/frestauranttotal.cpp" line="189"/>
-        <location filename="../Filter/frestauranttotal.cpp" line="287"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="613"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="717"/>
         <source>Store code</source>
         <translation>Պահեստի կոդ</translation>
     </message>
     <message>
-        <location filename="../Filter/frestauranttotal.cpp" line="191"/>
-        <location filename="../Filter/frestauranttotal.cpp" line="289"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="615"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="719"/>
         <source>Dish state code</source>
         <translation>Ապրանքի վիճակի կոդ</translation>
     </message>
     <message>
-        <location filename="../Filter/frestauranttotal.cpp" line="193"/>
-        <location filename="../Filter/frestauranttotal.cpp" line="291"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="617"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="721"/>
         <source>Dish type code</source>
         <translation>Ապրանքի տեսակի կոդ</translation>
     </message>
     <message>
-        <location filename="../Filter/frestauranttotal.cpp" line="195"/>
-        <location filename="../Filter/frestauranttotal.cpp" line="293"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="619"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="723"/>
         <source>Dish code</source>
         <translation>Ապրանքի կոդ</translation>
     </message>
     <message>
-        <location filename="../Filter/frestauranttotal.cpp" line="200"/>
-        <location filename="../Filter/frestauranttotal.cpp" line="298"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="624"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="728"/>
         <source>Payment mode code</source>
         <translation>Վճարման տեսակի կոդ</translation>
     </message>
     <message>
-        <location filename="../Filter/frestauranttotal.cpp" line="201"/>
-        <location filename="../Filter/frestauranttotal.cpp" line="299"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="625"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="729"/>
         <source>P/M</source>
         <translation>Վճարման տեսակ</translation>
     </message>
     <message>
-        <location filename="../Filter/frestauranttotal.cpp" line="206"/>
-        <location filename="../Filter/frestauranttotal.cpp" line="304"/>
-        <location filename="../Filter/frestauranttotal.cpp" line="306"/>
-        <location filename="../Filter/frestauranttotal.cpp" line="511"/>
-        <location filename="../Filter/frestauranttotal.cpp" line="515"/>
-        <location filename="../Filter/frestauranttotal.cpp" line="753"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="631"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="735"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="737"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="950"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="954"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="1191"/>
         <source>Qty</source>
         <translation>Քնկ</translation>
     </message>
     <message>
-        <location filename="../Filter/frestauranttotal.cpp" line="207"/>
-        <location filename="../Filter/frestauranttotal.cpp" line="305"/>
-        <location filename="../Filter/frestauranttotal.cpp" line="307"/>
-        <location filename="../Filter/frestauranttotal.cpp" line="512"/>
-        <location filename="../Filter/frestauranttotal.cpp" line="516"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="632"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="736"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="738"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="951"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="955"/>
         <source>Total</source>
         <translation>Ընդամենը</translation>
     </message>
     <message>
-        <location filename="../Filter/frestauranttotal.cpp" line="633"/>
-        <location filename="../Filter/frestauranttotal.cpp" line="870"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="1071"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="1308"/>
         <source>Printed</source>
         <translation>Տպված</translation>
     </message>
     <message>
-        <location filename="../Filter/frestauranttotal.cpp" line="638"/>
-        <location filename="../Filter/frestauranttotal.cpp" line="875"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="1076"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="1313"/>
         <source>Page</source>
         <translation>Էջ</translation>
     </message>
     <message>
-        <location filename="../Filter/frestauranttotal.cpp" line="722"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="1160"/>
         <source>Receipt S/N</source>
         <translation>Պատվերի համար</translation>
     </message>
     <message>
-        <location filename="../Filter/frestauranttotal.cpp" line="733"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="1171"/>
         <source>Time</source>
         <translation>Ժամ</translation>
     </message>
     <message>
-        <location filename="../Filter/frestauranttotal.cpp" line="737"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="1175"/>
         <source>Waiter</source>
         <translation>Սպասարկող</translation>
     </message>
     <message>
-        <location filename="../Filter/frestauranttotal.cpp" line="754"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="1192"/>
         <source>Description</source>
         <translation>Նկարագրություն</translation>
     </message>
     <message>
-        <location filename="../Filter/frestauranttotal.cpp" line="755"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="1193"/>
         <source>Amount</source>
         <translation>Գումար</translation>
     </message>
     <message>
-        <location filename="../Filter/frestauranttotal.cpp" line="785"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="1223"/>
         <source>Total, AMD</source>
         <translation>Ընդամենը, դրամ</translation>
     </message>
     <message>
-        <location filename="../Filter/frestauranttotal.cpp" line="788"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="1226"/>
         <source>Total, USD</source>
         <translation>Ընդամենը, դոլլար</translation>
     </message>
     <message>
-        <location filename="../Filter/frestauranttotal.cpp" line="801"/>
-        <location filename="../Filter/frestauranttotal.cpp" line="850"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="1239"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="1288"/>
         <source>Signature</source>
         <translation>Ստորագրություն</translation>
     </message>
     <message>
-        <location filename="../Filter/frestauranttotal.cpp" line="809"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="1247"/>
         <source>COMPLIMENTARY</source>
         <translation>Հյուրասիրություն</translation>
     </message>
     <message>
-        <location filename="../Filter/frestauranttotal.cpp" line="811"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="1249"/>
         <source>SALES</source>
         <translation>Վacharq</translation>
     </message>
     <message>
-        <location filename="../Filter/frestauranttotal.cpp" line="816"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="1254"/>
         <source>Mode Of Payment</source>
         <translation>Վճարման տեսակ</translation>
     </message>
     <message>
-        <location filename="../Filter/frestauranttotal.cpp" line="820"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="1258"/>
         <source>CASH</source>
         <translation>Կanhxik</translation>
     </message>
     <message>
-        <location filename="../Filter/frestauranttotal.cpp" line="825"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="1263"/>
         <source>CARD</source>
         <translation>Քart</translation>
     </message>
     <message>
-        <location filename="../Filter/frestauranttotal.cpp" line="846"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="1284"/>
         <source>Room number:</source>
         <translation>Սենյակի համար</translation>
     </message>
     <message>
-        <location filename="../Filter/frestauranttotal.cpp" line="917"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="1337"/>
+        <source>No orders in the report.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../Filter/frestauranttotal.cpp" line="1370"/>
         <source>Confirm to remove the order</source>
         <translation>Հաստատեք պատվերի հեռացումը</translation>
     </message>
     <message>
-        <location filename="../Filter/frestauranttotal.cpp" line="1355"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="1385"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="1557"/>
         <source>Invalid order id</source>
         <translation>Պատվերի համարը սխալ է</translation>
     </message>
     <message>
-        <location filename="../Filter/frestauranttotal.cpp" line="1372"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="1403"/>
         <source>Order not found</source>
         <translation>Պատվերը չի գտնվել</translation>
     </message>
     <message>
-        <location filename="../Filter/frestauranttotal.cpp" line="1377"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="1408"/>
         <source>Order is already removed</source>
         <translation>Պատվերը արդեն հեռացված է</translation>
     </message>
     <message>
-        <location filename="../Filter/frestauranttotal.cpp" line="1489"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="1529"/>
         <source>Order was not removed</source>
         <translation>Պատվերը չի հեռացվել</translation>
     </message>
     <message>
-        <location filename="../Filter/frestauranttotal.cpp" line="988"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="1550"/>
         <source>&lt;h1&gt;&lt;b&gt;Confirm to remove the order&lt;br&gt;PERMANENTLY&lt;/b&gt;&lt;/h1&gt;</source>
         <translation>Հաստատեք պատվերի ջնջելը տվյալների պահոցում</translation>
     </message>
     <message>
-        <location filename="../Filter/frestauranttotal.cpp" line="662"/>
-        <location filename="../Filter/frestauranttotal.cpp" line="884"/>
-        <location filename="../Filter/frestauranttotal.cpp" line="906"/>
-        <location filename="../Filter/frestauranttotal.cpp" line="977"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="1100"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="1322"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="1359"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="1539"/>
         <source>Order id must be included in the query</source>
         <translation>Պատվերի համարը պետքէ ընդգրկված լինի հաշվետվության մեչ</translation>
     </message>
     <message>
-        <location filename="../Filter/frestauranttotal.cpp" line="669"/>
-        <location filename="../Filter/frestauranttotal.cpp" line="913"/>
-        <location filename="../Filter/frestauranttotal.cpp" line="984"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="1107"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="1366"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="1546"/>
         <source>Nothing was selected</source>
         <translation>Ոչինչ նշված չէ</translation>
     </message>
     <message>
-        <location filename="../Filter/frestauranttotal.cpp" line="1028"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="1624"/>
         <source>Order number checkbox must be checked</source>
         <translation>Պատվերի համարը պետքէ ընդգրկված լինի հաշվետվության մեչ</translation>
     </message>
     <message>
-        <location filename="../Filter/frestauranttotal.cpp" line="1033"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="1629"/>
         <source>Nothing is selected</source>
         <translation>Ոչինչ նշված չէ</translation>
     </message>
@@ -4437,35 +5214,35 @@ ledger</source>
     </message>
     <message>
         <location filename="../Filter/frestauranttotal.ui" line="615"/>
-        <location filename="../Filter/frestauranttotal.cpp" line="204"/>
-        <location filename="../Filter/frestauranttotal.cpp" line="302"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="629"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="733"/>
         <source>Discount card</source>
         <translation>Զեղչի քարտ</translation>
     </message>
     <message>
-        <location filename="../Filter/frestauranttotal.cpp" line="205"/>
-        <location filename="../Filter/frestauranttotal.cpp" line="303"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="630"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="734"/>
         <source>Discount amount</source>
         <translation>Զեղչ․ գումար</translation>
     </message>
     <message>
-        <location filename="../Filter/frestauranttotal.cpp" line="208"/>
-        <location filename="../Filter/frestauranttotal.cpp" line="308"/>
-        <location filename="../Filter/frestauranttotal.cpp" line="517"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="633"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="739"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="956"/>
         <source>Cash</source>
         <translation>Կանխիկ</translation>
     </message>
     <message>
-        <location filename="../Filter/frestauranttotal.cpp" line="209"/>
-        <location filename="../Filter/frestauranttotal.cpp" line="309"/>
-        <location filename="../Filter/frestauranttotal.cpp" line="518"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="634"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="740"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="957"/>
         <source>Card</source>
         <translation>Քարտ</translation>
     </message>
     <message>
-        <location filename="../Filter/frestauranttotal.cpp" line="212"/>
-        <location filename="../Filter/frestauranttotal.cpp" line="313"/>
-        <location filename="../Filter/frestauranttotal.cpp" line="522"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="637"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="744"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="961"/>
         <source>Discount</source>
         <translation>Զեղչ</translation>
     </message>
@@ -4500,8 +5277,8 @@ ledger</source>
         <translation>od.f_price</translation>
     </message>
     <message>
-        <location filename="../Filter/frestauranttotal.cpp" line="197"/>
-        <location filename="../Filter/frestauranttotal.cpp" line="295"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="621"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="725"/>
         <source>Price</source>
         <translation>Գին</translation>
     </message>
@@ -4516,19 +5293,19 @@ ledger</source>
         <translation>Միանյ 0 արժեքով</translation>
     </message>
     <message>
-        <location filename="../Filter/frestauranttotal.cpp" line="581"/>
-        <location filename="../Filter/frestauranttotal.cpp" line="589"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="1020"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="1028"/>
         <source>Earnings</source>
         <translation>Հասույթ</translation>
     </message>
     <message>
-        <location filename="../Filter/frestauranttotal.cpp" line="36"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="323"/>
         <source>Recalculate store</source>
         <translation>Վերահաշվարկել
 պահեստի ելքը</translation>
     </message>
     <message>
-        <location filename="../Filter/frestauranttotal.cpp" line="888"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="1326"/>
         <source>Confirm to recalculate store outputs</source>
         <translation>Հաստատեք պահեստի վերահաշվարքը</translation>
     </message>
@@ -4558,8 +5335,8 @@ ledger</source>
         <translation>oc.f_govnumber</translation>
     </message>
     <message>
-        <location filename="../Filter/frestauranttotal.cpp" line="198"/>
-        <location filename="../Filter/frestauranttotal.cpp" line="301"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="622"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="732"/>
         <source>Lisence plate</source>
         <translation>Պետհամարանիշ</translation>
     </message>
@@ -4575,7 +5352,7 @@ ledger</source>
     </message>
     <message>
         <location filename="../Filter/frestauranttotal.ui" line="550"/>
-        <location filename="../Filter/frestauranttotal.cpp" line="280"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="710"/>
         <source>Branch</source>
         <translation>Մասնաճյուղ</translation>
     </message>
@@ -4596,8 +5373,8 @@ ledger</source>
     </message>
     <message>
         <location filename="../Filter/frestauranttotal.ui" line="130"/>
-        <source>oh.f_total;op.f_cash;op.f_card;op.f_discount;op.f_debt;op.f_coupon;op.f_couponbank;op.f_couponservice;</source>
-        <translation>oh.f_total;op.f_cash;op.f_card;op.f_discount;op.f_debt;op.f_coupon;op.f_couponbank;op.f_couponservice;</translation>
+        <source>oh.f_total;op.f_cash;op.f_card;op.f_discount;op.f_bank;op.f_debt;op.f_coupon;op.f_couponservice;</source>
+        <translation>oh.f_total;op.f_cash;op.f_card;op.f_discount;op.f_bank;op.f_debt;op.f_coupon;op.f_couponservice;</translation>
     </message>
     <message>
         <location filename="../Filter/frestauranttotal.ui" line="595"/>
@@ -4610,139 +5387,135 @@ ledger</source>
         <translation>Կտրոնի հաճախորդ</translation>
     </message>
     <message>
-        <location filename="../Filter/frestauranttotal.ui" line="927"/>
+        <location filename="../Filter/frestauranttotal.ui" line="915"/>
+        <source>tl.f_partner;tp.f_name</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../Filter/frestauranttotal.ui" line="925"/>
         <location filename="../Filter/frestauranttotal.cpp" line="627"/>
         <location filename="../Filter/frestauranttotal.cpp" line="731"/>
         <source>Transfer customer</source>
         <translation>Փոխանցման հաճախորդ</translation>
     </message>
     <message>
-        <location filename="../Filter/frestauranttotal.cpp" line="218"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="642"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="749"/>
         <source>Talon partner code</source>
         <translation>Կտրոնի գնորդի կոդ</translation>
     </message>
     <message>
-        <location filename="../Filter/frestauranttotal.cpp" line="219"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="643"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="750"/>
         <source>Talon partner</source>
         <translation>Կտրոնի գնորդ</translation>
     </message>
     <message>
-        <location filename="../Filter/frestauranttotal.cpp" line="40"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="328"/>
         <source>Compare fiscal info</source>
         <translation>Համեմատել ՀԴՄ տվյալները</translation>
     </message>
     <message>
-        <location filename="../Filter/frestauranttotal.cpp" line="57"/>
-        <source>Cannot open Excel file</source>
-        <translation>Չի հաջողվել բացել Excel ֆայլը</translation>
-    </message>
-    <message>
-        <location filename="../Filter/frestauranttotal.cpp" line="108"/>
-        <source>No fiscal numbers found in Excel file</source>
-        <translation>Excel ֆայլում ֆիսկալ համարներ չեն գտնվել</translation>
-    </message>
-    <message>
-        <location filename="../Filter/frestauranttotal.cpp" line="136"/>
-        <source>Excel file has no header row</source>
-        <translation>Excel ֆայլում վերնագրերի տող չկա</translation>
-    </message>
-    <message>
-        <location filename="../Filter/frestauranttotal.cpp" line="141"/>
-        <source>Required column "%1" not found in Excel file</source>
-        <translation>Excel ֆայլում "%1" սյունակը չի գտնվել</translation>
-    </message>
-    <message>
-        <location filename="../Filter/frestauranttotal.cpp" line="1185"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="1656"/>
         <source>Open portal fiscal file</source>
         <translation>Բացել պորտալի ֆիսկալ ֆայլը</translation>
     </message>
     <message>
-        <location filename="../Filter/frestauranttotal.cpp" line="1250"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="1658"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="1716"/>
+        <source>Excel files (*.xlsx)</source>
+        <translation type="unfinished">Excel ֆայլեր (*.xlsx)</translation>
+    </message>
+    <message>
+        <location filename="../Filter/frestauranttotal.cpp" line="1714"/>
         <source>Save fiscal comparison</source>
         <translation>Պահպանել ՀԴՄ համեմատությունը</translation>
     </message>
     <message>
-        <location filename="../Filter/frestauranttotal.cpp" line="1305"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="1770"/>
         <source>Period</source>
         <translation>ժամանակահատված</translation>
     </message>
     <message>
-        <location filename="../Filter/frestauranttotal.cpp" line="1307"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="1772"/>
         <source>Portal file</source>
         <translation>Պորտալի ֆայլ</translation>
     </message>
     <message>
-        <location filename="../Filter/frestauranttotal.cpp" line="1309"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="1774"/>
         <source>Portal fiscal count</source>
         <translation>Պորտալի ֆիսկալ քանակ</translation>
     </message>
     <message>
-        <location filename="../Filter/frestauranttotal.cpp" line="1311"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="1776"/>
         <source>DB fiscal count</source>
         <translation>ՏՀ-ի ֆիսկալ քանակ</translation>
     </message>
     <message>
-        <location filename="../Filter/frestauranttotal.cpp" line="1313"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="1778"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="1832"/>
         <source>Matched</source>
         <translation>Համընկնում</translation>
     </message>
     <message>
-        <location filename="../Filter/frestauranttotal.cpp" line="1315"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="1780"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="1838"/>
         <source>Only in portal</source>
         <translation>Միայն պորտալում</translation>
     </message>
     <message>
-        <location filename="../Filter/frestauranttotal.cpp" line="1317"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="1782"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="1864"/>
         <source>Only in DB</source>
         <translation>Միայն ՏՀ-ում</translation>
     </message>
     <message>
-        <location filename="../Filter/frestauranttotal.cpp" line="1321"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="1787"/>
         <source>Status</source>
         <translation>Կարգավիճակ</translation>
     </message>
     <message>
-        <location filename="../Filter/frestauranttotal.cpp" line="1322"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="1788"/>
         <source>Fiscal</source>
         <translation>ՀԴՄ</translation>
     </message>
     <message>
-        <location filename="../Filter/frestauranttotal.cpp" line="1324"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="1790"/>
         <source>Portal receipt</source>
         <translation>Պորտալի կտրոն</translation>
     </message>
     <message>
-        <location filename="../Filter/frestauranttotal.cpp" line="1325"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="1791"/>
         <source>Portal datetime</source>
         <translation>Պորտալի ամսաթիվ/ժամ</translation>
     </message>
     <message>
-        <location filename="../Filter/frestauranttotal.cpp" line="1427"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="1792"/>
         <source>Portal service</source>
         <translation>Պորտալի ծառայություն</translation>
     </message>
     <message>
-        <location filename="../Filter/frestauranttotal.cpp" line="1428"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="1793"/>
         <source>Portal amount</source>
         <translation>Պորտալի գումար</translation>
     </message>
     <message>
-        <location filename="../Filter/frestauranttotal.cpp" line="1323"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="1789"/>
         <source>Order</source>
         <translation>Պատվեր</translation>
     </message>
     <message>
-        <location filename="../Filter/frestauranttotal.cpp" line="1268"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="1732"/>
         <source>Cannot create excel sheet</source>
         <translation>Չի հաջողվել ստեղծել Excel թերթ</translation>
     </message>
     <message>
-        <location filename="../Filter/frestauranttotal.cpp" line="1414"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="1880"/>
         <source>Failed to save Excel file</source>
         <translation>Excel ֆայլը պահպանել չի հաջողվել</translation>
     </message>
     <message>
-        <location filename="../Filter/frestauranttotal.cpp" line="1418"/>
+        <location filename="../Filter/frestauranttotal.cpp" line="1884"/>
         <source>Fiscal comparison saved to %1</source>
         <translation>ՀԴՄ համեմատությունը պահպանվել է %1</translation>
     </message>
@@ -4918,13 +5691,13 @@ ledger</source>
     </message>
     <message>
         <location filename="../Filter/fstoredocs.ui" line="111"/>
-        <location filename="../Filter/fstoredocs.cpp" line="75"/>
+        <location filename="../Filter/fstoredocs.cpp" line="77"/>
         <source>Partner</source>
         <translation>Գործընկեր</translation>
     </message>
     <message>
         <location filename="../Filter/fstoredocs.ui" line="131"/>
-        <location filename="../Filter/fstoredocs.cpp" line="72"/>
+        <location filename="../Filter/fstoredocs.cpp" line="73"/>
         <source>State</source>
         <translation>Վիճակ</translation>
     </message>
@@ -4934,80 +5707,95 @@ ledger</source>
         <translation>ArmSoft</translation>
     </message>
     <message>
-        <location filename="../Filter/fstoredocs.cpp" line="21"/>
-        <location filename="../Filter/fstoredocs.cpp" line="61"/>
+        <location filename="../Filter/fstoredocs.cpp" line="22"/>
+        <location filename="../Filter/fstoredocs.cpp" line="62"/>
         <source>Documents in store</source>
         <translation>Փասթաթղթեր պահեստում</translation>
     </message>
     <message>
-        <location filename="../Filter/fstoredocs.cpp" line="25"/>
+        <location filename="../Filter/fstoredocs.cpp" line="26"/>
         <source>Import</source>
         <translation>Ներմուծել</translation>
     </message>
     <message>
-        <location filename="../Filter/fstoredocs.cpp" line="69"/>
+        <location filename="../Filter/fstoredocs.cpp" line="70"/>
         <source>Document number</source>
         <translation>Փասթաթղթի համար</translation>
     </message>
     <message>
-        <location filename="../Filter/fstoredocs.cpp" line="70"/>
+        <location filename="../Filter/fstoredocs.cpp" line="71"/>
         <source>Date</source>
         <translation>Ամսաթիվ</translation>
     </message>
     <message>
-        <location filename="../Filter/fstoredocs.cpp" line="71"/>
+        <location filename="../Filter/fstoredocs.cpp" line="72"/>
         <source>Type</source>
         <translation>Տեսակ</translation>
     </message>
     <message>
         <location filename="../Filter/fstoredocs.cpp" line="74"/>
+        <source>Viewed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../Filter/fstoredocs.cpp" line="76"/>
         <source>Amount</source>
         <translation>Գումար</translation>
     </message>
     <message>
-        <location filename="../Filter/fstoredocs.cpp" line="76"/>
+        <location filename="../Filter/fstoredocs.cpp" line="78"/>
         <source>Operator</source>
         <translation>Օպերատոր</translation>
     </message>
     <message>
-        <location filename="../Filter/fstoredocs.cpp" line="77"/>
+        <location filename="../Filter/fstoredocs.cpp" line="79"/>
         <source>Registered</source>
         <translation>Գրանցված է</translation>
     </message>
     <message>
-        <location filename="../Filter/fstoredocs.cpp" line="193"/>
-        <location filename="../Filter/fstoredocs.cpp" line="420"/>
+        <location filename="../Filter/fstoredocs.cpp" line="92"/>
+        <source>Yes</source>
+        <translation type="unfinished">Այո</translation>
+    </message>
+    <message>
+        <location filename="../Filter/fstoredocs.cpp" line="93"/>
+        <source>No</source>
+        <translation type="unfinished">Ոչ</translation>
+    </message>
+    <message>
+        <location filename="../Filter/fstoredocs.cpp" line="199"/>
+        <location filename="../Filter/fstoredocs.cpp" line="426"/>
         <source>Nothing is seleted.</source>
         <translation>Ոչինչ նշված չէ</translation>
     </message>
     <message>
-        <location filename="../Filter/fstoredocs.cpp" line="394"/>
+        <location filename="../Filter/fstoredocs.cpp" line="400"/>
         <source>Cannot open temp file</source>
         <translation>Չի հաջոխվում բացել ժամանակավոր ֆայլ</translation>
     </message>
     <message>
-        <location filename="../Filter/fstoredocs.cpp" line="78"/>
+        <location filename="../Filter/fstoredocs.cpp" line="80"/>
         <source>Comment</source>
         <translation>Լրացուցիչ</translation>
     </message>
     <message>
-        <location filename="../Filter/fstoredocs.cpp" line="24"/>
+        <location filename="../Filter/fstoredocs.cpp" line="25"/>
         <source>Copy</source>
         <translation>Պատճե</translation>
     </message>
     <message>
-        <location filename="../Filter/fstoredocs.cpp" line="73"/>
+        <location filename="../Filter/fstoredocs.cpp" line="75"/>
         <source>Store</source>
         <translation>Պահեստ</translation>
     </message>
     <message>
-        <location filename="../Filter/fstoredocs.cpp" line="45"/>
+        <location filename="../Filter/fstoredocs.cpp" line="46"/>
         <source>Remove selected</source>
         <translation>Հեռացնել նշված փասթաթղթերը</translation>
     </message>
     <message>
-        <location filename="../Filter/fstoredocs.cpp" line="184"/>
-        <location filename="../Filter/fstoredocs.cpp" line="414"/>
+        <location filename="../Filter/fstoredocs.cpp" line="190"/>
+        <location filename="../Filter/fstoredocs.cpp" line="420"/>
         <source>Done</source>
         <translation>Կատարված է</translation>
     </message>
@@ -5251,6 +6039,161 @@ ledger</source>
         <location filename="ftstorereport.cpp" line="86"/>
         <source>Check inv</source>
         <translation>Փասթ․</translation>
+    </message>
+</context>
+<context>
+    <name>FTaxLog</name>
+    <message>
+        <location filename="../Filter/ftaxlog.ui" line="14"/>
+        <source>Form</source>
+        <translation type="unfinished">Ձև</translation>
+    </message>
+    <message>
+        <location filename="../Filter/ftaxlog.ui" line="35"/>
+        <source>From</source>
+        <translation type="unfinished">Սկիզբ</translation>
+    </message>
+    <message>
+        <location filename="../Filter/ftaxlog.ui" line="45"/>
+        <location filename="../Filter/ftaxlog.ui" line="69"/>
+        <source>HH:mm</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../Filter/ftaxlog.ui" line="59"/>
+        <source>To</source>
+        <translation type="unfinished">Ավարտ</translation>
+    </message>
+    <message>
+        <location filename="../Filter/ftaxlog.ui" line="83"/>
+        <location filename="../Filter/ftaxlog.cpp" line="49"/>
+        <location filename="../Filter/ftaxlog.cpp" line="117"/>
+        <source>Branch</source>
+        <translation type="unfinished">Մասնաճյուղ</translation>
+    </message>
+    <message>
+        <location filename="../Filter/ftaxlog.ui" line="102"/>
+        <source>[0-9,]*</source>
+        <translation type="unfinished">[0-9,]*</translation>
+    </message>
+    <message>
+        <location filename="../Filter/ftaxlog.cpp" line="17"/>
+        <source>HDM log</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../Filter/ftaxlog.cpp" line="33"/>
+        <source>HDM log %1 %2 - %3 %4</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../Filter/ftaxlog.cpp" line="48"/>
+        <location filename="../Filter/ftaxlog.cpp" line="116"/>
+        <source>Date/time</source>
+        <translation type="unfinished">Ամսաթիվ/ժամ</translation>
+    </message>
+    <message>
+        <location filename="../Filter/ftaxlog.cpp" line="50"/>
+        <location filename="../Filter/ftaxlog.cpp" line="118"/>
+        <source>Order</source>
+        <translation type="unfinished">Պատվեր</translation>
+    </message>
+    <message>
+        <location filename="../Filter/ftaxlog.cpp" line="51"/>
+        <location filename="../Filter/ftaxlog.cpp" line="119"/>
+        <source>Fiscal</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../Filter/ftaxlog.cpp" line="52"/>
+        <location filename="../Filter/ftaxlog.cpp" line="125"/>
+        <source>Request</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../Filter/ftaxlog.cpp" line="53"/>
+        <location filename="../Filter/ftaxlog.cpp" line="126"/>
+        <source>Response</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../Filter/ftaxlog.cpp" line="54"/>
+        <location filename="../Filter/ftaxlog.cpp" line="129"/>
+        <source>Error</source>
+        <translation type="unfinished">Սխալ</translation>
+    </message>
+    <message>
+        <location filename="../Filter/ftaxlog.cpp" line="133"/>
+        <source>HDM log entry</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>FTaxReturn</name>
+    <message>
+        <location filename="../Filter/ftaxreturn.ui" line="14"/>
+        <source>Form</source>
+        <translation>Ձև</translation>
+    </message>
+    <message>
+        <location filename="../Filter/ftaxreturn.cpp" line="11"/>
+        <source>HDM return</source>
+        <translation>ՀԴՄ վերադարձ</translation>
+    </message>
+    <message>
+        <location filename="../Filter/ftaxreturn.cpp" line="25"/>
+        <source>HDM return %1 - %2</source>
+        <translation>ՀԴՄ վերադարձ %1 - %2</translation>
+    </message>
+    <message>
+        <location filename="../Filter/ftaxreturn.cpp" line="36"/>
+        <source>Date/time</source>
+        <translation>Ամսաթիվ/ժամ</translation>
+    </message>
+    <message>
+        <location filename="../Filter/ftaxreturn.cpp" line="37"/>
+        <source>Order</source>
+        <translation>Պատվեր</translation>
+    </message>
+    <message>
+        <location filename="../Filter/ftaxreturn.cpp" line="38"/>
+        <source>Returned receipt</source>
+        <translation>Վերադարձվող կտրոն</translation>
+    </message>
+    <message>
+        <location filename="../Filter/ftaxreturn.cpp" line="39"/>
+        <source>CRN</source>
+        <translation>CRN</translation>
+    </message>
+    <message>
+        <location filename="../Filter/ftaxreturn.cpp" line="40"/>
+        <source>Return fiscal</source>
+        <translation>Վերադարձի ՀԴՄ</translation>
+    </message>
+    <message>
+        <location filename="../Filter/ftaxreturn.cpp" line="41"/>
+        <source>Amount</source>
+        <translation>Գումար</translation>
+    </message>
+    <message>
+        <location filename="../Filter/ftaxreturn.cpp" line="42"/>
+        <source>Order date</source>
+        <translation>Ամսաթիվ (պատվեր)</translation>
+    </message>
+    <message>
+        <location filename="../Filter/ftaxreturn.cpp" line="43"/>
+        <source>Gov number</source>
+        <translation>Պետհարանիշ</translation>
+    </message>
+    <message>
+        <location filename="../Filter/ftaxreturn.cpp" line="44"/>
+        <source>Table</source>
+        <translation>Սեղան</translation>
+    </message>
+    <message>
+        <location filename="../Filter/ftaxreturn.cpp" line="45"/>
+        <source>Error</source>
+        <translation>Սխալ</translation>
     </message>
 </context>
 <context>
@@ -5508,7 +6451,7 @@ ledger</source>
 <context>
     <name>MainWindow</name>
     <message>
-        <location filename="mainwindow.ui" line="673"/>
+        <location filename="mainwindow.ui" line="704"/>
         <source>Storehouse</source>
         <translation>Պահեստ</translation>
     </message>
@@ -5561,537 +6504,570 @@ ledger</source>
     </message>
     <message>
         <location filename="mainwindow.ui" line="501"/>
-        <location filename="mainwindow.ui" line="699"/>
+        <location filename="mainwindow.ui" line="730"/>
         <source>Partners</source>
         <translation>Գործընկերներ</translation>
     </message>
     <message>
         <location filename="mainwindow.ui" line="510"/>
-        <location filename="mainwindow.cpp" line="585"/>
-        <location filename="mainwindow.cpp" line="589"/>
-        <location filename="mainwindow.cpp" line="618"/>
+        <location filename="mainwindow.cpp" line="623"/>
+        <location filename="mainwindow.cpp" line="628"/>
+        <location filename="mainwindow.cpp" line="657"/>
         <source>Hall</source>
         <translation>Սրահ</translation>
     </message>
     <message>
         <location filename="mainwindow.ui" line="519"/>
-        <location filename="mainwindow.cpp" line="620"/>
+        <location filename="mainwindow.cpp" line="659"/>
         <source>Tables</source>
         <translation>Սեղաններ</translation>
     </message>
-        <message>
+    <message>
         <location filename="mainwindow.ui" line="528"/>
-        <location filename="mainwindow.cpp" line="679"/>
+        <location filename="mainwindow.cpp" line="695"/>
         <source>Menu names list</source>
         <translation>Ճաշացանկերի ցանկ</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="681"/>
+        <location filename="mainwindow.cpp" line="693"/>
         <source>No service charge</source>
         <translation>Արանց սպասարկման</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="682"/>
+        <location filename="mainwindow.cpp" line="694"/>
         <source>Need car number</source>
         <translation>Մեքենայի համար</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="529"/>
-        <location filename="mainwindow.cpp" line="671"/>
+        <location filename="mainwindow.ui" line="533"/>
+        <location filename="mainwindow.cpp" line="720"/>
         <source>Main partitions of menu</source>
-<source>Main partitions of menu</source>
         <translation>Ճաշացանկի բաժիններ</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="547"/>
-        <location filename="mainwindow.cpp" line="503"/>
+        <location filename="mainwindow.ui" line="551"/>
+        <location filename="mainwindow.cpp" line="524"/>
         <source>Dishes</source>
         <translation>Ապրանքների ցանկ</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="552"/>
+        <location filename="mainwindow.ui" line="556"/>
         <source>Modifiers</source>
         <translation>Մոդիֆիկատորներ</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="561"/>
-        <location filename="mainwindow.cpp" line="764"/>
+        <location filename="mainwindow.ui" line="565"/>
+        <location filename="mainwindow.cpp" line="795"/>
+        <source>Dish comments</source>
+        <translation>Մեկնաբանություններ</translation>
+    </message>
+    <message>
+        <location filename="mainwindow.ui" line="574"/>
+        <location filename="mainwindow.cpp" line="837"/>
         <source>Storages</source>
         <translation>Պահեստներ</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="566"/>
-        <location filename="mainwindow.ui" line="1131"/>
+        <location filename="mainwindow.ui" line="579"/>
+        <location filename="mainwindow.ui" line="1189"/>
         <source>Menu review</source>
         <translation>Ճաշացանկ</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="571"/>
-        <location filename="mainwindow.cpp" line="851"/>
+        <location filename="mainwindow.ui" line="584"/>
+        <location filename="mainwindow.cpp" line="936"/>
         <source>Printers</source>
         <translation>Տպիչներ</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="580"/>
+        <location filename="mainwindow.ui" line="593"/>
         <source>Track changes</source>
         <translation>Հետեվել փոպոխություններին</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="589"/>
-        <location filename="mainwindow.cpp" line="869"/>
+        <location filename="mainwindow.ui" line="602"/>
+        <location filename="mainwindow.cpp" line="954"/>
         <source>Credit cards</source>
         <translation>Բանկային քարտեր</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="594"/>
+        <location filename="mainwindow.ui" line="607"/>
         <source>Total balance</source>
         <translation>Բալանս</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="599"/>
+        <location filename="mainwindow.ui" line="612"/>
         <source>Change password</source>
         <translation>Փոխել գախտնաբառը</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="608"/>
+        <location filename="mainwindow.ui" line="621"/>
+        <location filename="mainwindow.cpp" line="571"/>
         <source>Branches</source>
         <translation>Մասնաճյուղեր</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="547"/>
-        <source>Branches</source>
-        <translation>Մասնաճյուղեր</translation>
-    </message>
-    <message>
-        <location filename="mainwindow.ui" line="617"/>
+        <location filename="mainwindow.ui" line="630"/>
         <source>Global config</source>
         <translation>Կարգավորումներ</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="617"/>
+        <location filename="mainwindow.ui" line="639"/>
+        <source>Resort audit log</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="mainwindow.ui" line="648"/>
         <source>Complex dish</source>
         <translation>Փաթեթներ</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="631"/>
+        <location filename="mainwindow.ui" line="662"/>
         <source>Discount</source>
         <translation>Զեղչ</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="636"/>
+        <location filename="mainwindow.ui" line="667"/>
         <source>Cash report / summary</source>
         <translation>Դրամարկղի ընդհաուր</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="645"/>
+        <location filename="mainwindow.ui" line="676"/>
         <source>Utils</source>
         <translation>Գորտիքներ</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="654"/>
+        <location filename="mainwindow.ui" line="685"/>
         <source>Restaurant online</source>
         <translation>Ընդացիկ պատվերներ</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="659"/>
+        <location filename="mainwindow.ui" line="690"/>
         <source>Configure Welcome Page</source>
         <translation>Կարգավորել Welcome Page-ը</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="668"/>
+        <location filename="mainwindow.ui" line="699"/>
         <source>Partners group</source>
         <translation>Գորտընկերների խմբ</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="685"/>
+        <location filename="mainwindow.ui" line="716"/>
         <source>New store document</source>
         <translation>Նոր պահեստի փասթաթուղթ</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="690"/>
+        <location filename="mainwindow.ui" line="721"/>
         <source>Materials list</source>
         <translation>Ապրանքների ցանկ</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="708"/>
+        <location filename="mainwindow.ui" line="739"/>
         <source>Documents list</source>
         <translation>Փասթաթղթեր</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="717"/>
+        <location filename="mainwindow.ui" line="748"/>
         <source>Materials in the store</source>
         <translation>Ապրանքներ պահեստում</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="726"/>
+        <location filename="mainwindow.ui" line="757"/>
         <source>Store movement</source>
         <translation>Պահեստի տեղաշարժ</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="735"/>
+        <location filename="mainwindow.ui" line="766"/>
         <source>Coupons</source>
         <translation>Կտրոններ</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="1074"/>
+        <location filename="mainwindow.ui" line="1015"/>
+        <source>Նվեր քարտի ֆիսկալ</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="mainwindow.ui" line="1114"/>
         <source>Order debts</source>
         <translation>Ավտոմատ պատքեր</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="1083"/>
+        <location filename="mainwindow.ui" line="1123"/>
         <source>HDM return</source>
         <translation>ՀԴՄ վերադարձ</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="1119"/>
+        <location filename="mainwindow.ui" line="1132"/>
+        <source>HDM log</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="mainwindow.ui" line="1177"/>
         <source>Stock Reminder</source>
         <translation>Քանակի հիշացում</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="266"/>
+        <location filename="mainwindow.cpp" line="272"/>
         <source>Lost connection to broadcast server, force logout</source>
         <translation>Կապը broadcast server-ի հետ կորավ, պակային ելք</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="499"/>
-        <location filename="mainwindow.cpp" line="575"/>
-        <location filename="mainwindow.cpp" line="615"/>
-        <location filename="mainwindow.cpp" line="643"/>
-        <location filename="mainwindow.cpp" line="667"/>
-        <location filename="mainwindow.cpp" line="703"/>
-        <location filename="mainwindow.cpp" line="742"/>
-        <location filename="mainwindow.cpp" line="762"/>
-        <location filename="mainwindow.cpp" line="808"/>
-        <location filename="mainwindow.cpp" line="849"/>
-        <location filename="mainwindow.cpp" line="867"/>
+        <location filename="mainwindow.cpp" line="520"/>
+        <location filename="mainwindow.cpp" line="570"/>
+        <location filename="mainwindow.cpp" line="613"/>
+        <location filename="mainwindow.cpp" line="654"/>
+        <location filename="mainwindow.cpp" line="688"/>
+        <location filename="mainwindow.cpp" line="716"/>
+        <location filename="mainwindow.cpp" line="752"/>
+        <location filename="mainwindow.cpp" line="791"/>
+        <location filename="mainwindow.cpp" line="815"/>
+        <location filename="mainwindow.cpp" line="835"/>
+        <location filename="mainwindow.cpp" line="881"/>
+        <location filename="mainwindow.cpp" line="934"/>
+        <location filename="mainwindow.cpp" line="952"/>
         <source>Code</source>
         <translation>Կոդ</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="499"/>
-        <location filename="mainwindow.cpp" line="576"/>
-        <location filename="mainwindow.cpp" line="616"/>
-        <location filename="mainwindow.cpp" line="763"/>
-        <location filename="mainwindow.cpp" line="850"/>
-        <location filename="mainwindow.cpp" line="868"/>
+        <location filename="mainwindow.cpp" line="520"/>
+        <location filename="mainwindow.cpp" line="570"/>
+        <location filename="mainwindow.cpp" line="614"/>
+        <location filename="mainwindow.cpp" line="655"/>
+        <location filename="mainwindow.cpp" line="836"/>
+        <location filename="mainwindow.cpp" line="935"/>
+        <location filename="mainwindow.cpp" line="953"/>
         <source>Name</source>
         <translation>Անվանում</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="501"/>
+        <location filename="mainwindow.cpp" line="522"/>
         <source>Barcode</source>
         <translation>Штрих-код</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="502"/>
+        <location filename="mainwindow.cpp" line="523"/>
         <source>Need emarks</source>
         <translation>Պետք է emarks</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="502"/>
+        <location filename="mainwindow.cpp" line="523"/>
+        <location filename="mainwindow.cpp" line="692"/>
         <source>Enabled</source>
         <translation>Ակտիվ է</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="577"/>
-        <location filename="mainwindow.cpp" line="809"/>
+        <location filename="mainwindow.cpp" line="523"/>
+        <source>Հիմնական միջոց</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="mainwindow.cpp" line="615"/>
+        <location filename="mainwindow.cpp" line="882"/>
         <source>Menu code</source>
         <translation>Ճաշացանկի կոդ</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="578"/>
-        <location filename="mainwindow.cpp" line="810"/>
+        <location filename="mainwindow.cpp" line="616"/>
+        <location filename="mainwindow.cpp" line="883"/>
         <source>Menu</source>
         <translation>Ճաշացանկ</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="579"/>
+        <location filename="mainwindow.cpp" line="617"/>
         <source>Service</source>
         <translation>Ծառայություն</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="580"/>
+        <location filename="mainwindow.cpp" line="618"/>
         <source>Invoice id</source>
         <translation>Հաշվի ID</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="581"/>
+        <location filename="mainwindow.cpp" line="619"/>
         <source>Printer</source>
         <translation>Տպիչ</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="582"/>
+        <location filename="mainwindow.cpp" line="620"/>
         <source>VAT dept</source>
         <translation>ԱԱՀ բաժին</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="583"/>
+        <location filename="mainwindow.cpp" line="621"/>
         <source>No VAT dept</source>
         <translation>ԱԱՀ-ից ազատ</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="584"/>
+        <location filename="mainwindow.cpp" line="622"/>
         <source>Banket</source>
         <translation>Բանկետ</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="617"/>
+        <location filename="mainwindow.cpp" line="626"/>
+        <source>Order prefix</source>
+        <translation type="unfinished">՚ատվերի նախագրիք</translation>
+    </message>
+    <message>
+        <location filename="mainwindow.cpp" line="656"/>
         <source>Hall code</source>
         <translation>Սրահի կոդ</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="500"/>
-        <location filename="mainwindow.cpp" line="619"/>
-        <location filename="mainwindow.cpp" line="711"/>
+        <location filename="mainwindow.cpp" line="521"/>
+        <location filename="mainwindow.cpp" line="658"/>
+        <location filename="mainwindow.cpp" line="760"/>
         <source>Queue</source>
         <translation>Հերթ</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="644"/>
-        <location filename="mainwindow.cpp" line="668"/>
-        <location filename="mainwindow.cpp" line="706"/>
-        <location filename="mainwindow.cpp" line="743"/>
+        <location filename="mainwindow.cpp" line="689"/>
+        <location filename="mainwindow.cpp" line="717"/>
+        <location filename="mainwindow.cpp" line="755"/>
+        <location filename="mainwindow.cpp" line="792"/>
+        <location filename="mainwindow.cpp" line="816"/>
         <source>Name, am</source>
         <translation>Անվանում, հայ․</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="645"/>
-        <location filename="mainwindow.cpp" line="669"/>
-        <location filename="mainwindow.cpp" line="707"/>
-        <location filename="mainwindow.cpp" line="744"/>
+        <location filename="mainwindow.cpp" line="690"/>
+        <location filename="mainwindow.cpp" line="718"/>
+        <location filename="mainwindow.cpp" line="756"/>
+        <location filename="mainwindow.cpp" line="793"/>
+        <location filename="mainwindow.cpp" line="817"/>
         <source>Name, en</source>
         <translation>Անվանում, անգ․</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="646"/>
-        <location filename="mainwindow.cpp" line="670"/>
-        <location filename="mainwindow.cpp" line="708"/>
-        <location filename="mainwindow.cpp" line="745"/>
+        <location filename="mainwindow.cpp" line="691"/>
+        <location filename="mainwindow.cpp" line="719"/>
+        <location filename="mainwindow.cpp" line="757"/>
+        <location filename="mainwindow.cpp" line="794"/>
+        <location filename="mainwindow.cpp" line="818"/>
         <source>Name, ru</source>
         <translation>Անվանում, ռուս․</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="704"/>
-        <location filename="mainwindow.cpp" line="811"/>
+        <location filename="mainwindow.cpp" line="753"/>
+        <location filename="mainwindow.cpp" line="884"/>
         <source>Part code</source>
         <translation>Բաժնի կոդ</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="499"/>
-        <location filename="mainwindow.cpp" line="705"/>
-        <location filename="mainwindow.cpp" line="812"/>
+        <location filename="mainwindow.cpp" line="520"/>
+        <location filename="mainwindow.cpp" line="754"/>
+        <location filename="mainwindow.cpp" line="885"/>
         <source>Part</source>
         <translation>Բաժին</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="709"/>
+        <location filename="mainwindow.cpp" line="758"/>
         <source>Backgroun color</source>
         <translation>Գույն</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="500"/>
-        <location filename="mainwindow.cpp" line="710"/>
+        <location filename="mainwindow.cpp" line="521"/>
+        <location filename="mainwindow.cpp" line="759"/>
         <source>Text color</source>
         <translation>Տառերի գույն</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="454"/>
-        <location filename="mainwindow.cpp" line="712"/>
+        <location filename="mainwindow.cpp" line="474"/>
+        <location filename="mainwindow.cpp" line="761"/>
         <source>Active</source>
         <translation>Ակտիվ</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="713"/>
+        <location filename="mainwindow.cpp" line="762"/>
         <source>Type of dish</source>
         <translation>Ապրանքի տեսակ</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="499"/>
-        <location filename="mainwindow.cpp" line="813"/>
+        <location filename="mainwindow.cpp" line="520"/>
+        <location filename="mainwindow.cpp" line="886"/>
         <source>Type code</source>
         <translation>Ապրանքի տեսակի կոդ</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="499"/>
-        <location filename="mainwindow.cpp" line="814"/>
+        <location filename="mainwindow.cpp" line="520"/>
+        <location filename="mainwindow.cpp" line="887"/>
         <source>Type</source>
         <translation>Տեսակ</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="500"/>
+        <location filename="mainwindow.cpp" line="521"/>
         <source>Background color</source>
         <translation>Ֆոնի գույն</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="500"/>
+        <location filename="mainwindow.cpp" line="521"/>
         <source>ADGT</source>
         <translation>ԱԴԳՏ</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="500"/>
-        <location filename="mainwindow.cpp" line="822"/>
+        <location filename="mainwindow.cpp" line="521"/>
+        <location filename="mainwindow.cpp" line="895"/>
         <source>ArmSoft</source>
         <translation>ArmSoft</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="746"/>
+        <location filename="mainwindow.cpp" line="819"/>
         <source>Dish modifiers</source>
         <translation>Մոդիֆիկատորներ</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="815"/>
+        <location filename="mainwindow.cpp" line="888"/>
         <source>Dish</source>
         <translation>Ապրանք</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="817"/>
+        <location filename="mainwindow.cpp" line="890"/>
         <source>Price</source>
         <translation>Գին</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="818"/>
+        <location filename="mainwindow.cpp" line="891"/>
         <source>Store code</source>
         <translation>Պահեստի կոդ</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="499"/>
-        <location filename="mainwindow.cpp" line="819"/>
+        <location filename="mainwindow.cpp" line="520"/>
+        <location filename="mainwindow.cpp" line="892"/>
         <source>Store</source>
         <translation>Պահեստ</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="820"/>
+        <location filename="mainwindow.cpp" line="893"/>
         <source>Printer 1</source>
         <translation>Տպիչ 1</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="821"/>
+        <location filename="mainwindow.cpp" line="894"/>
         <source>Printer 2</source>
         <translation>Տպիչ   2</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="834"/>
+        <location filename="mainwindow.cpp" line="907"/>
         <source>Review of menu</source>
         <translation>Ճաշացանկ</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="501"/>
+        <location filename="mainwindow.cpp" line="522"/>
         <source>Input price</source>
         <translation>Մուտքագրել գին</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="744"/>
+        <location filename="mainwindow.ui" line="775"/>
         <source>Open breakfast</source>
         <translation>Բացել նախաճաշ</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="753"/>
+        <location filename="mainwindow.ui" line="784"/>
         <source>Sales by storages</source>
         <translation>Վաճառք ըստ
 պահեստների</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="762"/>
+        <location filename="mainwindow.ui" line="793"/>
         <source>Models of cars</source>
         <translation>Մեքենաների 
 մատնիշներ</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="771"/>
+        <location filename="mainwindow.ui" line="802"/>
         <source>Costumers (cars)</source>
         <translation>Հաճախորդներ</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="780"/>
+        <location filename="mainwindow.ui" line="811"/>
         <source>Report by payment</source>
         <translation>Հաշվետվություն 
 ըստ վճարումների</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="789"/>
+        <location filename="mainwindow.ui" line="820"/>
         <source>Partners debts</source>
         <translation>Վճարումներ 
 գործընկերներին</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="798"/>
+        <location filename="mainwindow.ui" line="829"/>
         <source>Coupons sales</source>
         <translation>Կտրոնների վաճառք</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="807"/>
+        <location filename="mainwindow.ui" line="838"/>
         <source>Coupons seria</source>
         <translation>Կտրոնների
 սերիա</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="816"/>
-        <location filename="mainwindow.ui" line="825"/>
+        <location filename="mainwindow.ui" line="847"/>
+        <location filename="mainwindow.ui" line="856"/>
         <source>Accounts</source>
         <translation>Դրամարկղ</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="858"/>
+        <location filename="mainwindow.ui" line="889"/>
         <source>Partner payments</source>
         <translation>Վճարումներ
 գործընկերներին</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="867"/>
+        <location filename="mainwindow.ui" line="898"/>
         <source>Coupons statistics</source>
         <translation>Կտրոնների առկայություն</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="923"/>
+        <location filename="mainwindow.cpp" line="1013"/>
         <source>Confirm to close application</source>
         <translation>Հաստատեք ծրագրի փակելը</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="876"/>
+        <location filename="mainwindow.ui" line="907"/>
         <source>Debts</source>
         <translation>Պարտքեր</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="885"/>
+        <location filename="mainwindow.ui" line="916"/>
         <source>Discount report</source>
         <translation>Հաշվետվություն
 ըստ զեղչերի</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="894"/>
+        <location filename="mainwindow.ui" line="925"/>
         <source>Sales report by cars</source>
         <translation>Հասույթ 
 ըստ մեքենաների</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="903"/>
+        <location filename="mainwindow.ui" line="934"/>
         <source>Discount, total</source>
         <translation>Վաճառք
 ըստ հաճախորդների</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="912"/>
+        <location filename="mainwindow.ui" line="943"/>
         <source>Costumers</source>
         <translation>Հաճախորդներ</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="187"/>
+        <location filename="mainwindow.cpp" line="193"/>
         <source>Receipt voucher id not defined</source>
         <translation>Կտրոնի վաւչերի ID-ն նշված չէ</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="501"/>
+        <location filename="mainwindow.cpp" line="522"/>
         <source>Unit code</source>
         <translation>Միավորի կոդ</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="501"/>
+        <location filename="mainwindow.cpp" line="522"/>
         <source>Unit name</source>
         <translation>Միավորի անվանում</translation>
     </message>
     <message>
         <location filename="mainwindow.ui" line="102"/>
-        <location filename="mainwindow.ui" line="626"/>
+        <location filename="mainwindow.ui" line="657"/>
         <source>Earnings</source>
         <translation>Հասույթ</translation>
     </message>
@@ -6118,44 +7094,44 @@ system</source>
         <translation>Կարգավորումներ</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="921"/>
+        <location filename="mainwindow.ui" line="952"/>
         <source>T-Report</source>
         <translation>T-հաշիվ</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="930"/>
+        <location filename="mainwindow.ui" line="961"/>
         <source>Carwash index</source>
         <translation>Ավտոլվացման
 ծառայություններ</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="939"/>
+        <location filename="mainwindow.ui" line="970"/>
         <source>Waiting room index</source>
         <translation>Սպասասրհաի
 ծառայություններ</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="948"/>
+        <location filename="mainwindow.ui" line="979"/>
         <source>Storage goods index</source>
         <translation>Պահեստի ապրանքներ</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="957"/>
+        <location filename="mainwindow.ui" line="988"/>
         <source>Coupons one-off</source>
         <translation>Միանգամյան կտրոններ</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="966"/>
+        <location filename="mainwindow.ui" line="997"/>
         <source>Coupons present</source>
         <translation>Նվեր քարտեր</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="975"/>
+        <location filename="mainwindow.ui" line="1006"/>
         <source>Balance of the cards</source>
         <translation>Քարտերի բալանս</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="984"/>
+        <location filename="mainwindow.ui" line="1024"/>
         <source>Cash operation</source>
         <translation>Դրամարկղի
 տեղեկատու</translation>
@@ -6166,73 +7142,73 @@ system</source>
         <translation>Էլիտ ավտոլվացում</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="993"/>
+        <location filename="mainwindow.ui" line="1033"/>
         <source>Earnings, carwash</source>
         <translation>Հասույթ, ավտոլվացում</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="1002"/>
+        <location filename="mainwindow.ui" line="1042"/>
         <source>Earnings, waitroom</source>
         <translation>Հասույթ, սպասասրահ</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="500"/>
+        <location filename="mainwindow.cpp" line="521"/>
         <source>Description</source>
         <translation>Նկարագրություն</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="1011"/>
+        <location filename="mainwindow.ui" line="1051"/>
         <source>Earnings, shop</source>
         <translation>Հասույթ, խանութ</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="454"/>
+        <location filename="mainwindow.cpp" line="474"/>
         <source>Visible</source>
         <translation>Տեսանելիությունը</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="454"/>
+        <location filename="mainwindow.cpp" line="474"/>
         <source>All</source>
         <translation>Բոլորը</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="454"/>
+        <location filename="mainwindow.cpp" line="474"/>
         <source>Not active</source>
         <translation>Ոչ ակտիվ</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="1020"/>
+        <location filename="mainwindow.ui" line="1060"/>
         <source>Shop index</source>
         <translation>Խանութի
 ապրանքներ</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="586"/>
+        <location filename="mainwindow.cpp" line="624"/>
         <source>Service item</source>
         <translation>Ծարայության ապրանք</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="587"/>
+        <location filename="mainwindow.cpp" line="625"/>
         <source>Serivce value</source>
         <translation>Ծարայության արինակ</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="1029"/>
+        <location filename="mainwindow.ui" line="1069"/>
         <source>Salary by employes</source>
         <translation>Աշխատողների աշխատավարձ</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="1038"/>
+        <location filename="mainwindow.ui" line="1078"/>
         <source>Coupon of service</source>
         <translation>Կանխավճարային կտրոններ</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="1047"/>
+        <location filename="mainwindow.ui" line="1087"/>
         <source>Coupon of service reports</source>
         <translation>Կանխավճարային կտրոնների հաշվետվություններ</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="1056"/>
+        <location filename="mainwindow.ui" line="1096"/>
         <source>Coupon of service documents</source>
         <translation>Կանխավճարային կտրոնների շարժ</translation>
     </message>
@@ -6242,22 +7218,22 @@ system</source>
         <translation>Անձնակազմ</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="1065"/>
+        <location filename="mainwindow.ui" line="1105"/>
         <source>Attendance</source>
         <translation>Հաճախում</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="501"/>
+        <location filename="mainwindow.cpp" line="522"/>
         <source>Min. reminder</source>
         <translation>Մին․ հուշում</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="501"/>
+        <location filename="mainwindow.cpp" line="522"/>
         <source>Tax debt</source>
         <translation>ՀԴՄ բաժին</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="1083"/>
+        <location filename="mainwindow.ui" line="1141"/>
         <source>Հայկական ծրագրեր</source>
         <translation>Հայկական ծրագրեր</translation>
     </message>
@@ -6267,39 +7243,39 @@ system</source>
         <translation>Փոխել գախտնաբառը</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="538"/>
+        <location filename="mainwindow.ui" line="542"/>
         <source>Ապրանքների խմբեր</source>
         <translation>Ապրանքների խմբեր</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="834"/>
-        <location filename="mainwindow.ui" line="837"/>
+        <location filename="mainwindow.ui" line="865"/>
+        <location filename="mainwindow.ui" line="868"/>
         <source>Գույքագրման փասթաթղթեր</source>
         <translation>Գույքագրման փասթաթղթեր</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="846"/>
-        <location filename="mainwindow.ui" line="849"/>
+        <location filename="mainwindow.ui" line="877"/>
+        <location filename="mainwindow.ui" line="880"/>
         <source>Նոր գույքագրում</source>
         <translation>Նոր գույքագրում</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="1092"/>
+        <location filename="mainwindow.ui" line="1150"/>
         <source>Գույքագրում</source>
         <translation>Գույքագրում</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="1101"/>
+        <location filename="mainwindow.ui" line="1159"/>
         <source>ՆԱ տեղաշարժ</source>
         <translation>ՆԱ տեղաշարժ</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="1110"/>
+        <location filename="mainwindow.ui" line="1168"/>
         <source>Բոլոր ապրանքները</source>
         <translation>Բոլոր ապրանքները</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="499"/>
+        <location filename="mainwindow.cpp" line="520"/>
         <source>Տեսակ</source>
         <translation>Տեսակ</translation>
     </message>
@@ -6632,27 +7608,27 @@ system</source>
 <context>
     <name>PrintTaxN</name>
     <message>
-        <location filename="../../NewTax/Src/printtaxn.cpp" line="36"/>
-        <location filename="../../NewTax/Src/printtaxn.cpp" line="99"/>
-        <location filename="../../NewTax/Src/printtaxn.cpp" line="108"/>
-        <location filename="../../NewTax/Src/printtaxn.cpp" line="359"/>
-        <location filename="../../NewTax/Src/printtaxn.cpp" line="398"/>
+        <location filename="../../NewTax/Src/printtaxn.cpp" line="71"/>
+        <location filename="../../NewTax/Src/printtaxn.cpp" line="134"/>
+        <location filename="../../NewTax/Src/printtaxn.cpp" line="143"/>
+        <location filename="../../NewTax/Src/printtaxn.cpp" line="423"/>
+        <location filename="../../NewTax/Src/printtaxn.cpp" line="462"/>
         <source>Connection error</source>
         <translation>Կապի սխալ</translation>
     </message>
     <message>
-        <location filename="../../NewTax/Src/printtaxn.cpp" line="99"/>
+        <location filename="../../NewTax/Src/printtaxn.cpp" line="134"/>
         <source>Socket read error</source>
         <translation>Socket կարդալու սխալ</translation>
     </message>
     <message>
-        <location filename="../../NewTax/Src/printtaxn.cpp" line="108"/>
+        <location filename="../../NewTax/Src/printtaxn.cpp" line="143"/>
         <source>Data read timeout</source>
         <translation>Տվյալների կարդալու լրանչում</translation>
     </message>
     <message>
-        <location filename="../../NewTax/Src/printtaxn.cpp" line="357"/>
-        <location filename="../../NewTax/Src/printtaxn.cpp" line="396"/>
+        <location filename="../../NewTax/Src/printtaxn.cpp" line="421"/>
+        <location filename="../../NewTax/Src/printtaxn.cpp" line="460"/>
         <source>Tax error code</source>
         <translation>Հարկային սխալի կոդ</translation>
     </message>
@@ -6763,24 +7739,119 @@ system</source>
         <translation>Վաճառք</translation>
     </message>
     <message>
-        <location filename="../Filter/fasexportsale.cpp" line="83"/>
+        <location filename="../Filter/fasexportsale.cpp" line="85"/>
         <source>Document number start must be greater than zero</source>
         <translation>Փաստաթղթի համարի սկիզբը պետք է մելի լինել զերից</translation>
     </message>
     <message>
-        <location filename="../Filter/fasexportsale.cpp" line="90"/>
+        <location filename="../Filter/fasexportsale.cpp" line="92"/>
         <source>Buyer code is required</source>
         <translation>Գնորդի կոդը պարտադիր է</translation>
     </message>
     <message>
-        <location filename="../Filter/fasexportsale.cpp" line="97"/>
+        <location filename="../Filter/fasexportsale.cpp" line="99"/>
         <source>Expense account is required</source>
         <translation>Ծախսի հաշիվը պարտադիր է</translation>
     </message>
     <message>
-        <location filename="../Filter/fasexportsale.cpp" line="104"/>
+        <location filename="../Filter/fasexportsale.cpp" line="106"/>
         <source>Revenue account is required</source>
         <translation>Եկամտի հաշիվը պարտադիր է</translation>
+    </message>
+    <message>
+        <location filename="../Filter/fasexportsale.cpp" line="259"/>
+        <source>Dishes without ArmSoft code (r_dish.f_as):</source>
+        <translation>Ապրանքներ առանց ArmSoft կոդի (r_dish.f_as):</translation>
+    </message>
+    <message>
+        <location filename="../Filter/fasexportsale.cpp" line="260"/>
+        <source>ID</source>
+        <translation>ID</translation>
+    </message>
+    <message>
+        <location filename="../Filter/fasexportsale.cpp" line="260"/>
+        <source>Name</source>
+        <translation>Անվանում</translation>
+    </message>
+    <message>
+        <location filename="../Filter/frestauranttotal.cpp" line="185"/>
+        <source>Excel file has no header row</source>
+        <translation type="unfinished">Excel ֆայլում վերնագրերի տող չկա</translation>
+    </message>
+    <message>
+        <location filename="../Filter/frestauranttotal.cpp" line="190"/>
+        <source>Required column &quot;%1&quot; not found in Excel file</source>
+        <translation type="unfinished">Excel ֆայլում &quot;%1&quot; սյունակը չի գտնվել</translation>
+    </message>
+    <message>
+        <location filename="../Filter/frestauranttotal.cpp" line="204"/>
+        <source>Cannot open Excel file</source>
+        <translation type="unfinished">Չի հաջողվել բացել Excel ֆայլը</translation>
+    </message>
+    <message>
+        <location filename="../Filter/frestauranttotal.cpp" line="252"/>
+        <source>No fiscal numbers found in Excel file</source>
+        <translation type="unfinished">Excel ֆայլում ֆիսկալ համարներ չեն գտնվել</translation>
+    </message>
+    <message>
+        <location filename="../Filter/giftcartstore.cpp" line="162"/>
+        <source>Not enough stock in warehouse %1 for material %2.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../Filter/giftcartstore.cpp" line="241"/>
+        <source>Cannot write off material %1 from warehouse %2 (on hand: %3). Check store batches (FIFO) for this goods.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../Filter/giftcartstore.cpp" line="267"/>
+        <source>Gift card not found.</source>
+        <translation type="unfinished">Նվեր քարտը չի գտնվել։</translation>
+    </message>
+    <message>
+        <location filename="../Filter/giftcartstore.cpp" line="277"/>
+        <source>Status was not changed.</source>
+        <translation type="unfinished">Կարգավիճակը չի փոխվել։</translation>
+    </message>
+    <message>
+        <location filename="../Filter/giftcartstore.cpp" line="282"/>
+        <source>Sold gift card can be moved only to warehouse/status %1.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../Filter/giftcartstore.cpp" line="287"/>
+        <source>Select a warehouse.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../Filter/giftcartstore.cpp" line="292"/>
+        <source>Cannot mark as sold: card is not in warehouse.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../Filter/giftcartstore.cpp" line="297"/>
+        <source>Unknown warehouse id %1.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../Filter/giftcartstore.cpp" line="303"/>
+        <source>No store material mapped for amount %1.</source>
+        <translation type="unfinished">%1 գումարի համար պահեստային նյութ չի նշված։</translation>
+    </message>
+    <message>
+        <location filename="../Filter/giftcartstore.cpp" line="312"/>
+        <source>Store material %1 not found.</source>
+        <translation type="unfinished">Պահեստային նյութ %1-ը չի գտնվել։</translation>
+    </message>
+    <message>
+        <location filename="../Filter/giftcartstore.cpp" line="317"/>
+        <source>Gift card %1</source>
+        <translation type="unfinished">Նվեր քարտ %1</translation>
+    </message>
+    <message>
+        <location filename="../Filter/giftcartstore.cpp" line="323"/>
+        <source>Not enough stock in warehouse %1 for material %2 (on hand: %3). Card status is the warehouse id; stock must be on that warehouse.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -6837,7 +7908,6 @@ system</source>
     </message>
     <message>
         <location filename="../RowEditor/recarclient.ui" line="89"/>
-        <location filename="../RowEditor/recarclient.cpp" line="71"/>
         <source>Code</source>
         <translation>Կոդ</translation>
     </message>
@@ -7282,9 +8352,63 @@ system</source>
     </message>
 </context>
 <context>
+    <name>RERestBranch</name>
+    <message>
+        <location filename="../RowEditor/rerestbranch.ui" line="14"/>
+        <source>Branch</source>
+        <translation>Մասնաճյուղ</translation>
+    </message>
+    <message>
+        <location filename="../RowEditor/rerestbranch.ui" line="22"/>
+        <source>Code</source>
+        <translation>Կոդ</translation>
+    </message>
+    <message>
+        <location filename="../RowEditor/rerestbranch.ui" line="35"/>
+        <source>f_id</source>
+        <translation type="unfinished">f_id</translation>
+    </message>
+    <message>
+        <location filename="../RowEditor/rerestbranch.ui" line="45"/>
+        <source>Name</source>
+        <translation>Անվանում</translation>
+    </message>
+    <message>
+        <location filename="../RowEditor/rerestbranch.ui" line="52"/>
+        <source>f_name</source>
+        <translation type="unfinished">f_name</translation>
+    </message>
+    <message>
+        <location filename="../RowEditor/rerestbranch.ui" line="61"/>
+        <source>POS menu buttons</source>
+        <translation>POS ճաշացանկի կոճակներ</translation>
+    </message>
+    <message>
+        <location filename="../RowEditor/rerestbranch.ui" line="72"/>
+        <source>Use</source>
+        <translation>Օգտ.</translation>
+    </message>
+    <message>
+        <location filename="../RowEditor/rerestbranch.ui" line="77"/>
+        <source>Menu</source>
+        <translation>Ճաշացանկ</translation>
+    </message>
+    <message>
+        <location filename="../RowEditor/rerestbranch.ui" line="100"/>
+        <source>OK</source>
+        <translation>Այո</translation>
+    </message>
+    <message>
+        <location filename="../RowEditor/rerestbranch.ui" line="107"/>
+        <source>Cancel</source>
+        <translation>Հրաժարվել</translation>
+    </message>
+</context>
+<context>
     <name>RERestDish</name>
     <message>
-        <location filename="../RowEditor/rerestdish.cpp" line="148"/>
+        <location filename="../RowEditor/rerestdish.cpp" line="163"/>
+        <location filename="../RowEditor/rerestdish.cpp" line="168"/>
         <source>Dish not found</source>
         <translation>Ապրանքը չի գտնվել</translation>
     </message>
@@ -7305,8 +8429,8 @@ system</source>
     </message>
     <message>
         <location filename="../RowEditor/rerestdish.ui" line="52"/>
-        <location filename="../RowEditor/rerestdish.ui" line="546"/>
-        <location filename="../RowEditor/rerestdish.ui" line="698"/>
+        <location filename="../RowEditor/rerestdish.ui" line="608"/>
+        <location filename="../RowEditor/rerestdish.ui" line="760"/>
         <source>Code</source>
         <translation>Կոդ</translation>
     </message>
@@ -7332,8 +8456,8 @@ system</source>
     </message>
     <message>
         <location filename="../RowEditor/rerestdish.ui" line="192"/>
-        <location filename="../RowEditor/rerestdish.cpp" line="410"/>
-        <location filename="../RowEditor/rerestdish.cpp" line="416"/>
+        <location filename="../RowEditor/rerestdish.cpp" line="511"/>
+        <location filename="../RowEditor/rerestdish.cpp" line="517"/>
         <source>Background color</source>
         <translation>Ֆոնի գույն</translation>
     </message>
@@ -7413,88 +8537,115 @@ system</source>
         <translation>f_enabled</translation>
     </message>
     <message>
+        <location filename="../RowEditor/rerestdish.ui" line="448"/>
+        <source>Հիմնական միջոց</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="../RowEditor/rerestdish.ui" line="451"/>
-        <location filename="../RowEditor/rerestdish.ui" line="488"/>
+        <source>f_fixedasset</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../RowEditor/rerestdish.ui" line="461"/>
+        <location filename="../RowEditor/rerestdish.ui" line="498"/>
         <source>Menu</source>
         <translation>Ճաշացանկ</translation>
     </message>
     <message>
-        <location filename="../RowEditor/rerestdish.ui" line="478"/>
+        <location filename="../RowEditor/rerestdish.ui" line="488"/>
         <source>MenuRecID</source>
         <translation>Ճաշացանկի տողի համար</translation>
     </message>
     <message>
-        <location filename="../RowEditor/rerestdish.ui" line="483"/>
+        <location filename="../RowEditor/rerestdish.ui" line="493"/>
         <source>MenuId</source>
         <translation>Ճաշացանկի կոդ</translation>
     </message>
     <message>
-        <location filename="../RowEditor/rerestdish.ui" line="493"/>
+        <location filename="../RowEditor/rerestdish.ui" line="503"/>
         <source>Price</source>
         <translation>Գին</translation>
     </message>
     <message>
-        <location filename="../RowEditor/rerestdish.ui" line="502"/>
-        <source>Required modifiers</source>
-        <translation>Պարտադիր մոդիֆիկատորներ</translation>
+        <location filename="../RowEditor/rerestdish.ui" line="508"/>
+        <source>Printer 1</source>
+        <translation type="unfinished">Տպիչ 1</translation>
     </message>
     <message>
-        <location filename="../RowEditor/rerestdish.ui" line="541"/>
+        <location filename="../RowEditor/rerestdish.ui" line="517"/>
+        <location filename="../RowEditor/rerestdish.cpp" line="611"/>
+        <source>Optional modifiers</source>
+        <translation>Ոչ պարտադիր մոդիֆիկատորներ</translation>
+    </message>
+    <message>
+        <location filename="../RowEditor/rerestdish.ui" line="554"/>
+        <source>Copy</source>
+        <translation>Պատճե</translation>
+    </message>
+    <message>
+        <location filename="../RowEditor/rerestdish.ui" line="571"/>
+        <source>Paste</source>
+        <translation>Փակցնել</translation>
+    </message>
+    <message>
+        <location filename="../RowEditor/rerestdish.ui" line="603"/>
         <source>RecId</source>
         <translation>Գրանցման համար</translation>
     </message>
     <message>
         <location filename="../RowEditor/rerestdish.ui" line="59"/>
-        <location filename="../RowEditor/rerestdish.ui" line="551"/>
-        <location filename="../RowEditor/rerestdish.ui" line="703"/>
+        <location filename="../RowEditor/rerestdish.ui" line="613"/>
+        <location filename="../RowEditor/rerestdish.ui" line="765"/>
+        <location filename="../RowEditor/rerestdish.cpp" line="611"/>
         <source>Name</source>
         <translation>Անվանում</translation>
     </message>
     <message>
-        <location filename="../RowEditor/rerestdish.ui" line="565"/>
+        <location filename="../RowEditor/rerestdish.ui" line="627"/>
         <source>Image</source>
         <translation>Նկար</translation>
     </message>
     <message>
-        <location filename="../RowEditor/rerestdish.ui" line="611"/>
+        <location filename="../RowEditor/rerestdish.ui" line="673"/>
         <source>Recipe</source>
         <translation>Բաղադրատոմս</translation>
     </message>
     <message>
-        <location filename="../RowEditor/rerestdish.ui" line="632"/>
-        <location filename="../RowEditor/rerestdish.ui" line="643"/>
-        <location filename="../RowEditor/rerestdish.ui" line="654"/>
-        <location filename="../RowEditor/rerestdish.ui" line="807"/>
+        <location filename="../RowEditor/rerestdish.ui" line="694"/>
+        <location filename="../RowEditor/rerestdish.ui" line="705"/>
+        <location filename="../RowEditor/rerestdish.ui" line="716"/>
+        <location filename="../RowEditor/rerestdish.ui" line="869"/>
         <source>...</source>
         <translation>...</translation>
     </message>
     <message>
-        <location filename="../RowEditor/rerestdish.ui" line="678"/>
+        <location filename="../RowEditor/rerestdish.ui" line="740"/>
         <source>Contains itself</source>
         <translation>Պարունակությունը նույն է</translation>
     </message>
     <message>
-        <location filename="../RowEditor/rerestdish.ui" line="708"/>
+        <location filename="../RowEditor/rerestdish.ui" line="770"/>
         <source>Qty</source>
         <translation>Քնկ</translation>
     </message>
     <message>
-        <location filename="../RowEditor/rerestdish.ui" line="780"/>
+        <location filename="../RowEditor/rerestdish.ui" line="842"/>
         <source>OK</source>
         <translation>Այո</translation>
     </message>
     <message>
-        <location filename="../RowEditor/rerestdish.ui" line="787"/>
+        <location filename="../RowEditor/rerestdish.ui" line="849"/>
         <source>Cancel</source>
         <translation>Հրաժարվել</translation>
     </message>
     <message>
-        <location filename="../RowEditor/rerestdish.cpp" line="142"/>
+        <location filename="../RowEditor/rerestdish.cpp" line="206"/>
         <source>Type code must be defined</source>
         <translation>Տեսակը նշված չէ</translation>
     </message>
     <message>
-        <location filename="../RowEditor/rerestdish.cpp" line="486"/>
+        <location filename="../RowEditor/rerestdish.cpp" line="687"/>
         <source>Select image</source>
         <translation>Ընտրել նկարը</translation>
     </message>
@@ -7504,7 +8655,7 @@ system</source>
         <translation>Վերջին մուտքի գին</translation>
     </message>
     <message>
-        <location filename="../RowEditor/rerestdish.ui" line="717"/>
+        <location filename="../RowEditor/rerestdish.ui" line="779"/>
         <source>Scancode</source>
         <translation>Շտրիխկոդ</translation>
     </message>
@@ -7519,7 +8670,7 @@ system</source>
         <translation>Չափման միավոր</translation>
     </message>
     <message>
-        <location filename="../RowEditor/rerestdish.cpp" line="152"/>
+        <location filename="../RowEditor/rerestdish.cpp" line="216"/>
         <source>Unit must be defined</source>
         <translation>Չափման միավորը նշել պարտադիր է</translation>
     </message>
@@ -7529,32 +8680,32 @@ system</source>
         <translation>Պահեստի ֆիլտր</translation>
     </message>
     <message>
-        <location filename="../RowEditor/rerestdish.ui" line="760"/>
+        <location filename="../RowEditor/rerestdish.ui" line="822"/>
         <source>Remove</source>
         <translation>Հեռացնել</translation>
     </message>
     <message>
-        <location filename="../RowEditor/rerestdish.cpp" line="548"/>
+        <location filename="../RowEditor/rerestdish.cpp" line="749"/>
         <source>Please refresh data</source>
         <translation>Խնդրում ենք թարմացնել տվյալները</translation>
     </message>
     <message>
-        <location filename="../RowEditor/rerestdish.cpp" line="580"/>
+        <location filename="../RowEditor/rerestdish.cpp" line="781"/>
         <source>This code used in store</source>
         <translation>Այս կոդը օգտագործվում է պահեստում</translation>
     </message>
     <message>
-        <location filename="../RowEditor/rerestdish.cpp" line="587"/>
+        <location filename="../RowEditor/rerestdish.cpp" line="788"/>
         <source>This code used in sales</source>
         <translation>Այս կոդը օգտագործվում է վաճառքներում</translation>
     </message>
     <message>
-        <location filename="../RowEditor/rerestdish.cpp" line="609"/>
+        <location filename="../RowEditor/rerestdish.cpp" line="810"/>
         <source>Confirm to remove</source>
         <translation>Հաստատեք փասթաթղթի հեռացումը</translation>
     </message>
     <message>
-        <location filename="../RowEditor/rerestdish.cpp" line="617"/>
+        <location filename="../RowEditor/rerestdish.cpp" line="818"/>
         <source>Deleted</source>
         <translation>Հեռացված է</translation>
     </message>
@@ -7579,7 +8730,7 @@ system</source>
         <translation>f_taxdebt</translation>
     </message>
     <message>
-        <location filename="../RowEditor/rerestdish.cpp" line="156"/>
+        <location filename="../RowEditor/rerestdish.cpp" line="220"/>
         <source>Fiscal department cannot be empty</source>
         <translation>ՀԴՄ բաժինը նշված չէ</translation>
     </message>
@@ -7604,10 +8755,83 @@ system</source>
         <translation>Բաժին</translation>
     </message>
     <message>
-        <location filename="../RowEditor/rerestdish.cpp" line="594"/>
-        <location filename="../RowEditor/rerestdish.cpp" line="601"/>
+        <location filename="../RowEditor/rerestdish.cpp" line="795"/>
+        <location filename="../RowEditor/rerestdish.cpp" line="802"/>
         <source>Այս կոդը օգտագործվել է պահեստի գույքագրման մեջ</source>
         <translation>Այս կոդը օգտագործվել է պահեստի գույքագրման մեջ</translation>
+    </message>
+</context>
+<context>
+    <name>RERestDishComment</name>
+    <message>
+        <location filename="../RowEditor/rerestdishcomment.ui" line="14"/>
+        <source>Dish comment</source>
+        <translation>Մեկնաբանություն</translation>
+    </message>
+    <message>
+        <location filename="../RowEditor/rerestdishcomment.ui" line="22"/>
+        <source>Code</source>
+        <translation>Կոդ</translation>
+    </message>
+    <message>
+        <location filename="../RowEditor/rerestdishcomment.ui" line="29"/>
+        <source>Name, am</source>
+        <translation>Անվանում, հայ․</translation>
+    </message>
+    <message>
+        <location filename="../RowEditor/rerestdishcomment.ui" line="42"/>
+        <source>f_id</source>
+        <translation type="unfinished">f_id</translation>
+    </message>
+    <message>
+        <location filename="../RowEditor/rerestdishcomment.ui" line="52"/>
+        <source>f_am</source>
+        <translation type="unfinished">f_am</translation>
+    </message>
+    <message>
+        <location filename="../RowEditor/rerestdishcomment.ui" line="62"/>
+        <source>Delete</source>
+        <translation>Ջնջել</translation>
+    </message>
+    <message>
+        <location filename="../RowEditor/rerestdishcomment.ui" line="82"/>
+        <source>OK</source>
+        <translation>Այո</translation>
+    </message>
+    <message>
+        <location filename="../RowEditor/rerestdishcomment.ui" line="89"/>
+        <source>Cancel</source>
+        <translation>Հրաժարվել</translation>
+    </message>
+    <message>
+        <location filename="../RowEditor/rerestdishcomment.ui" line="99"/>
+        <source>Name, en</source>
+        <translation>Անվանում, անգ․</translation>
+    </message>
+    <message>
+        <location filename="../RowEditor/rerestdishcomment.ui" line="106"/>
+        <source>Name, ru</source>
+        <translation>Անվանում, ռուս․</translation>
+    </message>
+    <message>
+        <location filename="../RowEditor/rerestdishcomment.ui" line="113"/>
+        <source>f_en</source>
+        <translation type="unfinished">f_en</translation>
+    </message>
+    <message>
+        <location filename="../RowEditor/rerestdishcomment.ui" line="120"/>
+        <source>f_ru</source>
+        <translation type="unfinished">f_ru</translation>
+    </message>
+    <message>
+        <location filename="../RowEditor/rerestdishcomment.cpp" line="34"/>
+        <source>Name is required</source>
+        <translation>Անվանումը պարտադիր է</translation>
+    </message>
+    <message>
+        <location filename="../RowEditor/rerestdishcomment.cpp" line="55"/>
+        <source>Confirm to remove</source>
+        <translation>Հաստատեք ջնջումը</translation>
     </message>
 </context>
 <context>
@@ -7952,6 +9176,11 @@ deviation</source>
         <translation>Սրահ</translation>
     </message>
     <message>
+        <location filename="../RowEditor/reresthall.ui" line="22"/>
+        <source>f_serviceitem</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="../RowEditor/reresthall.ui" line="42"/>
         <source>f_itemForInvoice</source>
         <translation>f_itemForInvoice</translation>
@@ -8062,14 +9291,9 @@ deviation</source>
         <translation>f_showHall</translation>
     </message>
     <message>
-        <location filename="../RowEditor/reresthall.cpp" line="41"/>
+        <location filename="../RowEditor/reresthall.cpp" line="72"/>
         <source>Menu for hall is not defined</source>
         <translation>Սրահի չաշացանկը նշված չէ</translation>
-    </message>
-    <message>
-        <location filename="../RowEditor/reresthall.ui" line="22"/>
-        <source>f_serviceItem</source>
-        <translation>f_serviceItem</translation>
     </message>
     <message>
         <location filename="../RowEditor/reresthall.ui" line="29"/>
@@ -8105,7 +9329,7 @@ deviation</source>
         <translation>Անվանում, հայ․</translation>
     </message>
     <message>
-        <location filename="../RowEditor/rerestmenunames.ui" line="36"/>
+        <location filename="../RowEditor/rerestmenunames.ui" line="25"/>
         <source>Code</source>
         <translation>Կոդ</translation>
     </message>
@@ -8120,27 +9344,62 @@ deviation</source>
         <translation>Անվանում, անգ․</translation>
     </message>
     <message>
-        <location filename="../RowEditor/rerestmenunames.ui" line="94"/>
+        <location filename="../RowEditor/rerestmenunames.ui" line="44"/>
+        <source>f_id</source>
+        <translation type="unfinished">f_id</translation>
+    </message>
+    <message>
+        <location filename="../RowEditor/rerestmenunames.ui" line="58"/>
+        <source>f_am</source>
+        <translation type="unfinished">f_am</translation>
+    </message>
+    <message>
+        <location filename="../RowEditor/rerestmenunames.ui" line="72"/>
+        <source>f_en</source>
+        <translation type="unfinished">f_en</translation>
+    </message>
+    <message>
+        <location filename="../RowEditor/rerestmenunames.ui" line="86"/>
+        <source>f_ru</source>
+        <translation type="unfinished">f_ru</translation>
+    </message>
+    <message>
+        <location filename="../RowEditor/rerestmenunames.ui" line="93"/>
         <source>Enabled</source>
         <translation>Ակտիվ է</translation>
     </message>
     <message>
-        <location filename="../RowEditor/rerestmenunames.ui" line="111"/>
+        <location filename="../RowEditor/rerestmenunames.ui" line="103"/>
+        <source>f_enabled</source>
+        <translation type="unfinished">f_enabled</translation>
+    </message>
+    <message>
+        <location filename="../RowEditor/rerestmenunames.ui" line="110"/>
         <source>No service charge</source>
         <translation>Արանց սպասարկման</translation>
     </message>
     <message>
-        <location filename="../RowEditor/rerestmenunames.ui" line="128"/>
+        <location filename="../RowEditor/rerestmenunames.ui" line="120"/>
+        <source>f_noservice</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../RowEditor/rerestmenunames.ui" line="127"/>
         <source>Need car number</source>
         <translation>Մեքենայի համար</translation>
     </message>
     <message>
-        <location filename="../RowEditor/rerestmenunames.ui" line="161"/>
+        <location filename="../RowEditor/rerestmenunames.ui" line="137"/>
+        <source>f_needcar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../RowEditor/rerestmenunames.ui" line="160"/>
         <source>OK</source>
         <translation>Այո</translation>
     </message>
     <message>
-        <location filename="../RowEditor/rerestmenunames.ui" line="168"/>
+        <location filename="../RowEditor/rerestmenunames.ui" line="167"/>
         <source>Cancel</source>
         <translation>Հրազարվել</translation>
     </message>
@@ -8199,49 +9458,6 @@ deviation</source>
     </message>
     <message>
         <location filename="../RowEditor/rerestmenupart.ui" line="107"/>
-        <source>Cancel</source>
-        <translation>Հրաժարվել</translation>
-    </message>
-</context>
-<context>
-    <name>RERestBranch</name>
-    <message>
-        <location filename="../RowEditor/rerestbranch.ui" line="14"/>
-        <source>Branch</source>
-        <translation>Մասնաճյուղ</translation>
-    </message>
-    <message>
-        <location filename="../RowEditor/rerestbranch.ui" line="22"/>
-        <source>Code</source>
-        <translation>Կոդ</translation>
-    </message>
-    <message>
-        <location filename="../RowEditor/rerestbranch.ui" line="35"/>
-        <source>Name</source>
-        <translation>Անվանում</translation>
-    </message>
-    <message>
-        <location filename="../RowEditor/rerestbranch.ui" line="48"/>
-        <source>POS menu buttons</source>
-        <translation>POS ճաշացանկի կոճակներ</translation>
-    </message>
-    <message>
-        <location filename="../RowEditor/rerestbranch.ui" line="58"/>
-        <source>Use</source>
-        <translation>Օգտ.</translation>
-    </message>
-    <message>
-        <location filename="../RowEditor/rerestbranch.ui" line="63"/>
-        <source>Menu</source>
-        <translation>Ճաշացանկ</translation>
-    </message>
-    <message>
-        <location filename="../RowEditor/rerestbranch.ui" line="88"/>
-        <source>OK</source>
-        <translation>Այո</translation>
-    </message>
-    <message>
-        <location filename="../RowEditor/rerestbranch.ui" line="95"/>
         <source>Cancel</source>
         <translation>Հրաժարվել</translation>
     </message>
@@ -8565,17 +9781,17 @@ deviation</source>
         <translation>Հրաժարվել</translation>
     </message>
     <message>
-        <location filename="recalculatestoreoutputs.cpp" line="33"/>
+        <location filename="recalculatestoreoutputs.cpp" line="48"/>
         <source>Rollback</source>
         <translation>Հետ գործարք</translation>
     </message>
     <message>
-        <location filename="recalculatestoreoutputs.cpp" line="38"/>
+        <location filename="recalculatestoreoutputs.cpp" line="53"/>
         <source>Invalid order id: 0</source>
         <translation>Սխալ պատվերի ID: 0</translation>
     </message>
     <message>
-        <location filename="recalculatestoreoutputs.cpp" line="54"/>
+        <location filename="recalculatestoreoutputs.cpp" line="81"/>
         <source>Write</source>
         <translation>Գրանցում</translation>
     </message>
@@ -8583,6 +9799,15 @@ deviation</source>
         <location filename="recalculatestoreoutputs.ui" line="14"/>
         <source>Recalculate store output</source>
         <translation>Վերահաշվարկել պահեստի ելքը</translation>
+    </message>
+</context>
+<context>
+    <name>RowEditorDialog</name>
+    <message>
+        <location filename="roweditordialog.cpp" line="230"/>
+        <location filename="roweditordialog.cpp" line="236"/>
+        <source>Save failed</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -8595,204 +9820,216 @@ deviation</source>
     <message>
         <location filename="../Widgets/storedoc.ui" line="35"/>
         <location filename="../Widgets/storedoc.ui" line="52"/>
-        <location filename="../Widgets/storedoc.ui" line="69"/>
-        <location filename="../Widgets/storedoc.ui" line="86"/>
-        <location filename="../Widgets/storedoc.ui" line="103"/>
-        <location filename="../Widgets/storedoc.ui" line="120"/>
-        <location filename="../Widgets/storedoc.ui" line="439"/>
-        <location filename="../Widgets/storedoc.ui" line="450"/>
-        <location filename="../Widgets/storedoc.ui" line="461"/>
-        <location filename="../Widgets/storedoc.ui" line="472"/>
+        <location filename="../Widgets/storedoc.ui" line="72"/>
+        <location filename="../Widgets/storedoc.ui" line="92"/>
+        <location filename="../Widgets/storedoc.ui" line="109"/>
+        <location filename="../Widgets/storedoc.ui" line="126"/>
+        <location filename="../Widgets/storedoc.ui" line="143"/>
+        <location filename="../Widgets/storedoc.ui" line="462"/>
+        <location filename="../Widgets/storedoc.ui" line="473"/>
+        <location filename="../Widgets/storedoc.ui" line="484"/>
+        <location filename="../Widgets/storedoc.ui" line="495"/>
         <source>...</source>
         <translation>...</translation>
     </message>
     <message>
-        <location filename="../Widgets/storedoc.ui" line="180"/>
+        <location filename="../Widgets/storedoc.ui" line="203"/>
         <source>Store out</source>
         <translation>Պահեստ,ելք</translation>
     </message>
     <message>
-        <location filename="../Widgets/storedoc.ui" line="220"/>
+        <location filename="../Widgets/storedoc.ui" line="243"/>
         <source>Number</source>
         <translation>Համար</translation>
     </message>
     <message>
-        <location filename="../Widgets/storedoc.ui" line="187"/>
+        <location filename="../Widgets/storedoc.ui" line="210"/>
         <source>Store in</source>
         <translation>Պահեստ, մուտք</translation>
     </message>
     <message>
-        <location filename="../Widgets/storedoc.ui" line="241"/>
+        <location filename="../Widgets/storedoc.ui" line="264"/>
         <source>Date</source>
         <translation>Ամսաթիվ</translation>
     </message>
     <message>
-        <location filename="../Widgets/storedoc.ui" line="234"/>
+        <location filename="../Widgets/storedoc.ui" line="257"/>
         <source>Action</source>
         <translation>Գործողություն</translation>
     </message>
     <message>
-        <location filename="../Widgets/storedoc.ui" line="305"/>
-        <location filename="../Widgets/storedoc.cpp" line="199"/>
+        <location filename="../Widgets/storedoc.ui" line="328"/>
+        <location filename="../Widgets/storedoc.cpp" line="224"/>
         <source>Common</source>
         <translation>Ընդհանուր</translation>
     </message>
     <message>
-        <location filename="../Widgets/storedoc.ui" line="324"/>
+        <location filename="../Widgets/storedoc.ui" line="347"/>
         <source>Invoice date</source>
         <translation>ՀԱ ամսաթիվ</translation>
     </message>
     <message>
-        <location filename="../Widgets/storedoc.ui" line="248"/>
+        <location filename="../Widgets/storedoc.ui" line="271"/>
         <source>Comments</source>
         <translation>Մեկնաբանություն</translation>
     </message>
     <message>
-        <location filename="../Widgets/storedoc.ui" line="357"/>
+        <location filename="../Widgets/storedoc.ui" line="69"/>
+        <location filename="../Widgets/storedoc.cpp" line="58"/>
+        <source>Viewed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../Widgets/storedoc.ui" line="380"/>
         <source>Invoice number</source>
         <translation>ՀԱ համար</translation>
     </message>
     <message>
-        <location filename="../Widgets/storedoc.ui" line="377"/>
+        <location filename="../Widgets/storedoc.ui" line="400"/>
         <source>Partner code</source>
         <translation>Գործընկերոչ կոդ</translation>
     </message>
     <message>
-        <location filename="../Widgets/storedoc.ui" line="410"/>
+        <location filename="../Widgets/storedoc.ui" line="433"/>
         <source>Partner name</source>
         <translation>Գործընկեր</translation>
     </message>
     <message>
-        <location filename="../Widgets/storedoc.ui" line="418"/>
+        <location filename="../Widgets/storedoc.ui" line="441"/>
         <source>Materials</source>
         <translation>Ապրանքների ցանկ</translation>
     </message>
     <message>
-        <location filename="../Widgets/storedoc.ui" line="509"/>
+        <location filename="../Widgets/storedoc.ui" line="532"/>
         <source>RowId</source>
         <translation>RowId</translation>
     </message>
     <message>
-        <location filename="../Widgets/storedoc.ui" line="514"/>
+        <location filename="../Widgets/storedoc.ui" line="537"/>
         <source>Goods Code</source>
         <translation>Ապրանքի կոդ</translation>
     </message>
     <message>
-        <location filename="../Widgets/storedoc.ui" line="519"/>
+        <location filename="../Widgets/storedoc.ui" line="542"/>
         <source>Goods Name</source>
         <translation>Անվանում</translation>
     </message>
     <message>
-        <location filename="../Widgets/storedoc.ui" line="524"/>
+        <location filename="../Widgets/storedoc.ui" line="547"/>
         <source>Qty</source>
         <translation>Քնկ</translation>
     </message>
     <message>
-        <location filename="../Widgets/storedoc.ui" line="534"/>
+        <location filename="../Widgets/storedoc.ui" line="557"/>
         <source>Price</source>
         <translation>Գին</translation>
     </message>
     <message>
-        <location filename="../Widgets/storedoc.ui" line="539"/>
-        <location filename="../Widgets/storedoc.ui" line="585"/>
+        <location filename="../Widgets/storedoc.ui" line="562"/>
+        <location filename="../Widgets/storedoc.ui" line="608"/>
         <source>Total</source>
         <translation>Ընդամենը</translation>
     </message>
     <message>
-        <location filename="../Widgets/storedoc.cpp" line="63"/>
+        <location filename="../Widgets/storedoc.cpp" line="74"/>
         <source>New store document</source>
         <translation>Նոր պահեստի փասթաթուղթ</translation>
     </message>
     <message>
-        <location filename="../Widgets/storedoc.cpp" line="256"/>
+        <location filename="../Widgets/storedoc.cpp" line="299"/>
         <source>Action must be selected.</source>
         <translation>Գործողությունը նշված չէ</translation>
     </message>
     <message>
-        <location filename="../Widgets/storedoc.cpp" line="266"/>
-        <location filename="../Widgets/storedoc.cpp" line="282"/>
+        <location filename="../Widgets/storedoc.cpp" line="309"/>
+        <location filename="../Widgets/storedoc.cpp" line="325"/>
         <source>Input store must be selected.</source>
         <translation>Մուտքի պահեստը նշված չէ</translation>
     </message>
     <message>
-        <location filename="../Widgets/storedoc.cpp" line="275"/>
-        <location filename="../Widgets/storedoc.cpp" line="286"/>
+        <location filename="../Widgets/storedoc.cpp" line="318"/>
+        <location filename="../Widgets/storedoc.cpp" line="329"/>
         <source>Output store must be selected.</source>
         <translation>Ելքի պահեստը նշված չէ</translation>
     </message>
     <message>
-        <location filename="../Widgets/storedoc.cpp" line="291"/>
+        <location filename="../Widgets/storedoc.cpp" line="334"/>
         <source>Input and output storages cannot be same.</source>
         <translation>Մուտքի և ելքի պահեստները նույն են</translation>
     </message>
     <message>
-        <location filename="../Widgets/storedoc.cpp" line="301"/>
+        <location filename="../Widgets/storedoc.cpp" line="344"/>
         <source>Check the quantity of goods.</source>
         <translation>Ստուգեք ապրանքների քանակները</translation>
     </message>
     <message>
-        <location filename="../Widgets/storedoc.cpp" line="308"/>
+        <location filename="../Widgets/storedoc.cpp" line="351"/>
         <source>Goods list cannot be empty.</source>
         <translation>Ապրանքների ցանկը դատարկ է</translation>
     </message>
     <message>
-        <location filename="../Widgets/storedoc.cpp" line="734"/>
+        <location filename="../Widgets/storedoc.cpp" line="788"/>
+        <source>Document is not saved</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../Widgets/storedoc.cpp" line="826"/>
         <source>Scancode</source>
         <translation>Շտրիխկոդ</translation>
     </message>
     <message>
-        <location filename="../Widgets/storedoc.ui" line="284"/>
+        <location filename="../Widgets/storedoc.ui" line="307"/>
         <source>Payment</source>
         <translation>Վճարում</translation>
     </message>
     <message>
-        <location filename="../Widgets/storedoc.cpp" line="200"/>
+        <location filename="../Widgets/storedoc.cpp" line="225"/>
         <source>Accounts</source>
         <translation>Հաշիվ</translation>
     </message>
     <message>
-        <location filename="../Widgets/storedoc.cpp" line="111"/>
+        <location filename="../Widgets/storedoc.cpp" line="122"/>
         <source>Invalid document number</source>
         <translation>Սխալ փասթաթղթի համար</translation>
     </message>
     <message>
-        <location filename="../Widgets/storedoc.cpp" line="138"/>
+        <location filename="../Widgets/storedoc.cpp" line="160"/>
         <source>Program error. Please, contact with developer. Message: CI_Dish==0, loadDoc</source>
         <translation>Դրամային սխալ. Խնդրում ենք կապ իրարթ դեվելոպերի հետ: CI_Dish==0, loadDoc</translation>
     </message>
     <message>
-        <location filename="../Widgets/storedoc.cpp" line="749"/>
-        <location filename="../Widgets/storedoc.cpp" line="932"/>
+        <location filename="../Widgets/storedoc.cpp" line="841"/>
+        <location filename="../Widgets/storedoc.cpp" line="1024"/>
         <source>Code not found</source>
         <translation>Ապրանքի կոդը բացակայում է</translation>
     </message>
     <message>
-        <location filename="../Widgets/storedoc.cpp" line="544"/>
+        <location filename="../Widgets/storedoc.cpp" line="608"/>
         <source>Saved</source>
         <translation>Պահպանված է</translation>
     </message>
     <message>
-        <location filename="../Widgets/storedoc.cpp" line="546"/>
+        <location filename="../Widgets/storedoc.cpp" line="610"/>
         <source>Draft saved</source>
         <translation>Սևագիրը պահպանված է</translation>
     </message>
     <message>
-        <location filename="../Widgets/storedoc.ui" line="529"/>
+        <location filename="../Widgets/storedoc.ui" line="552"/>
         <source>Unit</source>
         <translation>Չափման միավոր</translation>
     </message>
     <message>
-        <location filename="../Widgets/storedoc.ui" line="544"/>
+        <location filename="../Widgets/storedoc.ui" line="567"/>
         <source>ԱԱՀ</source>
         <translation>ԱԱՀ</translation>
     </message>
     <message>
-        <location filename="../Widgets/storedoc.ui" line="549"/>
+        <location filename="../Widgets/storedoc.ui" line="572"/>
         <source>Ընդամենը ԱԱՀ</source>
         <translation>Ընդամենը ԱԱՀ</translation>
     </message>
     <message>
-        <location filename="../Widgets/storedoc.ui" line="611"/>
+        <location filename="../Widgets/storedoc.ui" line="634"/>
         <source>Ընդամենը ԱՀՀ</source>
         <translation>Ընդամենը ԱՀՀ</translation>
     </message>
@@ -8800,12 +10037,12 @@ deviation</source>
 <context>
     <name>TableModel</name>
     <message>
-        <location filename="tablemodel.cpp" line="614"/>
+        <location filename="tablemodel.cpp" line="616"/>
         <source>SUBTOTAL</source>
         <translation>Ընդամեն</translation>
     </message>
     <message>
-        <location filename="tablemodel.cpp" line="643"/>
+        <location filename="tablemodel.cpp" line="645"/>
         <source>Subtotal</source>
         <translation>Ենթամն</translation>
     </message>
@@ -8813,9 +10050,9 @@ deviation</source>
 <context>
     <name>TrackControl</name>
     <message>
-        <location filename="../Controls/trackcontrol.cpp" line="176"/>
-        <location filename="../Controls/trackcontrol.cpp" line="181"/>
-        <location filename="../Controls/trackcontrol.cpp" line="198"/>
+        <location filename="../Controls/trackcontrol.cpp" line="179"/>
+        <location filename="../Controls/trackcontrol.cpp" line="184"/>
+        <location filename="../Controls/trackcontrol.cpp" line="201"/>
         <source>TrackControl error</source>
         <translation>TrackControl սխալ</translation>
     </message>
@@ -9307,36 +10544,36 @@ if empty</source>
         <translation>Նոր տող</translation>
     </message>
     <message>
-        <location filename="wreportgrid.cpp" line="197"/>
+        <location filename="wreportgrid.cpp" line="203"/>
         <source>Save as Excel</source>
         <translation>Պահպանել Excel</translation>
     </message>
     <message>
-        <location filename="wreportgrid.cpp" line="197"/>
+        <location filename="wreportgrid.cpp" line="203"/>
         <source>Excel files (*.xlsx)</source>
         <translation>Excel ֆայլեր (*.xlsx)</translation>
     </message>
     <message>
-        <location filename="wreportgrid.cpp" line="210"/>
+        <location filename="wreportgrid.cpp" line="216"/>
         <source>Cannot create excel sheet</source>
         <translation>Չի ինտրություն արկա է ստեղծել Excel</translation>
     </message>
     <message>
-        <location filename="wreportgrid.cpp" line="309"/>
+        <location filename="wreportgrid.cpp" line="315"/>
         <source>Failed to save Excel file</source>
         <translation>Excel ֆայլի պահպանումը չի հաջոգել</translation>
     </message>
     <message>
-        <location filename="wreportgrid.cpp" line="714"/>
-        <location filename="wreportgrid.cpp" line="802"/>
-        <location filename="wreportgrid.cpp" line="883"/>
+        <location filename="wreportgrid.cpp" line="720"/>
+        <location filename="wreportgrid.cpp" line="808"/>
+        <location filename="wreportgrid.cpp" line="889"/>
         <source>Printed</source>
         <translation>Տպված</translation>
     </message>
     <message>
-        <location filename="wreportgrid.cpp" line="719"/>
-        <location filename="wreportgrid.cpp" line="807"/>
-        <location filename="wreportgrid.cpp" line="888"/>
+        <location filename="wreportgrid.cpp" line="725"/>
+        <location filename="wreportgrid.cpp" line="813"/>
+        <location filename="wreportgrid.cpp" line="894"/>
         <source>Page</source>
         <translation>Էջ</translation>
     </message>
@@ -9698,7 +10935,7 @@ if empty</source>
         <translation>Մնացորդի ուղղում, ելք</translation>
     </message>
     <message>
-        <location filename="../Widgets/wstoreentry.cpp" line="430"/>
+        <location filename="../Widgets/wstoreentry.cpp" line="431"/>
         <source>Autocorrection, input</source>
         <translation>Մնացորդի ուղղում, մուտք</translation>
     </message>
@@ -9886,279 +11123,6 @@ if empty</source>
         <location filename="message.ui" line="89"/>
         <source>Cancel</source>
         <translation>Հրաժարվել</translation>
-    </message>
-</context>
-<context>
-    <name>FGiftCart</name>
-    <message>
-        <location filename="../Filter/fgiftcart.ui" line="23"/>
-        <source>View</source>
-        <translation>Տեսակ</translation>
-    </message>
-    <message>
-        <location filename="../Filter/fgiftcart.ui" line="40"/>
-        <source>Status</source>
-        <translation>Կարգավիճակ</translation>
-    </message>
-    <message>
-        <location filename="../Filter/fgiftcart.ui" line="57"/>
-        <source>Amount</source>
-        <translation>Գումար</translation>
-    </message>
-    <message>
-        <location filename="../Filter/fgiftcart.cpp" line="33"/>
-        <source>Detailed</source>
-        <translation>Մանրամասն</translation>
-    </message>
-    <message>
-        <location filename="../Filter/fgiftcart.cpp" line="34"/>
-        <source>Summary</source>
-        <translation>Ամփոփ</translation>
-    </message>
-    <message>
-        <location filename="../Filter/fgiftcart.cpp" line="51"/>
-        <source>All</source>
-        <translation>Բոլորը</translation>
-    </message>
-    <message>
-        <location filename="../Filter/fgiftcart.cpp" line="59"/>
-        <source>Gift cards</source>
-        <translation>Նվեր քարտեր</translation>
-    </message>
-    <message>
-        <location filename="../Filter/fgiftcart.cpp" line="113"/>
-        <source>Gift cards summary</source>
-        <translation>Նվեր քարտերի ամփոփ</translation>
-    </message>
-    <message>
-        <location filename="../Filter/fgiftcart.cpp" line="71"/>
-        <source>Code</source>
-        <translation>Կոդ</translation>
-    </message>
-    <message>
-        <location filename="../Filter/fgiftcart.cpp" line="72"/>
-        <source>Number</source>
-        <translation>Համար</translation>
-    </message>
-    <message>
-        <location filename="../Filter/fgiftcart.cpp" line="73"/>
-        <source>Comment</source>
-        <translation>Մեկնաբանություն</translation>
-    </message>
-    <message>
-        <location filename="../Filter/fgiftcart.cpp" line="75"/>
-        <source>Fiscal</source>
-        <translation>Ֆիսկալ</translation>
-    </message>
-    <message>
-        <location filename="../Filter/fgiftcart.cpp" line="76"/>
-        <source>Balance</source>
-        <translation>Բալանս</translation>
-    </message>
-    <message>
-        <location filename="../Filter/fgiftcart.cpp" line="77"/>
-        <source>Status</source>
-        <translation>Կարգավիճակ</translation>
-    </message>
-    <message>
-        <location filename="../Filter/fgiftcart.cpp" line="170"/>
-        <source>Qty</source>
-        <translation>Քանակ</translation>
-    </message>
-    <message>
-        <location filename="../Filter/fgiftcart.cpp" line="37"/>
-        <source>Show usage</source>
-        <translation>Ցույց տալ օգտագործումնը</translation>
-    </message>
-    <message>
-        <location filename="../Filter/fgiftcart.cpp" line="203"/>
-        <source>Switch to detailed view.</source>
-        <translation>Անցեք մանրամասն տեսակին։</translation>
-    </message>
-    <message>
-        <location filename="../Filter/fgiftcart.cpp" line="209"/>
-        <source>Select a gift card row.</source>
-        <translation>Ընտրեք նվեր քարտի տողը։</translation>
-    </message>
-</context>
-<context>
-    <name>FGiftCartUsage</name>
-    <message>
-        <location filename="../Filter/fgiftcartusage.ui" line="20"/>
-        <source>Gift card</source>
-        <translation>Նվեր քարտ</translation>
-    </message>
-    <message>
-        <location filename="../Filter/fgiftcartusage.cpp" line="11"/>
-        <location filename="../Filter/fgiftcartusage.cpp" line="22"/>
-        <source>Gift card usage</source>
-        <translation>Նվեր քարտի օգտագործում</translation>
-    </message>
-    <message>
-        <location filename="../Filter/fgiftcartusage.cpp" line="33"/>
-        <source>Order #</source>
-        <translation>Պատվեր</translation>
-    </message>
-    <message>
-        <location filename="../Filter/fgiftcartusage.cpp" line="34"/>
-        <source>Order date</source>
-        <translation>Պատվերի ամսաթիվ</translation>
-    </message>
-    <message>
-        <location filename="../Filter/fgiftcartusage.cpp" line="35"/>
-        <source>Lisence plate</source>
-        <translation>Պետհամարանիշ</translation>
-    </message>
-    <message>
-        <location filename="../Filter/fgiftcartusage.cpp" line="36"/>
-        <source>Car model</source>
-        <translation>Ավտոմոբիլի մոդել</translation>
-    </message>
-    <message>
-        <location filename="../Filter/fgiftcartusage.cpp" line="37"/>
-        <source>Used</source>
-        <translation>Օգտագործված</translation>
-    </message>
-    <message>
-        <location filename="../Filter/fgiftcartusage.cpp" line="38"/>
-        <source>Payment</source>
-        <translation>Վճարում</translation>
-    </message>
-    <message>
-        <location filename="../Filter/fgiftcartusage.cpp" line="55"/>
-        <source>Cash</source>
-        <translation>Կանխիկ</translation>
-    </message>
-    <message>
-        <location filename="../Filter/fgiftcartusage.cpp" line="56"/>
-        <source>Card</source>
-        <translation>Քարտ</translation>
-    </message>
-    <message>
-        <location filename="../Filter/fgiftcartusage.cpp" line="57"/>
-        <source>Idram</source>
-        <translation>Idram</translation>
-    </message>
-    <message>
-        <location filename="../Filter/fgiftcartusage.cpp" line="58"/>
-        <source>Prepaid</source>
-        <translation>Կանխավճար</translation>
-    </message>
-    <message>
-        <location filename="../Filter/fgiftcartusage.cpp" line="59"/>
-        <source>Debt</source>
-        <translation>Փոխանցում</translation>
-    </message>
-    <message>
-        <location filename="../Filter/fgiftcartusage.cpp" line="60"/>
-        <source>Gift card</source>
-        <translation>Նվեր քարտ</translation>
-    </message>
-    <message>
-        <location filename="../Filter/fgiftcartusage.cpp" line="61"/>
-        <source>Gift transfer</source>
-        <translation>Նվեր փոխանցում</translation>
-    </message>
-    <message>
-        <location filename="../Filter/fgiftcartusage.cpp" line="62"/>
-        <source>Coupon service</source>
-        <translation>Ավտոկտրոն</translation>
-    </message>
-</context>
-<context>
-    <name>DlgGiftCartStatus</name>
-    <message>
-        <location filename="../Filter/dlggiftcartstatus.ui" line="14"/>
-        <source>Gift card status</source>
-        <translation>Նվեր քարտի կարգավիճակ</translation>
-    </message>
-    <message>
-        <location filename="../Filter/dlggiftcartstatus.ui" line="20"/>
-        <source>Code</source>
-        <translation>Կոդ</translation>
-    </message>
-    <message>
-        <location filename="../Filter/dlggiftcartstatus.ui" line="35"/>
-        <source>Amount</source>
-        <translation>Գումար</translation>
-    </message>
-    <message>
-        <location filename="../Filter/dlggiftcartstatus.ui" line="50"/>
-        <source>Current status</source>
-        <translation>Ընթացիկ կարգավիճակ</translation>
-    </message>
-    <message>
-        <location filename="../Filter/dlggiftcartstatus.ui" line="65"/>
-        <source>New status</source>
-        <translation>Նոր կարգավիճակ</translation>
-    </message>
-    <message>
-        <location filename="../Filter/dlggiftcartstatus.ui" line="88"/>
-        <source>OK</source>
-        <translation>Լավ</translation>
-    </message>
-    <message>
-        <location filename="../Filter/dlggiftcartstatus.ui" line="95"/>
-        <source>Cancel</source>
-        <translation>Չեղարկել</translation>
-    </message>
-    <message>
-        <location filename="../Filter/dlggiftcartstatus.cpp" line="39"/>
-        <source>Gift card not found.</source>
-        <translation>Նվեր քարտը չի գտնվել։</translation>
-    </message>
-    <message>
-        <location filename="../Filter/dlggiftcartstatus.cpp" line="84"/>
-        <source>Select a new status.</source>
-        <translation>Ընտրեք նոր կարգավիճակ։</translation>
-    </message>
-    <message>
-        <location filename="../Filter/dlggiftcartstatus.cpp" line="96"/>
-        <source>Status changed.</source>
-        <translation>Կարգավիճակը փոխվել է։</translation>
-    </message>
-</context>
-<context>
-    <name>GiftCartStore</name>
-    <message>
-        <location filename="../Filter/giftcartstore.cpp" line="119"/>
-        <source>Gift card not found.</source>
-        <translation>Նվեր քարտը չի գտնվել։</translation>
-    </message>
-    <message>
-        <location filename="../Filter/giftcartstore.cpp" line="130"/>
-        <source>Status was not changed.</source>
-        <translation>Կարգավիճակը չի փոխվել։</translation>
-    </message>
-    <message>
-        <location filename="../Filter/giftcartstore.cpp" line="135"/>
-        <source>Current warehouse is not defined for this card.</source>
-        <translation>Այս քարտի համար պահեստը նշված չէ։</translation>
-    </message>
-    <message>
-        <location filename="../Filter/giftcartstore.cpp" line="140"/>
-        <source>Sold gift card can be moved only to status %1.</source>
-        <translation>Վաճառված քարտը կարելի է տեղափոխել միայն %1 կարգավիճակ։</translation>
-    </message>
-    <message>
-        <location filename="../Filter/giftcartstore.cpp" line="146"/>
-        <source>No store material mapped for amount %1.</source>
-        <translation>%1 գումարի համար պահեստային նյութ չի նշված։</translation>
-    </message>
-    <message>
-        <location filename="../Filter/giftcartstore.cpp" line="156"/>
-        <source>Invalid status selected.</source>
-        <translation>Ընտրված կարգավիճակը սխալ է։</translation>
-    </message>
-    <message>
-        <location filename="../Filter/giftcartstore.cpp" line="165"/>
-        <source>Store material %1 not found.</source>
-        <translation>Պահեստային նյութ %1-ը չի գտնվել։</translation>
-    </message>
-    <message>
-        <location filename="../Filter/giftcartstore.cpp" line="170"/>
-        <source>Gift card %1</source>
-        <translation>Նվեր քարտ %1</translation>
     </message>
 </context>
 </TS>

@@ -10,10 +10,22 @@
 
 namespace {
 constexpr double kTalonAmountTolerance = 1.0;
+
+// TEMP stub: printed nominals vs current menu prices — remove later
+bool tempTalonCoversMenuPrice(double talonPrice, double orderAmount)
+{
+    const int t = qRound(talonPrice);
+    const int o = qRound(orderAmount);
+    return (t == 9000 && o == 10000) || (t == 19000 && o == 20000);
+}
 }
 
 bool TalonRedeemInfo::coversOrder(double orderAmount) const
 {
+    if(tempTalonCoversMenuPrice(price, orderAmount)) {
+        return true;
+    }
+
     if(special) {
         return orderAmount > 0.001 && orderAmount - price < kTalonAmountTolerance;
     }

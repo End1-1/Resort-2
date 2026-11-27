@@ -442,6 +442,16 @@
            </property>
           </widget>
          </item>
+         <item row="19" column="0" colspan="2">
+          <widget class="EQCheckBox" name="chFixedAsset">
+           <property name="text">
+            <string>Հիմնական միջոց</string>
+           </property>
+           <property name="Field" stdset="0">
+            <string>f_fixedasset</string>
+           </property>
+          </widget>
+         </item>
         </layout>
        </item>
       </layout>
@@ -504,31 +514,78 @@
      </widget>
      <widget class="QWidget" name="tab_3">
       <attribute name="title">
-       <string>Required modifiers</string>
+       <string>Optional modifiers</string>
       </attribute>
       <layout class="QVBoxLayout" name="verticalLayout_3">
        <item>
-        <widget class="QPushButton" name="btnAddModifier">
-         <property name="minimumSize">
-          <size>
-           <width>25</width>
-           <height>25</height>
-          </size>
-         </property>
-         <property name="maximumSize">
-          <size>
-           <width>25</width>
-           <height>25</height>
-          </size>
-         </property>
-         <property name="text">
-          <string/>
-         </property>
-         <property name="icon">
-          <iconset resource="../Resort/res.qrc">
-           <normaloff>:/images/new.png</normaloff>:/images/new.png</iconset>
-         </property>
-        </widget>
+        <layout class="QHBoxLayout" name="horizontalLayoutModifiers">
+         <item>
+          <widget class="QPushButton" name="btnAddModifier">
+           <property name="minimumSize">
+            <size>
+             <width>25</width>
+             <height>25</height>
+            </size>
+           </property>
+           <property name="maximumSize">
+            <size>
+             <width>25</width>
+             <height>25</height>
+            </size>
+           </property>
+           <property name="text">
+            <string/>
+           </property>
+           <property name="icon">
+            <iconset resource="../Resort/res.qrc">
+             <normaloff>:/images/new.png</normaloff>:/images/new.png</iconset>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="btnCopyModifiers">
+           <property name="minimumSize">
+            <size>
+             <width>90</width>
+             <height>25</height>
+            </size>
+           </property>
+           <property name="text">
+            <string>Copy</string>
+           </property>
+           <property name="icon">
+            <iconset resource="../Resort/res.qrc">
+             <normaloff>:/images/copy.png</normaloff>:/images/copy.png</iconset>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="btnPasteModifiers">
+           <property name="minimumSize">
+            <size>
+             <width>90</width>
+             <height>25</height>
+            </size>
+           </property>
+           <property name="text">
+            <string>Paste</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <spacer name="horizontalSpacerModifiers">
+           <property name="orientation">
+            <enum>Qt::Orientation::Horizontal</enum>
+           </property>
+           <property name="sizeHint" stdset="0">
+            <size>
+             <width>40</width>
+             <height>20</height>
+            </size>
+           </property>
+          </spacer>
+         </item>
+        </layout>
        </item>
        <item>
         <widget class="QTableWidget" name="tblModifier">
@@ -885,6 +942,8 @@
   <tabstop>tblMenu</tabstop>
   <tabstop>btnLoadImage</tabstop>
   <tabstop>btnAddModifier</tabstop>
+  <tabstop>btnCopyModifiers</tabstop>
+  <tabstop>btnPasteModifiers</tabstop>
   <tabstop>tabPage</tabstop>
  </tabstops>
  <resources>

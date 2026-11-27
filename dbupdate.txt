@@ -79,3 +79,5 @@ create table if not exists o_header_debt (
   key idx_o_header_debt_dt (f_datetime)
 );
 alter table o_header_debt add column f_payment_mode integer default null;
+
+alter table o_header_payment add column f_bank decimal(12,2) default 0 after f_debt;
