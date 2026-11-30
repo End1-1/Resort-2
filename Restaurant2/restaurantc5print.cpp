@@ -1,4 +1,6 @@
 #include "restaurantc5print.h"
+#include "../Print/qrcodegen.hpp"
+#include <QImage>
 #include <QPageSize>
 #include <QPrinterInfo>
 
@@ -47,4 +49,33 @@ void setupC5Printing(C5Printing &doc, QPrinter &printer, qreal sideMarginMm)
 bool printC5(C5Printing &doc, QPrinter &printer)
 {
     return doc.print(printer);
+}
+
+QPixmap makeQrCodePixmap(const QString &text, int pixelSize)
+{
+    if(text.isEmpty() || pixelSize <= 0) {
+        return {};
+    }
+
+    try {
+        const QByteArray utf8 = text.toUtf8();
+        const qrcodegen::QrCode qr = qrcodegen::QrCode::encodeText(
+            utf8.constData(), qrcodegen::QrCode::Ecc::MEDIUM);
+        const int s = qr.getSize();
+        constexpr int border = 2;
+        const int dim = s + border * 2;
+        QImage img(dim, dim, QImage::Format_RGB32);
+        img.fill(Qt::white);
+        for(int y = 0; y < s; ++y) {
+            for(int x = 0; x < s; ++x) {
+                if(qr.getModule(x, y)) {
+                    img.setPixel(x + border, y + border, qRgb(0, 0, 0));
+                }
+            }
+        }
+        return QPixmap::fromImage(
+            img.scaled(pixelSize, pixelSize, Qt::KeepAspectRatio, Qt::FastTransformation));
+    } catch(...) {
+        return {};
+    }
 }

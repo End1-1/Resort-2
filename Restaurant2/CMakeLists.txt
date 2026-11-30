@@ -123,6 +123,7 @@ set(SOURCES
 
     ../Controls/epushbutton.cpp
     ../Print/c5printing.cpp
+    ../Print/qrcodegen.cpp
     restaurantc5print.cpp
     ../Base/logging.cpp
     reportprint.cpp

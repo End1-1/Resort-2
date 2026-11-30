@@ -2,6 +2,7 @@
 #define RESTAURANTC5PRINT_H
 
 #include "c5printing.h"
+#include <QPixmap>
 #include <QPrinter>
 #include <QString>
 
@@ -26,5 +27,8 @@ private:
 void setupC5Printing(C5Printing &doc, QPrinter &printer, qreal sideMarginMm = 4.0);
 
 bool printC5(C5Printing &doc, QPrinter &printer);
+
+/** QR pixmap for receipt print; empty on failure. */
+QPixmap makeQrCodePixmap(const QString &text, int pixelSize = 160);
 
 #endif // RESTAURANTC5PRINT_H

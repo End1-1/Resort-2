@@ -27,6 +27,7 @@ private:
     };
 
     QString menuFilterIds() const;
+    QString groupFilterSql() const;
     void applyRecipe(WReportGrid *rg);
     void applyPrices(WReportGrid *rg);
 

@@ -36,6 +36,7 @@ INCLUDEPATH += c:/Soft/OpenSSL-Win32/include/openssl
 
 SOURCES += main.cpp\
     ../Print/c5printing.cpp \
+    ../Print/qrcodegen.cpp \
     restaurantc5print.cpp \
     ../Resort/database2.cpp \
     ../Resort/logwriter.cpp \
@@ -153,6 +154,7 @@ SOURCES += main.cpp\
 
 HEADERS  += rface.h \
     ../Print/c5printing.h \
+    ../Print/qrcodegen.hpp \
     restaurantc5print.h \
     ../Resort/database2.h \
     ../Resort/logwriter.h \

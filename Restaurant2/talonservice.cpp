@@ -165,7 +165,7 @@ bool TalonService::loadRedeemedForOrder(int orderId, TalonRedeemInfo &info)
     }
 
     db2[":f_order"] = orderId;
-    db2.exec("select t.f_code, t.f_price, t.f_partner, p.f_name as f_partnername "
+    db2.exec("select t.f_code, t.f_price, t.f_partner, t.f_special, p.f_name as f_partnername "
              "from talon_service t "
              "left join r_partners p on p.f_id=t.f_partner "
              "where t.f_order=:f_order and t.f_used=1 "
@@ -179,6 +179,7 @@ bool TalonService::loadRedeemedForOrder(int orderId, TalonRedeemInfo &info)
     info.partnerId = db2.integer("f_partner");
     info.partnerName = db2.string("f_partnername");
     info.price = db2.doubleValue("f_price");
+    info.special = db2.integer("f_special") == 1;
     return true;
 }
 

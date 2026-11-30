@@ -6,6 +6,7 @@
 #include "message.h"
 #include "paymentmode.h"
 #include "restaurantc5print.h"
+#include "talonservice.h"
 #include "trackcontrol.h"
 #include <QJsonDocument>
 #include <QJsonObject>
@@ -245,6 +246,21 @@ PPrintReceipt::PPrintReceipt(const QString &printerName, int number, int user)
     if(u) {
         doc.ltext(QString("By ") + u->fFull, 0);
         doc.br();
+    }
+
+    TalonRedeemInfo talonInfo;
+    if(TalonService::loadRedeemedForOrder(number, talonInfo) && talonInfo.special) {
+        doc.br(2);
+        doc.setFontBold(true);
+        doc.ctext(QStringLiteral("Էլեկտրոնային կտրոն"));
+        doc.br();
+        doc.setFontBold(false);
+        const QPixmap qr = makeQrCodePixmap(talonInfo.code);
+        if(!qr.isNull()) {
+            doc.br(2);
+            doc.image(qr, Qt::AlignHCenter);
+            doc.br();
+        }
     }
 
     printC5(doc, printer.printer());

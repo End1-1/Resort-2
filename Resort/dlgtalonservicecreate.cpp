@@ -172,7 +172,7 @@ void DlgTalonServiceCreate::on_btnOk_clicked()
         db[":f_price"] = price;
         db[":f_discount"] = 0;
         db[":f_trregister"] = -1;
-        db[":f_special"] = 1;
+        db[":f_special"] = ui->chSpecial->isChecked() ? 1 : 0;
         if(!db.insert("talon_service")) {
             const QString err = db.lastDbError();
             db.rollback();

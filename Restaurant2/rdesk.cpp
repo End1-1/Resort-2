@@ -85,6 +85,7 @@ void showPrinterNotInstalledError(QWidget *parent, const QString &requested, con
 #include "orderlog.h"
 #include "session.h"
 #include "sessiondebtclose.h"
+#include "talonservice.h"
 #include "ui_rdesk.h"
 #include <Windows.h>
 
@@ -1110,8 +1111,50 @@ void RDesk::fiscalCancel()
     Database2 db2;
     db2.open(b.dc_main_host, b.dc_main_path, b.dc_main_user, b.dc_main_pass);
     db2[":rseq"] = ordNum;
-    db2.exec("select * from o_tax_log where f_time>DATE_SUB(NOW(), INTERVAL 7 "
-             "DAY) AND JSON_VALUE(f_out, '$.rseq')=:rseq");
+    db2.exec("select tl.f_id "
+             "from o_tax_log tl "
+             "where tl.f_time>DATE_SUB(NOW(), INTERVAL 7 DAY) "
+             "and (tl.f_fiscal=:rseq or JSON_VALUE(tl.f_out, '$.rseq')=:rseq) "
+             "order by tl.f_time");
+    QList<int> taxLogIds;
+    while(db2.next()) {
+        taxLogIds.append(db2.integer("f_id"));
+    }
+    if(taxLogIds.isEmpty()) {
+        message_error(tr("Fiscal not found"));
+        return;
+    }
+
+    int taxLogId = taxLogIds.first();
+    if(taxLogIds.count() > 1) {
+        QString name;
+        QVariant result;
+        const QString sql = QString(
+            "select tl.f_id, concat("
+            "tl.f_order, ' | ', "
+            "coalesce(t.f_name, ''), ' | ', "
+            "coalesce(c.f_govnumber, ''), ' | ', "
+            "coalesce(h.f_total, 0), ' | ', "
+            "tl.f_time) "
+            "from o_tax_log tl "
+            "left join o_header h on h.f_id=tl.f_order "
+            "left join r_table t on t.f_id=h.f_table "
+            "left join o_car c on c.f_order=tl.f_order "
+            "where tl.f_time>DATE_SUB(NOW(), INTERVAL 7 DAY) "
+            "and (tl.f_fiscal=%1 or JSON_VALUE(tl.f_out, '$.rseq')=%1) "
+            "order by tl.f_time").arg(ordNum);
+        if(!DlgList::getValue(tr("Select receipt"), name, result, sql)) {
+            return;
+        }
+        taxLogId = result.toInt();
+        if(!taxLogIds.contains(taxLogId)) {
+            message_error(tr("Fiscal not found"));
+            return;
+        }
+    }
+
+    db2[":f_id"] = taxLogId;
+    db2.exec("select * from o_tax_log where f_id=:f_id");
     if(db2.next() == false) {
         message_error(tr("Fiscal not found"));
         return;
@@ -2721,6 +2764,21 @@ void RDesk::printReceipt(bool printModePayment)
         p.ctext("**** VOID ****");
         p.br();
         // ... тут логика аналогична циклу блюд, только по DISH_STATE_REMOVED_STORE
+    }
+
+    TalonRedeemInfo talonInfo;
+    if (TalonService::loadRedeemedForOrder(fTable->fOrder, talonInfo) && talonInfo.special) {
+        p.br(2);
+        p.setFontBold(true);
+        p.ctext(QStringLiteral("Էլեկտրոնային կտրոն"));
+        p.br();
+        p.setFontBold(false);
+        const QPixmap qr = makeQrCodePixmap(talonInfo.code);
+        if (!qr.isNull()) {
+            p.br(2);
+            p.image(qr, Qt::AlignHCenter);
+            p.br();
+        }
     }
 
     // --- 11. Финализация и Печать ---

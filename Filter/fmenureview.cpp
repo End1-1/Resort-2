@@ -2,6 +2,7 @@
 #include "ui_fmenureview.h"
 #include "wreportgrid.h"
 #include "dwselectorrestmenu.h"
+#include "dwselectordishtype.h"
 #include "databaseresult.h"
 #include "defines.h"
 #include "rerestdish.h"
@@ -17,6 +18,12 @@ FMenuReview::FMenuReview(QWidget *parent)
     dockStore->setSelector(ui->leMenu);
     connect(dockStore, &DWSelectorRestMenu::menu, [this](CI_RestMenu *ci) {
         dockResponse<CI_RestMenu, CacheRestMenu>(ui->leMenu, ci);
+    });
+    DWSelectorDishType *dockGroup = new DWSelectorDishType(this);
+    dockGroup->configure();
+    dockGroup->setSelector(ui->leGroup);
+    connect(dockGroup, &DWSelectorDishType::dishType, [this](CI_RestDishType *ci) {
+        dockResponse<CI_RestDishType, CacheRestDishType>(ui->leGroup, ci);
     });
 
     QButtonGroup *modeGroup = new QButtonGroup(this);
@@ -68,6 +75,15 @@ QString FMenuReview::menuFilterIds() const
     return code;
 }
 
+QString FMenuReview::groupFilterSql() const
+{
+    const QString hidden = ui->leGroup->fHiddenText.trimmed();
+    if (hidden.isEmpty()) {
+        return QString();
+    }
+    return " and d.f_type in (" + hidden + ") ";
+}
+
 QString FMenuReview::reportTitle()
 {
     return tr("Menu review");
@@ -93,31 +109,33 @@ void FMenuReview::apply(WReportGrid *rg)
 void FMenuReview::applyRecipe(WReportGrid *rg)
 {
     const QString menuIds = menuFilterIds();
-    const QString where = "and m.f_menu in (" + menuIds + ") ";
+    const QString where = "and m.f_menu in (" + menuIds + ") " + groupFilterSql();
     rg->fModel->clearColumns();
     rg->fModel->setColumns({
         {0, "f_dish", tr("Dish code")},
+        {150, "f_group", tr("Group")},
         {200, "f_dishname", tr("Dish")},
         {200, "f_goodsname", tr("Goods")},
         {100, "f_price", tr("Price")},
         {100, "f_qty", tr("Qty")},
         {100, "f_measname", tr("Meas.")}});
-    QString sql = R"(
-SELECT m.f_dish, d.f_en as f_dishname, d2.f_en as f_goodsname, m.f_price, r.f_qty,
+    QString sql = QString(R"(
+SELECT m.f_dish, t.f_%1 as f_group, d.f_%1 as f_dishname, d2.f_%1 as f_goodsname, m.f_price, r.f_qty,
 u.f_name
 FROM r_menu m
 LEFT JOIN r_dish d ON d.f_id=m.f_dish
+LEFT JOIN r_dish_type t ON t.f_id=d.f_type
 LEFT JOIN r_recipe r ON r.f_dish=m.f_dish
 LEFT JOIN r_dish d2 ON d2.f_id=r.f_part
 LEFT JOIN r_unit u ON u.f_id=d2.f_unit
 WHERE m.f_state=1
     %where%
-order by 1
-    )";
+order by t.f_%1, m.f_dish
+    )").arg(def_lang);
     sql.replace("%where%", where);
     rg->fModel->setSqlQuery(sql);
     rg->fModel->apply(rg);
-    QList<QVariant> vals = {QVariant(), QVariant(), QVariant(), QVariant(), QVariant(), QVariant()};
+    QList<QVariant> vals = {QVariant(), QVariant(), QVariant(), QVariant(), QVariant(), QVariant(), QVariant()};
 
     for (int i = 0; i < rg->fModel->rowCount(); i++) {
         if (i == 0) {
@@ -158,16 +176,16 @@ void FMenuReview::applyPrices(WReportGrid *rg)
 
     bind.clear();
     const QString sql = QString(
-                            "select d.f_id as f_dish_id, p.f_%1 as f_group, d.f_%1 as f_dish, "
+                            "select d.f_id as f_dish_id, t.f_%1 as f_group, d.f_%1 as f_dish, "
                             "s.f_name as f_store, m.f_print2, m.f_print1, m.f_menu, m.f_price "
                             "from r_menu m "
                             "left join r_dish d on d.f_id=m.f_dish "
                             "left join r_dish_type t on t.f_id=d.f_type "
-                            "left join r_dish_part p on p.f_id=t.f_part "
                             "left join r_store s on s.f_id=m.f_store "
                             "where m.f_state=1 and m.f_menu in (%2) "
-                            "order by p.f_%1, d.f_%1, m.f_menu")
-                            .arg(def_lang, menuIds);
+                            "%3"
+                            "order by t.f_%1, d.f_%1, m.f_menu")
+                            .arg(def_lang, menuIds, groupFilterSql());
 
     DatabaseResult dr;
     dr.select(fDb, sql, bind);
